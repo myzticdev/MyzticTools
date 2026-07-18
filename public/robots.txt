@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://myzticdev.github.io/MyztictTools/sitemap.xml
+Sitemap: https://myzticdev.github.io/MyzticTools/sitemap.xml

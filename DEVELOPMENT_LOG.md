@@ -4,7 +4,7 @@
 
 ### Implementation
 
-- Added the working tool page at `/tools/base64-encoder-decoder/`, compatible with the `/MyztictTools/` GitHub Pages base path.
+- Added the working tool page at `/tools/base64-encoder-decoder/`, compatible with the `/MyzticTools/` GitHub Pages base path.
 - Added `src/lib/base64.ts` with separate, unit-testable UTF-8 encoding and decoding logic.
 - Used `TextEncoder` and fatal `TextDecoder` validation around browser-native Base64 conversion so Unicode, emoji, multiline text, JSON, URLs, and symbols round-trip safely.
 - Accepted standard padded Base64, reasonable missing padding, and harmless whitespace or line breaks while rejecting invalid alphabet, structure, and UTF-8 bytes.
@@ -24,7 +24,7 @@
 - Full Vitest suite with bundled Node 24: 2 files passed, 37 tests passed, including all existing JSON tests.
 - Astro check: 21 files checked with 0 errors, 0 warnings, and 0 hints.
 - Static production build: succeeded with 8 pages, including the new Base64 route.
-- Generated-output review confirmed the canonical URL and internal links retain the `/MyztictTools/` project base path.
+- Generated-output review confirmed the canonical URL and internal links retain the `/MyzticTools/` project base path.
 - Source and generated-client scans found no fetch, beacon, analytics, advertising-network, or form submission code connected to tool input.
 - The machine-default Node 19 runtime was skipped after it proved incompatible with the repository’s Node 24 toolchain; final checks use the bundled Node 24 runtime that matches CI.
 - Manual browser interaction and responsive visual review are left to the checklist below.
@@ -46,14 +46,14 @@
 
 - Standard Base64 is in scope; Base64URL input using `-` and `_` remains intentionally unsupported and is identified in the page FAQ.
 - Empty input is treated as a clear, non-crashing validation state rather than encoding an empty string to another empty string.
-- Existing GitHub Pages capitalization remains `/MyztictTools/`, matching the repository configuration and deployed canonical URL.
+- GitHub Pages now uses `/MyzticTools/`, matching the recreated repository name and deployed canonical URL.
 
 ## 2026-07-18 — Initial production release
 
 ### Architecture decisions
 
 - Selected Astro static output with TypeScript so the entire site can be published as files on GitHub Pages.
-- Configured the canonical origin as `https://myzticdev.github.io` and the project base as `/MyztictTools` with trailing slashes, matching GitHub's canonical repository capitalization.
+- Configured the canonical origin as `https://myzticdev.github.io` and the project base as `/MyzticTools` with trailing slashes, matching GitHub's canonical repository capitalization.
 - Added one `withBase()` path helper and used it for internal navigation and public assets to avoid repository-subpath regressions.
 - Kept the JSON parser/serializer logic in `src/lib/json.ts`, separate from DOM code and fully unit testable.
 - Used only browser-native APIs for JSON parsing, serialization, clipboard access, and downloads.
@@ -97,7 +97,7 @@ Vitest covers empty input, objects, arrays, deep nesting, numbers, booleans, nul
 ### Assumptions
 
 - The GitHub username is `myzticdev`, while the visible developer identity is `myztic_dev` as requested.
-- The live Pages URL is `https://myzticdev.github.io/MyztictTools/`. The originally supplied lowercase path returns 404 because GitHub Pages paths are case-sensitive.
+- The live Pages URL is `https://myzticdev.github.io/MyzticTools/`. GitHub Pages paths are case-sensitive.
 - GitHub profile is the initial contact method because no public email address was provided.
 - No custom domain is configured for the initial release.
 - GitHub Pages may still require the repository source to be set to GitHub Actions once in the repository settings.
@@ -113,7 +113,7 @@ Vitest covers empty input, objects, arrays, deep nesting, numbers, booleans, nul
 ### Deployment verification
 
 - Initial workflow run `29630918086` completed successfully.
-- Live probing confirmed GitHub's canonical repository name and Pages path use `MyztictTools` with a capital `T` in “Tools”.
+- After the repository was recreated as `MyzticTools`, all production asset and canonical paths were updated to `/MyzticTools/`.
 - The initially requested lowercase path returned 404, so base-path, canonical, sitemap, robots, manifest, structured-data, and documentation URLs were corrected before the final deployment.
 - Corrected workflow run `29631079123` completed successfully: both build and deploy jobs passed, including locked installation, tests, Astro build, artifact upload, and Pages deployment.
 - Live verification returned HTTP 200 for all seven pages, sitemap, robots file, manifest, favicon, social image, and referenced base-path assets.

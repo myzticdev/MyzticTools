@@ -37,7 +37,7 @@ npm ci
 npm run dev
 ```
 
-Astro prints the local URL. Because the project uses the GitHub Pages base path, open the URL ending in `/MyztictTools/`.
+Astro prints the local URL. Because the project uses the GitHub Pages base path, open the URL ending in `/MyzticTools/`.
 
 Available commands:
 
@@ -54,7 +54,7 @@ The production output is written to `dist/`.
 
 The Base64 tool is available at:
 
-`https://myzticdev.github.io/MyztictTools/tools/base64-encoder-decoder/`
+`https://myzticdev.github.io/MyzticTools/tools/base64-encoder-decoder/`
 
 Its testable core lives in `src/lib/base64.ts`. Text is converted through `TextEncoder` and `TextDecoder`, so Unicode is encoded as UTF-8 instead of being passed directly to `btoa()` or `atob()`. Decoding accepts standard Base64 with valid padding, reasonable missing padding, and harmless whitespace or line breaks. It rejects malformed standard Base64 and byte sequences that are not valid UTF-8.
 
@@ -85,7 +85,7 @@ The workflow at `.github/workflows/deploy.yml` runs on every push to `main` and 
 
 Concurrency protection cancels an outdated Pages run when a newer one begins. The expected project URL is:
 
-`https://myzticdev.github.io/MyztictTools/`
+`https://myzticdev.github.io/MyzticTools/`
 
 No one-time Pages setting is currently required for this repository: the GitHub Actions source is enabled and the site has deployed successfully. For a fork or a newly created replacement repository, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions** if the deploy job reports that Pages is not enabled.
 
@@ -96,7 +96,7 @@ The deployment follows the current [GitHub custom workflow guidance](https://doc
 `astro.config.mjs` sets:
 
 - `site: 'https://myzticdev.github.io'`
-- `base: '/MyztictTools'`
+- `base: '/MyzticTools'`
 - `trailingSlash: 'always'`
 
 Internal links and public asset references are generated through `src/lib/paths.ts`. Canonical URLs, sitemap entries, manifest paths, and robots directives include the repository subpath.
@@ -110,7 +110,7 @@ Internal links and public asset references are generated through `src/lib/paths.
 5. Replace the matching “Coming soon” card in `src/pages/tools/index.astro` with a ready card and link.
 6. Add the new canonical URL to `public/sitemap.xml`.
 7. Run `npm test` and `npm run build`.
-8. Inspect the generated links under the `/MyztictTools/` base path.
+8. Inspect the generated links under the `/MyzticTools/` base path.
 
 Keep tool input local unless the feature clearly requires a network service, and update the privacy policy before introducing any data transmission.
 

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://myzticdev.github.io/MyztictTools/</loc></url>
-  <url><loc>https://myzticdev.github.io/MyztictTools/tools/</loc></url>
-  <url><loc>https://myzticdev.github.io/MyztictTools/tools/json-formatter/</loc></url>
-  <url><loc>https://myzticdev.github.io/MyztictTools/tools/base64-encoder-decoder/</loc></url>
-  <url><loc>https://myzticdev.github.io/MyztictTools/about/</loc></url>
-  <url><loc>https://myzticdev.github.io/MyztictTools/privacy/</loc></url>
-  <url><loc>https://myzticdev.github.io/MyztictTools/contact/</loc></url>
+  <url><loc>https://myzticdev.github.io/MyzticTools/</loc></url>
+  <url><loc>https://myzticdev.github.io/MyzticTools/tools/</loc></url>
+  <url><loc>https://myzticdev.github.io/MyzticTools/tools/json-formatter/</loc></url>
+  <url><loc>https://myzticdev.github.io/MyzticTools/tools/base64-encoder-decoder/</loc></url>
+  <url><loc>https://myzticdev.github.io/MyzticTools/about/</loc></url>
+  <url><loc>https://myzticdev.github.io/MyzticTools/privacy/</loc></url>
+  <url><loc>https://myzticdev.github.io/MyzticTools/contact/</loc></url>
 </urlset>

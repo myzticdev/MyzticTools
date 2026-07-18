@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://myzticdev.github.io',
-  base: '/MyztictTools',
+  base: '/MyzticTools',
   output: 'static',
   trailingSlash: 'always',
   build: {
