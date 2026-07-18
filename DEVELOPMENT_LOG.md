@@ -5,7 +5,7 @@
 ### Architecture decisions
 
 - Selected Astro static output with TypeScript so the entire site can be published as files on GitHub Pages.
-- Configured the canonical origin as `https://myzticdev.github.io` and the project base as `/Myzticttools` with trailing slashes.
+- Configured the canonical origin as `https://myzticdev.github.io` and the project base as `/MyztictTools` with trailing slashes, matching GitHub's canonical repository capitalization.
 - Added one `withBase()` path helper and used it for internal navigation and public assets to avoid repository-subpath regressions.
 - Kept the JSON parser/serializer logic in `src/lib/json.ts`, separate from DOM code and fully unit testable.
 - Used only browser-native APIs for JSON parsing, serialization, clipboard access, and downloads.
@@ -49,7 +49,7 @@ Vitest covers empty input, objects, arrays, deep nesting, numbers, booleans, nul
 ### Assumptions
 
 - The GitHub username is `myzticdev`, while the visible developer identity is `myztic_dev` as requested.
-- The expected Pages URL is `https://myzticdev.github.io/Myzticttools/`.
+- The live Pages URL is `https://myzticdev.github.io/MyztictTools/`. The originally supplied lowercase path returns 404 because GitHub Pages paths are case-sensitive.
 - GitHub profile is the initial contact method because no public email address was provided.
 - No custom domain is configured for the initial release.
 - GitHub Pages may still require the repository source to be set to GitHub Actions once in the repository settings.
@@ -61,3 +61,9 @@ Vitest covers empty input, objects, arrays, deep nesting, numbers, booleans, nul
 - Revisit the privacy policy before adding advertising, analytics, persistence, external processing, or a contact service.
 - Add a custom domain only after updating all canonical, sitemap, manifest, and structured-data URLs.
 - Monitor dependency and GitHub Action major-version updates.
+
+### Deployment verification
+
+- Initial workflow run `29630918086` completed successfully.
+- Live probing confirmed GitHub's canonical repository name and Pages path use `MyztictTools` with a capital `T` in “Tools”.
+- The initially requested lowercase path returned 404, so base-path, canonical, sitemap, robots, manifest, structured-data, and documentation URLs were corrected before the final deployment.

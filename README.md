@@ -34,7 +34,7 @@ npm ci
 npm run dev
 ```
 
-Astro prints the local URL. Because the project uses the GitHub Pages base path, open the URL ending in `/Myzticttools/`.
+Astro prints the local URL. Because the project uses the GitHub Pages base path, open the URL ending in `/MyztictTools/`.
 
 Available commands:
 
@@ -61,7 +61,7 @@ The workflow at `.github/workflows/deploy.yml` runs on every push to `main` and 
 
 Concurrency protection cancels an outdated Pages run when a newer one begins. The expected project URL is:
 
-`https://myzticdev.github.io/Myzticttools/`
+`https://myzticdev.github.io/MyztictTools/`
 
 One GitHub setting may be required once: open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. GitHub's current documentation says custom-workflow publishing must be enabled for the repository. If the workflow deploy job reports that Pages is not enabled, confirm this setting and rerun the workflow.
 
@@ -72,7 +72,7 @@ The deployment follows the current [GitHub custom workflow guidance](https://doc
 `astro.config.mjs` sets:
 
 - `site: 'https://myzticdev.github.io'`
-- `base: '/Myzticttools'`
+- `base: '/MyztictTools'`
 - `trailingSlash: 'always'`
 
 Internal links and public asset references are generated through `src/lib/paths.ts`. Canonical URLs, sitemap entries, manifest paths, and robots directives include the repository subpath.
@@ -86,7 +86,7 @@ Internal links and public asset references are generated through `src/lib/paths.
 5. Replace the matching “Coming soon” card in `src/pages/tools/index.astro` with a ready card and link.
 6. Add the new canonical URL to `public/sitemap.xml`.
 7. Run `npm test` and `npm run build`.
-8. Inspect the generated links under the `/Myzticttools/` base path.
+8. Inspect the generated links under the `/MyztictTools/` base path.
 
 Keep tool input local unless the feature clearly requires a network service, and update the privacy policy before introducing any data transmission.
 

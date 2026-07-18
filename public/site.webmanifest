@@ -2,14 +2,14 @@
   "name": "Myztic Tools",
   "short_name": "Myztic Tools",
   "description": "Lightweight browser-based tools for developers",
-  "start_url": "/Myzticttools/",
-  "scope": "/Myzticttools/",
+  "start_url": "/MyztictTools/",
+  "scope": "/MyztictTools/",
   "display": "standalone",
   "background_color": "#0b100d",
   "theme_color": "#101814",
   "icons": [
     {
-      "src": "/Myzticttools/favicon.svg",
+      "src": "/MyztictTools/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
