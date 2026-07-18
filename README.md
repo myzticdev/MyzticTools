@@ -1,0 +1,160 @@
+# Myztic Tools
+
+Myztic Tools is a production-ready static developer tools site by [myztic_dev](https://github.com/myzticdev). It provides lightweight browser-based utilities with no backend, accounts, database, or external production API.
+
+The first live utility is a private JSON Formatter & Validator. Tool input is processed in memory with browser-native JavaScript and is never uploaded.
+
+## Current features
+
+- Responsive home, tool directory, about, privacy, contact, and custom 404 pages
+- JSON formatting with two-space indentation
+- JSON minification and validation
+- Useful parser errors with estimated line and column when the browser reports a position
+- Copy, `.json` download, clear, example loading, and character counts
+- Browser-only processing with no analytics, telemetry, forms, or advertising scripts
+- Unique page metadata, canonical URLs, social cards, sitemap, robots file, manifest, and favicon
+- Accessible labels, landmarks, live status messages, visible focus, reduced-motion support, and keyboard shortcut
+- GitHub Pages deployment through GitHub Actions
+
+## Technology
+
+- [Astro](https://astro.build/) with static output
+- TypeScript
+- Vitest
+- Semantic HTML and lightweight CSS
+- Browser-native JavaScript
+- GitHub Actions and GitHub Pages
+
+## Local development
+
+Requirements: Node.js 24 and npm 9.6.5 or newer.
+
+```bash
+npm ci
+npm run dev
+```
+
+Astro prints the local URL. Because the project uses the GitHub Pages base path, open the URL ending in `/Myzticttools/`.
+
+Available commands:
+
+```bash
+npm run dev       # Start the development server
+npm test          # Run all tests once
+npm run build     # Type-check and create the static production build
+npm run preview   # Preview the production build
+```
+
+The production output is written to `dist/`.
+
+## GitHub Pages deployment
+
+The workflow at `.github/workflows/deploy.yml` runs on every push to `main` and can also be started manually. It:
+
+1. Checks out the repository.
+2. Installs the exact lockfile dependencies with `npm ci`.
+3. Runs the Vitest suite.
+4. Configures GitHub Pages.
+5. runs the checked Astro production build.
+6. Uploads `dist/` as the Pages artifact.
+7. Deploys the artifact in a separate least-privilege job.
+
+Concurrency protection cancels an outdated Pages run when a newer one begins. The expected project URL is:
+
+`https://myzticdev.github.io/Myzticttools/`
+
+One GitHub setting may be required once: open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. GitHub's current documentation says custom-workflow publishing must be enabled for the repository. If the workflow deploy job reports that Pages is not enabled, confirm this setting and rerun the workflow.
+
+The deployment follows the current [GitHub custom workflow guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [Astro GitHub Pages guidance](https://docs.astro.build/en/guides/deploy/github/).
+
+## Repository-path handling
+
+`astro.config.mjs` sets:
+
+- `site: 'https://myzticdev.github.io'`
+- `base: '/Myzticttools'`
+- `trailingSlash: 'always'`
+
+Internal links and public asset references are generated through `src/lib/paths.ts`. Canonical URLs, sitemap entries, manifest paths, and robots directives include the repository subpath.
+
+## Add another tool
+
+1. Add testable core logic to `src/lib/`.
+2. Add unit tests under `tests/`.
+3. Create the page at `src/pages/tools/<tool-name>/index.astro`.
+4. Use `BaseLayout.astro` and pass a unique title, description, and path.
+5. Replace the matching “Coming soon” card in `src/pages/tools/index.astro` with a ready card and link.
+6. Add the new canonical URL to `public/sitemap.xml`.
+7. Run `npm test` and `npm run build`.
+8. Inspect the generated links under the `/Myzticttools/` base path.
+
+Keep tool input local unless the feature clearly requires a network service, and update the privacy policy before introducing any data transmission.
+
+## Change contact information
+
+The current contact method is the `myzticdev` GitHub profile. Update it in:
+
+- `src/pages/contact.astro`
+- `src/pages/privacy.astro`
+- `src/components/Header.astro`
+- `src/components/Footer.astro`
+- `src/pages/about.astro`
+
+Do not add a nonfunctional contact form. If a third-party form service is introduced later, disclose the provider and data handling in the privacy policy.
+
+## Configure a custom domain
+
+1. Configure the domain in **Settings → Pages → Custom domain** and update DNS as GitHub instructs.
+2. Add `public/CNAME` containing only the custom hostname.
+3. Change `site` in `astro.config.mjs` to the full custom origin.
+4. Remove the `base` option if the site will be hosted at the domain root.
+5. Update absolute URLs in `public/sitemap.xml`, `public/robots.txt`, and the JSON tool structured data.
+6. Update the manifest start URL, scope, and icon path.
+7. Rebuild and check every internal and asset link.
+
+## Add advertising later
+
+No advertising is currently installed. `AdPlaceholder.astro` reserves stable, non-obstructive space and explicitly says no ads are loaded.
+
+Before adding AdSense or another network:
+
+1. Apply for the network and follow its current publisher policies.
+2. Replace or enhance the reusable placeholder without placing ads over editors or controls.
+3. Preserve the placeholder's minimum size to avoid layout shift.
+4. Add the provider script only once, ideally through the shared layout.
+5. Implement any legally required consent behavior for the intended audience and regions.
+6. Update the privacy policy before deployment to accurately disclose cookies, data processing, advertising partners, and user choices.
+7. Re-test performance, accessibility, mobile layout, and tool privacy.
+
+## Privacy considerations
+
+- JSON input is never sent through `fetch`, forms, beacons, analytics, or logging.
+- Current tool state exists only in page memory.
+- Download uses a temporary browser `Blob` URL.
+- Copy uses the browser clipboard API after an explicit button action.
+- GitHub Pages still serves the files and may process ordinary hosting request data under GitHub's terms.
+- The privacy policy must be updated before analytics, advertising, contact submission, persistence, or any external input processing is enabled.
+
+## Repository structure
+
+```text
+.
+├── .github/workflows/deploy.yml    # Test, build, and Pages deployment
+├── public/                         # Sitemap, robots, manifest, favicon, social card
+├── src/
+│   ├── components/                 # Header, footer, cards, ad reservation
+│   ├── layouts/BaseLayout.astro    # Shared metadata and document shell
+│   ├── lib/                        # JSON logic and base-path helper
+│   ├── pages/                      # Static routes and JSON tool UI
+│   └── styles/global.css           # Shared responsive design system
+├── tests/json.test.ts              # JSON utility tests
+├── astro.config.mjs
+├── DEVELOPMENT_LOG.md
+├── package-lock.json
+├── package.json
+└── tsconfig.json
+```
+
+## License
+
+No license has been assigned yet. All rights are reserved unless a license is added later.

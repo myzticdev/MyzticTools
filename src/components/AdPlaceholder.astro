@@ -1,0 +1,9 @@
+---
+interface Props { label?: string; }
+const { label = 'Advertisement' } = Astro.props;
+---
+
+<aside class="ad-placeholder" aria-label="Reserved advertising space">
+  <span>{label}</span>
+  <p>Reserved space — no ads are currently loaded.</p>
+</aside>

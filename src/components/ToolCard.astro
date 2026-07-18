@@ -1,0 +1,25 @@
+---
+import { withBase } from '../lib/paths';
+interface Props {
+  name: string;
+  description: string;
+  code: string;
+  href?: string;
+  status?: 'ready' | 'soon';
+}
+const { name, description, code, href, status = 'soon' } = Astro.props;
+---
+
+<article class:list={['tool-card', { ready: status === 'ready' }]}>
+  <div class="card-topline">
+    <span class="tool-code">{code}</span>
+    <span class:list={['status-chip', status]}>{status === 'ready' ? 'Ready' : 'Coming soon'}</span>
+  </div>
+  <h3>{name}</h3>
+  <p>{description}</p>
+  {status === 'ready' && href ? (
+    <a class="card-link" href={withBase(href)}>Open tool <span aria-hidden="true">→</span></a>
+  ) : (
+    <span class="card-link muted" aria-hidden="true">In development</span>
+  )}
+</article>

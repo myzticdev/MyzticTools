@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const title = 'Contact myztic_dev | Myztic Tools';
+const description = 'Contact the developer behind Myztic Tools through the official myztic_dev GitHub profile for feedback, bugs, and project questions.';
+---
+
+<BaseLayout {title} {description} path="contact/">
+  <section class="page-hero"><div class="shell"><p class="eyebrow">Contact // GitHub</p><h1>Found a bug or have <span class="gradient-text">an idea?</span></h1><p class="lede">The simplest way to get in touch is through the developer’s GitHub profile.</p><div class="actions"><a class="button" href="https://github.com/myzticdev" rel="noopener" target="_blank">Visit @myzticdev on GitHub <span aria-hidden="true">↗</span></a></div></div></section>
+  <section class="section"><div class="shell"><article class="prose"><h2>What to include</h2><p>For bug reports, include the tool name, the browser you used, what you expected, and what happened. Never include secrets, credentials, or private data in a public issue.</p><h2>Why there is no form</h2><p>GitHub Pages is static and Myztic Tools has no backend. A contact form would require an external submission service, so this page provides a direct and honest contact path instead.</p></article></div></section>
+</BaseLayout>

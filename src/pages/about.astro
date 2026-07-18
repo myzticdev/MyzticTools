@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+const title = 'About Myztic Tools | Browser-based developer utilities';
+const description = 'Learn why myztic_dev built Myztic Tools: focused, fast, transparent developer utilities that work entirely in the browser.';
+---
+
+<BaseLayout {title} {description} path="about/">
+  <section class="page-hero"><div class="shell"><p class="eyebrow">About // The project</p><h1>Useful software should feel <span class="gradient-text">simple.</span></h1><p class="lede">Myztic Tools is a hand-built collection of focused utilities for everyday development work.</p></div></section>
+  <section class="section"><div class="shell content-grid"><article class="prose">
+    <h2>Why this exists</h2>
+    <p>Developer tools often ask for more than the job requires: an account, a subscription, a server upload, or a page crowded with distractions. Myztic Tools takes a smaller approach. Each utility has a clear purpose, works locally where practical, and explains what it does.</p>
+    <h2>Built by myztic_dev</h2>
+    <p>Myztic Tools is part of the <a href="https://github.com/myzticdev" rel="me noopener" target="_blank">myztic_dev GitHub portfolio</a>. The project uses Astro and TypeScript, publishes as static files, and keeps its runtime footprint deliberately small.</p>
+    <h2>Working principles</h2>
+    <ul><li>Prefer browser-native capabilities over dependencies.</li><li>Keep user data on the device whenever a tool can work locally.</li><li>Make unfinished tools explicit instead of shipping fake interfaces.</li><li>Support keyboard, touch, mobile screens, and reduced-motion preferences.</li></ul>
+    <p><a href={withBase('tools/')}>See every planned tool →</a></p>
+  </article></div></section>
+</BaseLayout>

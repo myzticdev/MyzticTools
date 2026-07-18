@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+const title = 'JSON Formatter & Validator — Free, private browser tool';
+const description = 'Format, minify, and validate JSON privately in your browser. Get useful syntax errors, copy output, or download a JSON file with no uploads.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Myztic Tools JSON Formatter & Validator',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any web browser',
+  url: 'https://myzticdev.github.io/Myzticttools/tools/json-formatter/',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'myztic_dev', url: 'https://github.com/myzticdev' }
+};
+---
+
+<BaseLayout {title} {description} path="tools/json-formatter/" {jsonLd}>
+  <section class="tool-hero">
+    <div class="shell">
+      <p class="eyebrow">JSON_01 // Available now</p>
+      <h1>JSON Formatter<br /><span class="gradient-text">& Validator</span></h1>
+      <p class="lede">Beautify, minify, and troubleshoot JSON without sending it to a server.</p>
+    </div>
+  </section>
+
+  <section class="shell" aria-label="JSON formatter workspace">
+    <div class="privacy-banner"><span aria-hidden="true">●</span><strong>Your JSON stays in your browser and is never uploaded.</strong></div>
+    <div class="tool-shell">
+      <div class="tool-actions" role="toolbar" aria-label="JSON actions">
+        <button class="button" type="button" data-action="format">Format</button>
+        <button class="button secondary" type="button" data-action="minify">Minify</button>
+        <button class="button secondary" type="button" data-action="validate">Validate</button>
+        <span class="toolbar-spacer"></span>
+        <button class="button ghost" type="button" data-action="example">Load example</button>
+        <button class="button ghost" type="button" data-action="clear">Clear all</button>
+      </div>
+
+      <div class="editor-grid">
+        <section class="editor-panel">
+          <div class="editor-heading"><label for="json-input">JSON input</label><span id="input-count">0 characters</span></div>
+          <textarea id="json-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder={'Paste JSON here…\n\n{\n  "project": "Myztic Tools"\n}'} aria-describedby="status-message input-help"></textarea>
+          <span id="input-help" class="sr-only">Enter JSON, then choose Format, Minify, or Validate. Press Control or Command plus Enter to format.</span>
+        </section>
+        <section class="editor-panel">
+          <div class="editor-heading"><label for="json-output">Output</label><span id="output-count">0 characters</span></div>
+          <textarea id="json-output" readonly spellcheck="false" placeholder="Formatted or minified output appears here."></textarea>
+        </section>
+      </div>
+
+      <div class="result-bar">
+        <p id="status-message" class="status idle" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span>Ready for JSON.</span></p>
+        <div class="result-actions">
+          <button class="button ghost" type="button" data-action="copy" disabled>Copy output</button>
+          <button class="button ghost" type="button" data-action="download" disabled>Download .json</button>
+        </div>
+      </div>
+    </div>
+    <p class="keyboard-hint">Keyboard shortcut: <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd> to format.</p>
+  </section>
+
+  <section class="section"><div class="shell"><AdPlaceholder /></div></section>
+
+  <section class="section" aria-labelledby="guide-heading">
+    <div class="shell content-grid">
+      <article class="prose">
+        <p class="eyebrow">Guide // JSON fundamentals</p>
+        <h2 id="guide-heading">Format confidently. Debug faster.</h2>
+        <h3>What JSON formatting does</h3>
+        <p>Formatting parses JSON and prints the same data with line breaks and two-space indentation. It makes nested objects and arrays easier to scan without changing string, number, boolean, or null values.</p>
+        <h3>What JSON validation does</h3>
+        <p>Validation checks whether the input follows JSON syntax. This tool reports the browser parser’s error and, when the parser supplies a character position, estimates the matching line and column.</p>
+        <h3>How to use this tool</h3>
+        <ol><li>Paste JSON into the input editor or load the example.</li><li>Choose <strong>Format</strong>, <strong>Minify</strong>, or <strong>Validate</strong>.</li><li>Review the status message. If valid, copy or download the output.</li></ol>
+        <h3>Common JSON syntax errors</h3>
+        <ul><li>Using single quotes instead of double quotes around strings and property names.</li><li>Leaving a trailing comma after the final object property or array item.</li><li>Missing a closing brace, bracket, or quotation mark.</li><li>Including JavaScript-only values such as <code>undefined</code>, <code>NaN</code>, or comments.</li></ul>
+        <h3>Formatting vs. minifying</h3>
+        <p>Formatting adds whitespace for readability. Minifying removes unnecessary whitespace to reduce size. Both operations parse and serialize the data, so the JSON values remain equivalent.</p>
+        <h3>Why processing stays private</h3>
+        <p>The formatter imports a small local TypeScript module compiled into the site. It uses the browser’s built-in <code>JSON.parse</code> and <code>JSON.stringify</code> functions. There are no fetch calls, form submissions, analytics scripts, or network endpoints connected to either editor.</p>
+        <h2>Frequently asked questions</h2>
+        <h3>Does this tool store my JSON?</h3><p>No. It processes the current editor contents in memory and does not use cookies, local storage, a database, or a server.</p>
+        <h3>Can it format arrays and primitive JSON values?</h3><p>Yes. Valid arrays, strings, numbers, booleans, null, and nested combinations are supported—not only objects.</p>
+        <h3>Why might the line and column be approximate?</h3><p>JavaScript engines do not all report parse failures in the same format. When a numeric character position is available, the tool maps it to a line and column; otherwise it presents the original parser message.</p>
+        <h3>Can I use it with large files?</h3><p>Reasonably large inputs work, but parsing still depends on your device’s available memory. For very large or sensitive production data, a local command-line parser may be more appropriate.</p>
+      </article>
+      <aside class="guide-aside" aria-label="JSON quick reference">
+        <div class="quick-card"><p class="eyebrow">Valid values</p><ul><li>Object <code>{'{}'}</code></li><li>Array <code>[]</code></li><li>String <code>"text"</code></li><li>Number <code>42</code></li><li>Boolean <code>true</code></li><li>Null <code>null</code></li></ul></div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import { formatJson, minifyJson, validateJson } from '../../../lib/json';
+
+    const input = document.querySelector<HTMLTextAreaElement>('#json-input');
+    const output = document.querySelector<HTMLTextAreaElement>('#json-output');
+    const inputCount = document.querySelector<HTMLElement>('#input-count');
+    const outputCount = document.querySelector<HTMLElement>('#output-count');
+    const status = document.querySelector<HTMLElement>('#status-message');
+    const copyButton = document.querySelector<HTMLButtonElement>('[data-action="copy"]');
+    const downloadButton = document.querySelector<HTMLButtonElement>('[data-action="download"]');
+    const example = `{
+  "project": "Myztic Tools",
+  "tagline": "Lightweight browser-based tools for developers",
+  "private": true,
+  "features": ["format", "validate", "minify"],
+  "metadata": {
+    "author": "myztic_dev",
+    "version": 1
+  }
+}`;
+
+    const countLabel = (length: number) => `${length.toLocaleString()} ${length === 1 ? 'character' : 'characters'}`;
+
+    function updateCounts() {
+      if (!input || !output || !inputCount || !outputCount) return;
+      inputCount.textContent = countLabel(input.value.length);
+      outputCount.textContent = countLabel(output.value.length);
+      const hasOutput = output.value.length > 0;
+      if (copyButton) copyButton.disabled = !hasOutput;
+      if (downloadButton) downloadButton.disabled = !hasOutput;
+    }
+
+    function setStatus(kind: 'idle' | 'valid' | 'invalid', message: string) {
+      if (!status) return;
+      status.className = `status ${kind}`;
+      const text = status.querySelector('span:last-child');
+      if (text) text.textContent = message;
+    }
+
+    function run(action: 'format' | 'minify' | 'validate') {
+      if (!input || !output) return;
+      const result = action === 'format' ? formatJson(input.value) : action === 'minify' ? minifyJson(input.value) : validateJson(input.value);
+      if (!result.ok) {
+        output.value = '';
+        setStatus('invalid', result.error ?? 'Invalid JSON.');
+      } else {
+        output.value = action === 'validate' ? input.value : result.output;
+        setStatus('valid', action === 'validate' ? 'Valid JSON — no syntax errors found.' : `Valid JSON — ${action === 'format' ? 'formatted' : 'minified'} successfully.`);
+      }
+      updateCounts();
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const action = button.dataset.action;
+        if (action === 'format' || action === 'minify' || action === 'validate') run(action);
+        if (action === 'example' && input) { input.value = example; output && (output.value = ''); setStatus('idle', 'Example loaded. Choose an action.'); updateCounts(); input.focus(); }
+        if (action === 'clear' && input && output) { input.value = ''; output.value = ''; setStatus('idle', 'Cleared. Ready for JSON.'); updateCounts(); input.focus(); }
+        if (action === 'copy' && output?.value) {
+          try { await navigator.clipboard.writeText(output.value); setStatus('valid', 'Output copied to clipboard.'); }
+          catch { setStatus('invalid', 'Clipboard access was blocked. Select the output and copy it manually.'); }
+        }
+        if (action === 'download' && output?.value) {
+          const url = URL.createObjectURL(new Blob([output.value], { type: 'application/json' }));
+          const link = document.createElement('a'); link.href = url; link.download = 'formatted.json'; link.click(); URL.revokeObjectURL(url);
+          setStatus('valid', 'JSON download started.');
+        }
+      });
+    });
+
+    input?.addEventListener('input', updateCounts);
+    input?.addEventListener('keydown', (event) => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); run('format'); } });
+    updateCounts();
+  </script>
+</BaseLayout>
+
+<style>
+  .tool-hero { padding: 4rem 0 2rem; }
+  .tool-hero h1 { margin-bottom: 1rem; font-size: clamp(2.7rem, 7vw, 5rem); }
+  .privacy-banner { display: flex; align-items: center; gap: .65rem; padding: .85rem 1rem; border: 1px solid rgb(121 242 176 / 38%); border-bottom: 0; border-radius: 14px 14px 0 0; background: rgb(121 242 176 / 8%); color: #dcffea; font-size: .9rem; }
+  .privacy-banner span { color: var(--mint); }
+  .tool-shell { overflow: hidden; border: 1px solid var(--line); border-radius: 0 0 14px 14px; background: #0b110e; box-shadow: var(--shadow); }
+  .tool-actions, .result-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .85rem; background: var(--surface); }
+  .tool-actions { border-bottom: 1px solid var(--line); }
+  .tool-actions .button, .result-actions .button { min-height: 40px; padding: .5rem .8rem; font-size: .85rem; }
+  .toolbar-spacer { flex: 1; }
+  .editor-grid { display: grid; }
+  .editor-panel { min-width: 0; }
+  .editor-panel + .editor-panel { border-top: 1px solid var(--line); }
+  .editor-heading { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .85rem; border-bottom: 1px solid var(--line); background: #0d1511; color: var(--muted); font: 700 .72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; text-transform: uppercase; letter-spacing: .04em; }
+  textarea { display: block; width: 100%; min-height: 360px; resize: vertical; padding: 1rem; border: 0; border-radius: 0; background: #09100c; color: #dfffea; font: 14px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; }
+  textarea::placeholder { color: #607168; }
+  textarea:focus { position: relative; z-index: 1; outline-offset: -3px; }
+  #json-output { background: #0c1410; color: #c8f7da; }
+  .result-bar { justify-content: space-between; border-top: 1px solid var(--line); }
+  .status { display: flex; align-items: center; gap: .55rem; margin: 0; color: var(--muted); font-size: .86rem; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #78877e; }
+  .status.valid { color: #baffd4; } .status.valid .status-dot { background: var(--mint); }
+  .status.invalid { color: #ffd1d1; } .status.invalid .status-dot { background: var(--danger); }
+  .result-actions { display: flex; gap: .5rem; }
+  button:disabled { opacity: .42; cursor: not-allowed; }
+  .keyboard-hint { margin: .65rem 0 0; color: #75847b; font-size: .78rem; text-align: right; }
+  kbd { padding: .12rem .35rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--surface); color: var(--muted); font-family: inherit; }
+  .guide-aside { align-self: start; }
+  .quick-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .quick-card ul { margin-bottom: 0; padding-left: 1.25rem; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (min-width: 820px) {
+    .editor-grid { grid-template-columns: 1fr 1fr; }
+    .editor-panel + .editor-panel { border-top: 0; border-left: 1px solid var(--line); }
+    textarea { min-height: 500px; }
+    .guide-aside { position: sticky; top: 90px; }
+  }
+  @media (max-width: 600px) {
+    .toolbar-spacer { display: none; }
+    .tool-actions .button { flex: 1 1 calc(33% - .6rem); }
+    .result-bar, .result-actions { align-items: stretch; }
+    .result-actions { width: 100%; }
+    .result-actions .button { flex: 1; }
+    textarea { min-height: 300px; }
+  }
+</style>

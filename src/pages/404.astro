@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+const title = 'Page not found | Myztic Tools';
+const description = 'The requested Myztic Tools page could not be found.';
+---
+
+<BaseLayout {title} {description} path="404.html" noindex>
+  <section class="hero"><div class="shell"><p class="eyebrow">Error // 404</p><h1>That route returned <span class="gradient-text">undefined.</span></h1><p class="lede">The page may have moved, or the URL may be mistyped.</p><div class="actions"><a class="button" href={withBase()}>Return home</a><a class="button secondary" href={withBase('tools/')}>Browse tools</a></div></div></section>
+</BaseLayout>

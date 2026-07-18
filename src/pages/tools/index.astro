@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolCard from '../../components/ToolCard.astro';
+const title = 'All Developer Tools | Myztic Tools';
+const description = 'Browse private, lightweight browser-based developer tools from Myztic Tools, including the JSON Formatter & Validator.';
+const upcoming = [
+  ['Base64 Encoder & Decoder', 'Encode text to Base64 or decode it locally.', 'ENC_02'],
+  ['URL Encoder & Decoder', 'Safely encode and decode URL components.', 'URL_03'],
+  ['UUID Generator', 'Generate standards-based unique identifiers.', 'ID_04'],
+  ['Unix Timestamp Converter', 'Convert timestamps and human-readable dates.', 'TIME_05'],
+  ['Markdown Table Generator', 'Build clean Markdown tables visually.', 'MD_06'],
+  ['CSS Clamp Generator', 'Create responsive clamp() expressions.', 'CSS_07'],
+  ['Color Converter', 'Convert HEX, RGB, HSL, and related formats.', 'CLR_08'],
+  ['robots.txt Generator', 'Build a clear robots.txt file with guidance.', 'SEO_09'],
+  ['Open Graph Preview', 'Preview social sharing metadata and cards.', 'SEO_10'],
+  ['HTTP Status Code Lookup', 'Find the meaning and use of HTTP status codes.', 'HTTP_11']
+];
+---
+
+<BaseLayout {title} {description} path="tools/">
+  <section class="page-hero">
+    <div class="shell">
+      <p class="eyebrow">Tool directory // 01 live</p>
+      <h1>Developer tools,<br /><span class="gradient-text">without the baggage.</span></h1>
+      <p class="lede">Every tool is designed to do one job well and run entirely in your browser.</p>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="tools-heading">
+    <div class="shell">
+      <h2 id="tools-heading">Available and upcoming</h2>
+      <div class="tool-grid">
+        <ToolCard name="JSON Formatter & Validator" description="Beautify, minify, validate, copy, and download JSON without uploads." code="JSON_01" href="tools/json-formatter/" status="ready" />
+        {upcoming.map(([name, cardDescription, code]) => <ToolCard {name} description={cardDescription} {code} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import { withBase } from '../lib/paths';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>
+      <a class="brand" href={withBase()}><span class="brand-mark" aria-hidden="true">M_</span><span>Myztic Tools</span></a>
+      <p class="footer-note">Lightweight browser-based tools for developers.</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <a href={withBase('tools/')}>Tools</a>
+      <a href={withBase('about/')}>About</a>
+      <a href={withBase('privacy/')}>Privacy</a>
+      <a href={withBase('contact/')}>Contact</a>
+    </nav>
+    <div class="footer-meta">
+      <a href="https://github.com/myzticdev" rel="me noopener" target="_blank">Built by myztic_dev</a>
+      <span>© {year} Myztic Tools</span>
+    </div>
+  </div>
+</footer>

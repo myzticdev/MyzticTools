@@ -1,0 +1,28 @@
+---
+import { withBase } from '../lib/paths';
+const currentPath = Astro.url.pathname;
+const links = [
+  { href: withBase(), label: 'Home' },
+  { href: withBase('tools/'), label: 'All tools' },
+  { href: withBase('about/'), label: 'About' }
+];
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href={withBase()} aria-label="Myztic Tools home">
+      <span class="brand-mark" aria-hidden="true">M_</span>
+      <span>Myztic Tools</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-list">
+        {links.map((link) => (
+          <li><a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a class="github-link" href="https://github.com/myzticdev" rel="me noopener" target="_blank">
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</header>
