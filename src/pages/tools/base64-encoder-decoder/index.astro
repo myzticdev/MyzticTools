@@ -84,7 +84,7 @@ const jsonLd = {
         <h3>Can I decode Base64 with spaces or line breaks?</h3><p>Yes. Harmless whitespace is removed before validation, which supports wrapped Base64 copied from email or formatted documents.</p>
         <h3>Does this tool upload or save my text?</h3><p>No. Encoding, decoding, validation, and copying happen in your browser. The page has no form submission, storage, analytics, or external processing endpoint.</p>
         <h3>Does this support Base64URL?</h3><p>Not currently. Base64URL replaces <code>+</code> and <code>/</code> with <code>-</code> and <code>_</code>. This page intentionally validates the standard Base64 alphabet.</p>
-        <h3>What other tools are available?</h3><p>Format structured data with the <a href={withBase('tools/json-formatter/')}>JSON Formatter & Validator</a>, browse the <a href={withBase('tools/')}>complete tools index</a>, or see the upcoming <a href={withBase('tools/#url-encoder-decoder')}>URL Encoder & Decoder</a>.</p>
+        <h3>What other tools are available?</h3><p>Format structured data with the <a href={withBase('tools/json-formatter/')}>JSON Formatter & Validator</a>, encode URL components with the <a href={withBase('tools/url-encoder-decoder/')}>URL Encoder & Decoder</a>, or browse the <a href={withBase('tools/')}>complete tools index</a>.</p>
       </article>
       <aside class="guide-aside" aria-label="Base64 quick reference">
         <div class="quick-card"><p class="eyebrow">Quick reference</p><ul><li>Text encoding: UTF-8</li><li>Alphabet: <code>A–Z a–z 0–9 + /</code></li><li>Optional padding: <code>=</code></li><li>Whitespace: ignored on decode</li><li>Security: not encryption</li></ul></div>

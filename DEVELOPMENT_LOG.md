@@ -118,3 +118,11 @@ Vitest covers empty input, objects, arrays, deep nesting, numbers, booleans, nul
 - Corrected workflow run `29631079123` completed successfully: both build and deploy jobs passed, including locked installation, tests, Astro build, artifact upload, and Pages deployment.
 - Live verification returned HTTP 200 for all seven pages, sitemap, robots file, manifest, favicon, social image, and referenced base-path assets.
 - The repository already has GitHub Actions enabled as its Pages publishing source; no manual setting change remains.
+# URL Encoder & Decoder
+
+- Added a browser-only URL component encoder and decoder at `/tools/url-encoder-decoder/`.
+- Encoding uses `encodeURIComponent()` with strict RFC 3986 punctuation escaping, including `%20` for spaces and `%21` for exclamation marks.
+- Decoding uses `decodeURIComponent()` and reports malformed percent encoding without crashing.
+- Added copy, clear, and input/output swap controls, visible examples, privacy guidance, responsive styles, and accessible labels/status messaging.
+- Added focused Vitest coverage for Unicode, emoji, reserved characters, plus signs, empty input, malformed sequences, and round trips.
+- Promoted the URL tool to Ready on the homepage and full tools directory, and added it to the sitemap.

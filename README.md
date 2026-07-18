@@ -2,7 +2,7 @@
 
 Myztic Tools is a production-ready static developer tools site by [myztic_dev](https://github.com/myzticdev). It provides lightweight browser-based utilities with no backend, accounts, database, or external production API.
 
-The live utilities are a private JSON Formatter & Validator and a UTF-8 safe Base64 Encoder & Decoder. Tool input is processed in memory with browser-native JavaScript and is never uploaded.
+The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, and a URL Encoder & Decoder. Tool input is processed in memory with browser-native JavaScript and is never uploaded.
 
 ## Current features
 
@@ -14,6 +14,8 @@ The live utilities are a private JSON Formatter & Validator and a UTF-8 safe Bas
 - Base64 encoding and decoding for ASCII, Unicode, emoji, multiline text, JSON, URLs, and symbols
 - Standard padded and reasonable unpadded Base64 decoding with whitespace tolerance and useful invalid-input errors
 - Base64 copy, clear, example loading, input/output character counts, and accessible live status messages
+- URL component encoding with UTF-8 support, `%20` spaces, strict RFC 3986 punctuation encoding, and graceful malformed-input errors
+- URL decode, copy, clear, and input/output swap actions with accessible labels and live status messages
 - Browser-only processing with no analytics, telemetry, forms, or advertising scripts
 - Unique page metadata, canonical URLs, social cards, sitemap, robots file, manifest, and favicon
 - Accessible labels, landmarks, live status messages, visible focus, reduced-motion support, and keyboard shortcut
@@ -58,7 +60,7 @@ The Base64 tool is available at:
 
 Its testable core lives in `src/lib/base64.ts`. Text is converted through `TextEncoder` and `TextDecoder`, so Unicode is encoded as UTF-8 instead of being passed directly to `btoa()` or `atob()`. Decoding accepts standard Base64 with valid padding, reasonable missing padding, and harmless whitespace or line breaks. It rejects malformed standard Base64 and byte sequences that are not valid UTF-8.
 
-Focused coverage lives in `tests/base64.test.ts` and includes ASCII, Unicode, emoji, multiline text, JSON, URLs, symbols, padding variants, whitespace, empty input, malformed input, invalid UTF-8, and round trips. On July 18, 2026, the bundled Node 24 runtime produced 20 passing Base64 tests and 37 passing tests overall; Astro checked 21 files without diagnostics and built all 8 static pages successfully. The machine-default Node 19 runtime is too old for the current Astro/Vitest dependencies, so local verification used the bundled Node 24 runtime that matches CI.
+Focused coverage lives in `tests/base64.test.ts` and includes ASCII, Unicode, emoji, multiline text, JSON, URLs, symbols, padding variants, whitespace, empty input, malformed input, invalid UTF-8, and round trips. On July 18, 2026, the bundled Node 24 runtime produced 20 passing Base64 tests and 47 passing tests overall; Astro checked 24 files without diagnostics and built all 9 static pages successfully. The machine-default Node 19 runtime is too old for the current Astro/Vitest dependencies, so local verification used the bundled Node 24 runtime that matches CI.
 
 Manual browser review remains:
 
@@ -70,6 +72,25 @@ Manual browser review remains:
 6. Try Copy output, Load example, and Clear.
 7. Check the page at mobile width.
 8. Follow the JSON Formatter and Tools index links.
+
+## URL Encoder & Decoder
+
+The URL tool is available at:
+
+`https://myzticdev.github.io/MyzticTools/tools/url-encoder-decoder/`
+
+Its testable core lives in `src/lib/url.ts`. Encoding is based on `encodeURIComponent()` with strict RFC 3986 handling for punctuation that the browser leaves unescaped. Decoding uses `decodeURIComponent()` and converts malformed percent sequences into a clear error result rather than throwing into the interface.
+
+Focused coverage lives in `tests/url.test.ts` and includes spaces, reserved characters, Unicode, emoji, multiline text, plus-sign behavior, empty input, malformed percent sequences, and round trips.
+
+Manual browser review:
+
+1. Encode `hello world!` and confirm `hello%20world%21`.
+2. Decode `hello%20world%21` and confirm `hello world!`.
+3. Round-trip non-English text and emoji.
+4. Confirm `%`, `%GG`, and incomplete UTF-8 sequences show a clear error.
+5. Try Copy Output, Clear, and Swap Input/Output.
+6. Check the workspace and toolbar at mobile width.
 
 ## GitHub Pages deployment
 

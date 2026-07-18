@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+import { withBase } from '../../../lib/paths';
+
+const title = 'URL Encoder & Decoder - Private browser tool';
+const description = 'Encode text for safe use in URL components or decode percent-encoded strings locally in your browser, with UTF-8 support and clear malformed-input errors.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Myztic Tools URL Encoder & Decoder',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any web browser',
+  url: 'https://myzticdev.github.io/MyzticTools/tools/url-encoder-decoder/',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'myztic_dev', url: 'https://github.com/myzticdev' }
+};
+---
+
+<BaseLayout {title} {description} path="tools/url-encoder-decoder/" {jsonLd}>
+  <section class="tool-hero">
+    <div class="shell">
+      <p class="eyebrow">URL_03 // Available now</p>
+      <h1>URL Encoder<br /><span class="gradient-text">& Decoder</span></h1>
+      <p class="lede">Encode and decode URL-safe text locally in your browser.</p>
+    </div>
+  </section>
+
+  <section class="shell" aria-label="URL encoder and decoder workspace">
+    <div class="privacy-banner"><span aria-hidden="true">●</span><strong>Runs locally in your browser. Your text is never uploaded.</strong></div>
+    <div class="tool-shell">
+      <div class="tool-actions" role="toolbar" aria-label="URL encoding actions">
+        <button class="button" type="button" data-action="encode">Encode</button>
+        <button class="button secondary" type="button" data-action="decode">Decode</button>
+        <button class="button ghost" type="button" data-action="swap">Swap Input/Output</button>
+        <span class="toolbar-spacer"></span>
+        <button class="button ghost" type="button" data-action="copy" disabled>Copy Output</button>
+        <button class="button ghost" type="button" data-action="clear">Clear</button>
+      </div>
+
+      <div class="editor-grid">
+        <section class="editor-panel">
+          <div class="editor-heading"><label for="url-input">Text or URL-encoded input</label><span id="input-count">0 characters</span></div>
+          <textarea id="url-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Enter readable text to encode, or percent-encoded text to decode…" aria-describedby="status-message input-help"></textarea>
+          <span id="input-help" class="sr-only">Enter text and choose Encode, or enter percent-encoded text and choose Decode.</span>
+        </section>
+        <section class="editor-panel">
+          <div class="editor-heading"><label for="url-output">Output</label><span id="output-count">0 characters</span></div>
+          <textarea id="url-output" readonly spellcheck="false" aria-describedby="status-message" placeholder="Encoded or decoded output appears here."></textarea>
+        </section>
+      </div>
+
+      <div class="result-bar">
+        <p id="status-message" class="status idle" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span>Ready to encode or decode.</span></p>
+      </div>
+    </div>
+    <p class="keyboard-hint">Example: <code>hello world!</code> → <code>hello%20world%21</code></p>
+  </section>
+
+  <section class="section"><div class="shell"><AdPlaceholder /></div></section>
+
+  <section class="section" aria-labelledby="guide-heading">
+    <div class="shell content-grid">
+      <article class="prose">
+        <p class="eyebrow">Guide // URL components</p>
+        <h2 id="guide-heading">Make text safe inside a URL.</h2>
+        <h3>What is this useful for?</h3>
+        <p>Useful for query strings, API testing, OAuth redirect URLs, tracking links, and debugging encoded URLs.</p>
+        <h3>How encoding works</h3>
+        <p>The tool uses the browser's <code>encodeURIComponent()</code> behavior and applies strict percent encoding to the remaining RFC 3986 reserved punctuation. UTF-8 text, including emoji and non-English characters, is preserved. Spaces become <code>%20</code>, never <code>+</code>.</p>
+        <h3>How decoding works</h3>
+        <p>Decoding uses <code>decodeURIComponent()</code>. If a percent sign is incomplete, contains non-hexadecimal characters, or represents malformed UTF-8, the tool shows a clear error and leaves the output empty.</p>
+        <h3>Example</h3>
+        <p><strong>Normal:</strong> <code>hello world!</code><br /><strong>Encoded:</strong> <code>hello%20world%21</code></p>
+        <h3>Privacy</h3>
+        <p>Everything runs client-side. There are no API calls, tracking requests, form submissions, or servers receiving your input.</p>
+        <h3>What other tools are available?</h3>
+        <p>Work with structured data using the <a href={withBase('tools/json-formatter/')}>JSON Formatter & Validator</a>, convert text with the <a href={withBase('tools/base64-encoder-decoder/')}>Base64 Encoder & Decoder</a>, or browse the <a href={withBase('tools/')}>complete tools index</a>.</p>
+      </article>
+      <aside class="guide-aside" aria-label="URL encoding quick reference">
+        <div class="quick-card">
+          <p class="eyebrow">Quick reference</p>
+          <ul>
+            <li>Text encoding: UTF-8</li>
+            <li>Spaces: <code>%20</code></li>
+            <li>Percent format: <code>%HH</code></li>
+            <li>Plus signs: preserved as <code>+</code></li>
+            <li>Processing: browser only</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import { decodeUrlComponent, encodeUrlComponent } from '../../../lib/url';
+
+    const input = document.querySelector<HTMLTextAreaElement>('#url-input');
+    const output = document.querySelector<HTMLTextAreaElement>('#url-output');
+    const inputCount = document.querySelector<HTMLElement>('#input-count');
+    const outputCount = document.querySelector<HTMLElement>('#output-count');
+    const status = document.querySelector<HTMLElement>('#status-message');
+    const copyButton = document.querySelector<HTMLButtonElement>('[data-action="copy"]');
+
+    const countLabel = (length: number) => `${length.toLocaleString()} ${length === 1 ? 'character' : 'characters'}`;
+
+    function updateCounts() {
+      if (!input || !output || !inputCount || !outputCount) return;
+      inputCount.textContent = countLabel(input.value.length);
+      outputCount.textContent = countLabel(output.value.length);
+      if (copyButton) copyButton.disabled = output.value.length === 0;
+    }
+
+    function setStatus(kind: 'idle' | 'valid' | 'invalid', message: string) {
+      if (!status) return;
+      status.className = `status ${kind}`;
+      const text = status.querySelector('span:last-child');
+      if (text) text.textContent = message;
+    }
+
+    function run(action: 'encode' | 'decode') {
+      if (!input || !output) return;
+      const result = action === 'encode' ? encodeUrlComponent(input.value) : decodeUrlComponent(input.value);
+      output.value = result.ok ? result.output : '';
+      setStatus(result.ok ? 'valid' : 'invalid', result.ok ? `${action === 'encode' ? 'Encoded' : 'Decoded'} successfully.` : (result.error ?? 'Unable to convert the input.'));
+      updateCounts();
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const action = button.dataset.action;
+        if (action === 'encode' || action === 'decode') run(action);
+        if (action === 'swap' && input && output) {
+          const previousInput = input.value;
+          input.value = output.value;
+          output.value = previousInput;
+          setStatus('idle', 'Input and output swapped.');
+          updateCounts();
+          input.focus();
+        }
+        if (action === 'clear' && input && output) {
+          input.value = '';
+          output.value = '';
+          setStatus('idle', 'Cleared. Ready to encode or decode.');
+          updateCounts();
+          input.focus();
+        }
+        if (action === 'copy' && output?.value) {
+          try {
+            await navigator.clipboard.writeText(output.value);
+            setStatus('valid', 'Output copied to clipboard.');
+          } catch {
+            setStatus('invalid', 'Clipboard access was blocked. Select the output and copy it manually.');
+          }
+        }
+      });
+    });
+
+    input?.addEventListener('input', updateCounts);
+    updateCounts();
+  </script>
+</BaseLayout>
+
+<style>
+  .tool-hero { padding: 4rem 0 2rem; }
+  .tool-hero h1 { margin-bottom: 1rem; font-size: clamp(2.7rem, 7vw, 5rem); }
+  .privacy-banner { display: flex; align-items: center; gap: .65rem; padding: .85rem 1rem; border: 1px solid rgb(121 242 176 / 38%); border-bottom: 0; border-radius: 14px 14px 0 0; background: rgb(121 242 176 / 8%); color: #dcffea; font-size: .9rem; }
+  .privacy-banner span { color: var(--mint); }
+  .tool-shell { overflow: hidden; border: 1px solid var(--line); border-radius: 0 0 14px 14px; background: #0b110e; box-shadow: var(--shadow); }
+  .tool-actions, .result-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .85rem; background: var(--surface); }
+  .tool-actions { border-bottom: 1px solid var(--line); }
+  .tool-actions .button { min-height: 40px; padding: .5rem .8rem; font-size: .85rem; }
+  .toolbar-spacer { flex: 1; }
+  .editor-grid { display: grid; }
+  .editor-panel { min-width: 0; }
+  .editor-panel + .editor-panel { border-top: 1px solid var(--line); }
+  .editor-heading { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .85rem; border-bottom: 1px solid var(--line); background: #0d1511; color: var(--muted); font: 700 .72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; text-transform: uppercase; letter-spacing: .04em; }
+  textarea { display: block; width: 100%; min-height: 360px; resize: vertical; padding: 1rem; border: 0; border-radius: 0; background: #09100c; color: #dfffea; font: 14px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; }
+  textarea::placeholder { color: #607168; }
+  textarea:focus { position: relative; z-index: 1; outline-offset: -3px; }
+  #url-output { background: #0c1410; color: #c8f7da; }
+  .result-bar { min-height: 58px; justify-content: space-between; border-top: 1px solid var(--line); }
+  .status { display: flex; align-items: center; gap: .55rem; margin: 0; color: var(--muted); font-size: .86rem; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #78877e; }
+  .status.valid { color: #baffd4; }
+  .status.valid .status-dot { background: var(--mint); }
+  .status.invalid { color: #ffd1d1; }
+  .status.invalid .status-dot { background: var(--danger); }
+  button:disabled { opacity: .42; cursor: not-allowed; }
+  .keyboard-hint { margin: .65rem 0 0; color: #75847b; font-size: .78rem; text-align: right; }
+  .keyboard-hint code { color: var(--muted); }
+  .guide-aside { align-self: start; }
+  .quick-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .quick-card ul { margin-bottom: 0; padding-left: 1.25rem; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (min-width: 820px) {
+    .editor-grid { grid-template-columns: 1fr 1fr; }
+    .editor-panel + .editor-panel { border-top: 0; border-left: 1px solid var(--line); }
+    textarea { min-height: 500px; }
+    .guide-aside { position: sticky; top: 90px; }
+  }
+  @media (max-width: 680px) {
+    .toolbar-spacer { display: none; }
+    .tool-actions .button { flex: 1 1 calc(50% - .6rem); }
+    textarea { min-height: 280px; }
+    .keyboard-hint { text-align: left; }
+  }
+</style>
