@@ -63,7 +63,7 @@ Concurrency protection cancels an outdated Pages run when a newer one begins. Th
 
 `https://myzticdev.github.io/MyztictTools/`
 
-One GitHub setting may be required once: open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. GitHub's current documentation says custom-workflow publishing must be enabled for the repository. If the workflow deploy job reports that Pages is not enabled, confirm this setting and rerun the workflow.
+No one-time Pages setting is currently required for this repository: the GitHub Actions source is enabled and the site has deployed successfully. For a fork or a newly created replacement repository, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions** if the deploy job reports that Pages is not enabled.
 
 The deployment follows the current [GitHub custom workflow guidance](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [Astro GitHub Pages guidance](https://docs.astro.build/en/guides/deploy/github/).
 
