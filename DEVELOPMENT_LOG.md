@@ -1,5 +1,53 @@
 # Development log
 
+## 2026-07-18 — Base64 Encoder & Decoder
+
+### Implementation
+
+- Added the working tool page at `/tools/base64-encoder-decoder/`, compatible with the `/MyztictTools/` GitHub Pages base path.
+- Added `src/lib/base64.ts` with separate, unit-testable UTF-8 encoding and decoding logic.
+- Used `TextEncoder` and fatal `TextDecoder` validation around browser-native Base64 conversion so Unicode, emoji, multiline text, JSON, URLs, and symbols round-trip safely.
+- Accepted standard padded Base64, reasonable missing padding, and harmless whitespace or line breaks while rejecting invalid alphabet, structure, and UTF-8 bytes.
+- Added encode, decode, copy, clear, example, character counts, accessible live statuses, empty-input guidance, padding guidance, and the existing inactive ad placeholder pattern.
+- Added original guide, error, security, and FAQ content; clarified that Base64 is encoding rather than encryption.
+- Added unique canonical, Open Graph, Twitter/X, and accurate `WebApplication` metadata through the existing shared layout.
+- Marked Base64 available on the home page and tools index; updated the footer, sitemap, privacy wording, and related-tool links. Remaining future tools stay marked “Coming soon.”
+- Added no fetch calls, form submissions, persistence, analytics, ad scripts, backend, database, account system, or external API.
+
+### Tests added
+
+`tests/base64.test.ts` covers the required `hello` value, Myztic Tools, Unicode, emoji, multiline text, JSON, URLs, symbols, empty input, padded input, unpadded input, whitespace/newlines, invalid Base64, invalid UTF-8, and round trips.
+
+### Validation results
+
+- Focused Base64 tests with bundled Node 24: 1 file passed, 20 tests passed.
+- Full Vitest suite with bundled Node 24: 2 files passed, 37 tests passed, including all existing JSON tests.
+- Astro check: 21 files checked with 0 errors, 0 warnings, and 0 hints.
+- Static production build: succeeded with 8 pages, including the new Base64 route.
+- Generated-output review confirmed the canonical URL and internal links retain the `/MyztictTools/` project base path.
+- Source and generated-client scans found no fetch, beacon, analytics, advertising-network, or form submission code connected to tool input.
+- The machine-default Node 19 runtime was skipped after it proved incompatible with the repository’s Node 24 toolchain; final checks use the bundled Node 24 runtime that matches CI.
+- Manual browser interaction and responsive visual review are left to the checklist below.
+
+### Manual browser checklist
+
+1. Open `/tools/base64-encoder-decoder/`.
+2. Encode `hello` and confirm output is `aGVsbG8=`.
+3. Decode `aGVsbG8=` and confirm output is `hello`.
+4. Encode and decode emoji text like `hello 👋`.
+5. Try invalid input like `not base64!!` and confirm a clear error appears.
+6. Use Copy output.
+7. Use Load example.
+8. Use Clear.
+9. Check the page on mobile width.
+10. Click links to JSON Formatter and Tools index.
+
+### Assumptions
+
+- Standard Base64 is in scope; Base64URL input using `-` and `_` remains intentionally unsupported and is identified in the page FAQ.
+- Empty input is treated as a clear, non-crashing validation state rather than encoding an empty string to another empty string.
+- Existing GitHub Pages capitalization remains `/MyztictTools/`, matching the repository configuration and deployed canonical URL.
+
 ## 2026-07-18 — Initial production release
 
 ### Architecture decisions

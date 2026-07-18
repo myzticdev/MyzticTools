@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+import { withBase } from '../../../lib/paths';
+
+const title = 'Base64 Encoder & Decoder — Free UTF-8 browser tool';
+const description = 'Encode text to Base64 or decode Base64 to UTF-8 text privately in your browser. Supports Unicode, emoji, padding, and whitespace with no uploads.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Myztic Tools Base64 Encoder & Decoder',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any web browser',
+  url: 'https://myzticdev.github.io/MyztictTools/tools/base64-encoder-decoder/',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'myztic_dev', url: 'https://github.com/myzticdev' }
+};
+---
+
+<BaseLayout {title} {description} path="tools/base64-encoder-decoder/" {jsonLd}>
+  <section class="tool-hero">
+    <div class="shell">
+      <p class="eyebrow">ENC_02 // Available now</p>
+      <h1>Base64 Encoder<br /><span class="gradient-text">& Decoder</span></h1>
+      <p class="lede">Convert UTF-8 text and standard Base64 locally, without sending your input anywhere.</p>
+    </div>
+  </section>
+
+  <section class="shell" aria-label="Base64 encoder and decoder workspace">
+    <div class="privacy-banner"><span aria-hidden="true">●</span><strong>Your text stays in your browser and is never uploaded.</strong></div>
+    <div class="tool-shell">
+      <div class="tool-actions" role="toolbar" aria-label="Base64 actions">
+        <button class="button" type="button" data-action="encode">Encode to Base64</button>
+        <button class="button secondary" type="button" data-action="decode">Decode from Base64</button>
+        <span class="toolbar-spacer"></span>
+        <button class="button ghost" type="button" data-action="example">Load example</button>
+        <button class="button ghost" type="button" data-action="clear">Clear</button>
+      </div>
+
+      <div class="editor-grid">
+        <section class="editor-panel">
+          <div class="editor-heading"><label for="base64-input">Text or Base64 input</label><span id="input-count">0 characters</span></div>
+          <textarea id="base64-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Enter UTF-8 text to encode, or Base64 to decode…" aria-describedby="status-message input-help"></textarea>
+          <span id="input-help" class="sr-only">Enter text and choose Encode to Base64, or enter Base64 and choose Decode from Base64.</span>
+        </section>
+        <section class="editor-panel">
+          <div class="editor-heading"><label for="base64-output">Output</label><span id="output-count">0 characters</span></div>
+          <textarea id="base64-output" readonly spellcheck="false" placeholder="Encoded or decoded output appears here."></textarea>
+        </section>
+      </div>
+
+      <div class="result-bar">
+        <p id="status-message" class="status idle" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><span>Ready to encode or decode.</span></p>
+        <div class="result-actions">
+          <button class="button ghost" type="button" data-action="copy" disabled>Copy output</button>
+        </div>
+      </div>
+    </div>
+    <p class="keyboard-hint">Standard Base64 commonly uses one or two <code>=</code> characters as padding. This decoder also accepts valid unpadded input.</p>
+  </section>
+
+  <section class="section"><div class="shell"><AdPlaceholder /></div></section>
+
+  <section class="section" aria-labelledby="guide-heading">
+    <div class="shell content-grid">
+      <article class="prose">
+        <p class="eyebrow">Guide // Base64 fundamentals</p>
+        <h2 id="guide-heading">Convert text without losing Unicode.</h2>
+        <h3>What is Base64?</h3>
+        <p>Base64 represents binary data with a limited set of text characters: letters, numbers, <code>+</code>, and <code>/</code>. It is useful when data must travel through a text-only format, such as a JSON field, email body, or data URL.</p>
+        <h3>How to encode text to Base64</h3>
+        <ol><li>Enter text in the input area, including any Unicode characters, emoji, symbols, or line breaks.</li><li>Select <strong>Encode to Base64</strong>.</li><li>Review or copy the encoded output.</li></ol>
+        <h3>How to decode Base64</h3>
+        <ol><li>Paste standard Base64 into the input area.</li><li>Select <strong>Decode from Base64</strong>.</li><li>Review the decoded UTF-8 text or follow the error message if the input is malformed.</li></ol>
+        <h3>UTF-8 and Unicode support</h3>
+        <p>This tool converts text to UTF-8 bytes before encoding and validates UTF-8 while decoding. That keeps characters such as accented letters, non-Latin scripts, and emoji intact instead of relying on <code>btoa()</code> or <code>atob()</code> directly on Unicode strings.</p>
+        <h3>Common Base64 errors</h3>
+        <ul><li>Characters outside the standard Base64 alphabet, such as <code>-</code> or <code>_</code> from the Base64URL variant.</li><li>An impossible character count, misplaced <code>=</code> padding, or too much padding.</li><li>Valid Base64 bytes that do not represent valid UTF-8 text.</li><li>Copying a prefix such as <code>data:text/plain;base64,</code> along with the encoded value.</li></ul>
+        <h3>Base64 encoding is not encryption</h3>
+        <p>Base64 does not use a key and is easy for anyone to reverse. It is an encoding format, not encryption, so never use it to hide passwords, tokens, private keys, or other secrets.</p>
+        <h2>Frequently asked questions</h2>
+        <h3>Does Base64 require <code>=</code> padding?</h3><p>Standard Base64 uses <code>=</code> padding so the length is a multiple of four. Some systems omit it. This tool accepts correctly padded values and restores missing padding when the remaining input can be interpreted safely.</p>
+        <h3>Can I decode Base64 with spaces or line breaks?</h3><p>Yes. Harmless whitespace is removed before validation, which supports wrapped Base64 copied from email or formatted documents.</p>
+        <h3>Does this tool upload or save my text?</h3><p>No. Encoding, decoding, validation, and copying happen in your browser. The page has no form submission, storage, analytics, or external processing endpoint.</p>
+        <h3>Does this support Base64URL?</h3><p>Not currently. Base64URL replaces <code>+</code> and <code>/</code> with <code>-</code> and <code>_</code>. This page intentionally validates the standard Base64 alphabet.</p>
+        <h3>What other tools are available?</h3><p>Format structured data with the <a href={withBase('tools/json-formatter/')}>JSON Formatter & Validator</a>, browse the <a href={withBase('tools/')}>complete tools index</a>, or see the upcoming <a href={withBase('tools/#url-encoder-decoder')}>URL Encoder & Decoder</a>.</p>
+      </article>
+      <aside class="guide-aside" aria-label="Base64 quick reference">
+        <div class="quick-card"><p class="eyebrow">Quick reference</p><ul><li>Text encoding: UTF-8</li><li>Alphabet: <code>A–Z a–z 0–9 + /</code></li><li>Optional padding: <code>=</code></li><li>Whitespace: ignored on decode</li><li>Security: not encryption</li></ul></div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import { decodeBase64, encodeBase64 } from '../../../lib/base64';
+
+    const input = document.querySelector<HTMLTextAreaElement>('#base64-input');
+    const output = document.querySelector<HTMLTextAreaElement>('#base64-output');
+    const inputCount = document.querySelector<HTMLElement>('#input-count');
+    const outputCount = document.querySelector<HTMLElement>('#output-count');
+    const status = document.querySelector<HTMLElement>('#status-message');
+    const copyButton = document.querySelector<HTMLButtonElement>('[data-action="copy"]');
+    const example = 'Myztic Tools makes UTF-8 safe. Hello 👋\nSymbols: + / = & ?';
+
+    const countLabel = (length: number) => `${length.toLocaleString()} ${length === 1 ? 'character' : 'characters'}`;
+
+    function updateCounts() {
+      if (!input || !output || !inputCount || !outputCount) return;
+      inputCount.textContent = countLabel(input.value.length);
+      outputCount.textContent = countLabel(output.value.length);
+      if (copyButton) copyButton.disabled = output.value.length === 0;
+    }
+
+    function setStatus(kind: 'idle' | 'valid' | 'invalid', message: string) {
+      if (!status) return;
+      status.className = `status ${kind}`;
+      const text = status.querySelector('span:last-child');
+      if (text) text.textContent = message;
+    }
+
+    function run(action: 'encode' | 'decode') {
+      if (!input || !output) return;
+      const result = action === 'encode' ? encodeBase64(input.value) : decodeBase64(input.value);
+      output.value = result.ok ? result.output : '';
+      setStatus(result.ok ? 'valid' : 'invalid', result.ok ? `${action === 'encode' ? 'Encoded' : 'Decoded'} successfully.` : (result.error ?? 'Unable to convert the input.'));
+      updateCounts();
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const action = button.dataset.action;
+        if (action === 'encode' || action === 'decode') run(action);
+        if (action === 'example' && input && output) { input.value = example; output.value = ''; setStatus('idle', 'Example loaded. Choose Encode to Base64.'); updateCounts(); input.focus(); }
+        if (action === 'clear' && input && output) { input.value = ''; output.value = ''; setStatus('idle', 'Cleared. Ready to encode or decode.'); updateCounts(); input.focus(); }
+        if (action === 'copy' && output?.value) {
+          try { await navigator.clipboard.writeText(output.value); setStatus('valid', 'Output copied to clipboard.'); }
+          catch { setStatus('invalid', 'Clipboard access was blocked. Select the output and copy it manually.'); }
+        }
+      });
+    });
+
+    input?.addEventListener('input', updateCounts);
+    updateCounts();
+  </script>
+</BaseLayout>
+
+<style>
+  .tool-hero { padding: 4rem 0 2rem; }
+  .tool-hero h1 { margin-bottom: 1rem; font-size: clamp(2.7rem, 7vw, 5rem); }
+  .privacy-banner { display: flex; align-items: center; gap: .65rem; padding: .85rem 1rem; border: 1px solid rgb(121 242 176 / 38%); border-bottom: 0; border-radius: 14px 14px 0 0; background: rgb(121 242 176 / 8%); color: #dcffea; font-size: .9rem; }
+  .privacy-banner span { color: var(--mint); }
+  .tool-shell { overflow: hidden; border: 1px solid var(--line); border-radius: 0 0 14px 14px; background: #0b110e; box-shadow: var(--shadow); }
+  .tool-actions, .result-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .85rem; background: var(--surface); }
+  .tool-actions { border-bottom: 1px solid var(--line); }
+  .tool-actions .button, .result-actions .button { min-height: 40px; padding: .5rem .8rem; font-size: .85rem; }
+  .toolbar-spacer { flex: 1; }
+  .editor-grid { display: grid; }
+  .editor-panel { min-width: 0; }
+  .editor-panel + .editor-panel { border-top: 1px solid var(--line); }
+  .editor-heading { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .85rem; border-bottom: 1px solid var(--line); background: #0d1511; color: var(--muted); font: 700 .72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; text-transform: uppercase; letter-spacing: .04em; }
+  textarea { display: block; width: 100%; min-height: 360px; resize: vertical; padding: 1rem; border: 0; border-radius: 0; background: #09100c; color: #dfffea; font: 14px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 2; }
+  textarea::placeholder { color: #607168; }
+  textarea:focus { position: relative; z-index: 1; outline-offset: -3px; }
+  #base64-output { background: #0c1410; color: #c8f7da; }
+  .result-bar { justify-content: space-between; border-top: 1px solid var(--line); }
+  .status { display: flex; align-items: center; gap: .55rem; margin: 0; color: var(--muted); font-size: .86rem; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #78877e; }
+  .status.valid { color: #baffd4; } .status.valid .status-dot { background: var(--mint); }
+  .status.invalid { color: #ffd1d1; } .status.invalid .status-dot { background: var(--danger); }
+  .result-actions { display: flex; gap: .5rem; }
+  button:disabled { opacity: .42; cursor: not-allowed; }
+  .keyboard-hint { margin: .65rem 0 0; color: #75847b; font-size: .78rem; text-align: right; }
+  .keyboard-hint code { color: var(--muted); }
+  .guide-aside { align-self: start; }
+  .quick-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .quick-card ul { margin-bottom: 0; padding-left: 1.25rem; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (min-width: 820px) {
+    .editor-grid { grid-template-columns: 1fr 1fr; }
+    .editor-panel + .editor-panel { border-top: 0; border-left: 1px solid var(--line); }
+    textarea { min-height: 500px; }
+    .guide-aside { position: sticky; top: 90px; }
+  }
+  @media (max-width: 600px) {
+    .toolbar-spacer { display: none; }
+    .tool-actions .button { flex: 1 1 calc(50% - .6rem); }
+    .result-bar, .result-actions { align-items: stretch; }
+    .result-actions { width: 100%; }
+    .result-actions .button { flex: 1; }
+    textarea { min-height: 300px; }
+  }
+</style>

@@ -2,7 +2,7 @@
 
 Myztic Tools is a production-ready static developer tools site by [myztic_dev](https://github.com/myzticdev). It provides lightweight browser-based utilities with no backend, accounts, database, or external production API.
 
-The first live utility is a private JSON Formatter & Validator. Tool input is processed in memory with browser-native JavaScript and is never uploaded.
+The live utilities are a private JSON Formatter & Validator and a UTF-8 safe Base64 Encoder & Decoder. Tool input is processed in memory with browser-native JavaScript and is never uploaded.
 
 ## Current features
 
@@ -11,6 +11,9 @@ The first live utility is a private JSON Formatter & Validator. Tool input is pr
 - JSON minification and validation
 - Useful parser errors with estimated line and column when the browser reports a position
 - Copy, `.json` download, clear, example loading, and character counts
+- Base64 encoding and decoding for ASCII, Unicode, emoji, multiline text, JSON, URLs, and symbols
+- Standard padded and reasonable unpadded Base64 decoding with whitespace tolerance and useful invalid-input errors
+- Base64 copy, clear, example loading, input/output character counts, and accessible live status messages
 - Browser-only processing with no analytics, telemetry, forms, or advertising scripts
 - Unique page metadata, canonical URLs, social cards, sitemap, robots file, manifest, and favicon
 - Accessible labels, landmarks, live status messages, visible focus, reduced-motion support, and keyboard shortcut
@@ -46,6 +49,27 @@ npm run preview   # Preview the production build
 ```
 
 The production output is written to `dist/`.
+
+## Base64 Encoder & Decoder
+
+The Base64 tool is available at:
+
+`https://myzticdev.github.io/MyztictTools/tools/base64-encoder-decoder/`
+
+Its testable core lives in `src/lib/base64.ts`. Text is converted through `TextEncoder` and `TextDecoder`, so Unicode is encoded as UTF-8 instead of being passed directly to `btoa()` or `atob()`. Decoding accepts standard Base64 with valid padding, reasonable missing padding, and harmless whitespace or line breaks. It rejects malformed standard Base64 and byte sequences that are not valid UTF-8.
+
+Focused coverage lives in `tests/base64.test.ts` and includes ASCII, Unicode, emoji, multiline text, JSON, URLs, symbols, padding variants, whitespace, empty input, malformed input, invalid UTF-8, and round trips. On July 18, 2026, the bundled Node 24 runtime produced 20 passing Base64 tests and 37 passing tests overall; Astro checked 21 files without diagnostics and built all 8 static pages successfully. The machine-default Node 19 runtime is too old for the current Astro/Vitest dependencies, so local verification used the bundled Node 24 runtime that matches CI.
+
+Manual browser review remains:
+
+1. Open `/tools/base64-encoder-decoder/`.
+2. Encode `hello` and confirm `aGVsbG8=`.
+3. Decode `aGVsbG8=` and confirm `hello`.
+4. Round-trip `hello 👋`.
+5. Confirm `not base64!!` shows a clear error.
+6. Try Copy output, Load example, and Clear.
+7. Check the page at mobile width.
+8. Follow the JSON Formatter and Tools index links.
 
 ## GitHub Pages deployment
 
@@ -128,7 +152,7 @@ Before adding AdSense or another network:
 
 ## Privacy considerations
 
-- JSON input is never sent through `fetch`, forms, beacons, analytics, or logging.
+- JSON and Base64 input is never sent through `fetch`, forms, beacons, analytics, or logging.
 - Current tool state exists only in page memory.
 - Download uses a temporary browser `Blob` URL.
 - Copy uses the browser clipboard API after an explicit button action.
