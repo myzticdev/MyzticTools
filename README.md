@@ -2,7 +2,7 @@
 
 Myztic Tools is a production-ready static developer tools site by [myztic_dev](https://github.com/myzticdev). It provides lightweight browser-based utilities with no backend, accounts, database, or external production API.
 
-The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, and a Unix Timestamp Converter. Tool input and generated values are processed in memory with browser-native JavaScript and are never uploaded.
+The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, a Unix Timestamp Converter, and a Markdown Table Generator. Tool input and generated values are processed in memory with browser-native JavaScript and are never uploaded.
 
 ## Current features
 
@@ -20,6 +20,8 @@ The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64
 - UUID uppercase, lowercase, hyphen formatting, Copy All, individual copy, clear, and accessible validation feedback
 - Unix timestamp conversion between seconds, milliseconds, readable Local/UTC dates, and ISO 8601 values
 - Date-to-timestamp conversion with explicit Local or UTC interpretation, relative time, a pausable current-time utility, transfer actions, and graceful clipboard errors
+- Accessible Markdown table editing, row and column operations, per-column alignment, live GFM output, safe rendered preview, copy, and `.md` download
+- Dependency-free CSV/TSV import with quoted CSV handling, delimiter detection, uneven-row normalization, and explicit limits
 - Browser-only processing with no analytics, telemetry, forms, or advertising scripts
 - Unique page metadata, canonical URLs, social cards, sitemap, robots file, manifest, and favicon
 - Accessible labels, landmarks, live status messages, visible focus, reduced-motion support, and keyboard shortcut
@@ -134,6 +136,25 @@ Manual browser review:
 5. Test all copy controls, including blocked clipboard behavior where browser permissions can be changed.
 6. Check the complete interface at mobile width and with reduced motion enabled.
 
+## Markdown Table Generator
+
+The Markdown table tool is available at:
+
+`https://myzticdev.github.io/MyzticTools/tools/markdown-table-generator/`
+
+Its reusable core lives in `src/lib/markdownTable.ts`. It generates GitHub-Flavored Markdown, escapes pipes and literal backslashes, converts line breaks to `<br>`, encodes entered HTML as text, and keeps table operations and import parsing independent of the DOM. CSV support handles quoted fields, commas in quotes, escaped double quotes, empty values, CRLF/LF input, and malformed-quote rejection. TSV and auto-detection are also supported without a parsing dependency.
+
+Focused coverage lives in `tests/markdownTable.test.ts` and checks generation, one-column and empty-cell tables, every alignment, mixed alignment, escaping, multiline values, Unicode and emoji, safe preview data, CSV/TSV edge cases, normalization, malformed input, row/column operations, and maximum limits.
+
+Manual browser review:
+
+1. Edit every heading and body cell, then add, remove, duplicate, and reorder rows and columns.
+2. Change columns to default/left, center, and right alignment and compare the Markdown with the rendered preview.
+3. Import plain and quoted CSV, TSV, uneven rows, and malformed quoted CSV.
+4. Enter pipes, backslashes, multiline text, Unicode, emoji, backticks, and HTML-like text.
+5. Test Copy Markdown, Select All, compact output, Download `.md`, Load example, and Clear table.
+6. Check keyboard focus, selected row/column indicators, horizontal scrolling, and the complete interface at mobile width.
+
 ## GitHub Pages deployment
 
 The workflow at `.github/workflows/deploy.yml` runs on every push to `main` and can also be started manually. It:
@@ -215,7 +236,7 @@ Before adding AdSense or another network:
 
 ## Privacy considerations
 
-- JSON, Base64, URL, UUID, timestamp, and date values are never sent through `fetch`, forms, beacons, analytics, or logging.
+- JSON, Base64, URL, UUID, timestamp, date, Markdown table, CSV, and TSV values are never sent through `fetch`, forms, beacons, analytics, or logging.
 - Current tool state exists only in page memory.
 - Download uses a temporary browser `Blob` URL.
 - Copy uses the browser clipboard API after an explicit button action.

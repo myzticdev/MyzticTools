@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+import { withBase } from '../../../lib/paths';
 const title = 'JSON Formatter & Validator — Free, private browser tool';
 const description = 'Format, minify, and validate JSON privately in your browser. Get useful syntax errors, copy output, or download a JSON file with no uploads.';
 const jsonLd = {
@@ -84,6 +85,8 @@ const jsonLd = {
         <h3>Can it format arrays and primitive JSON values?</h3><p>Yes. Valid arrays, strings, numbers, booleans, null, and nested combinations are supported—not only objects.</p>
         <h3>Why might the line and column be approximate?</h3><p>JavaScript engines do not all report parse failures in the same format. When a numeric character position is available, the tool maps it to a line and column; otherwise it presents the original parser message.</p>
         <h3>Can I use it with large files?</h3><p>Reasonably large inputs work, but parsing still depends on your device’s available memory. For very large or sensitive production data, a local command-line parser may be more appropriate.</p>
+        <h3>Related tools</h3>
+        <p>Turn structured information into documentation with the <a href={withBase('tools/markdown-table-generator/')}>Markdown Table Generator</a>, or browse the <a href={withBase('tools/')}>complete tools directory</a>.</p>
       </article>
       <aside class="guide-aside" aria-label="JSON quick reference">
         <div class="quick-card"><p class="eyebrow">Valid values</p><ul><li>Object <code>{'{}'}</code></li><li>Array <code>[]</code></li><li>String <code>"text"</code></li><li>Number <code>42</code></li><li>Boolean <code>true</code></li><li>Null <code>null</code></li></ul></div>

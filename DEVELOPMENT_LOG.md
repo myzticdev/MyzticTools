@@ -1,5 +1,29 @@
 # Development log
 
+## 2026-07-19 - Markdown Table Generator
+
+### Implementation
+
+- Added the browser-only Markdown Table Generator at `/tools/markdown-table-generator/`, preserving the `/MyzticTools/` GitHub Pages base path.
+- Added reusable TypeScript table generation, escaping, CSV/TSV import, normalization, limits, and row/column operations in `src/lib/markdownTable.ts`.
+- Added an accessible spreadsheet-like editor, explicit selection indicators, per-column alignment, live GFM output, text-only rendered preview, copy, download, compact output, import, example, and clear controls.
+- Promoted `MD_06` to Ready on the homepage and tools directory, removed it from upcoming tools, and updated counts, footer navigation, sitemap, privacy copy, cross-links, metadata, structured data, and README.
+- Table and imported text remains only in browser memory; no backend, API, upload, analytics, tracking, or persistence was added.
+
+### Tests added
+
+`tests/markdownTable.test.ts` covers basic, one-column, empty-cell, aligned, mixed-alignment, escaped, multiline, Unicode, HTML-as-text, CSV, TSV, CRLF, normalized, malformed, reordered, and limit-bound table cases.
+
+### Validation results
+
+- Full Vitest suite with Node 24: 6 files passed, 99 tests passed.
+- Astro check: 33 files checked with 0 errors, warnings, or hints.
+- Static production build: succeeded with 12 pages, including the Markdown Table Generator route.
+- Browser verification covered cell and heading edits; special characters; safe HTML-as-text preview; row and column add, remove, duplicate, and reorder actions; all alignments; live and compact Markdown; CSV, quoted CSV, TSV, uneven rows, and malformed CSV; copy; Select All; Clear; disabled minimum actions; and a 390x844 mobile viewport with only the table editor scrolling horizontally.
+- The Download action reported `Downloaded markdown-table.md.`; the browser automation surface did not expose the download event, so opening the downloaded file remains a one-step manual verification.
+- Browser checks confirmed the Ready homepage and directory cards, `06 live` count, `/MyzticTools/` canonical/asset paths, and no console warnings or errors.
+- No lint or formatting command is configured in `package.json`; `git diff --check` passed.
+
 ## 2026-07-19 - Unix Timestamp Converter
 
 ### Implementation

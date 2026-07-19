@@ -1,0 +1,484 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+import { withBase } from '../../../lib/paths';
+
+const title = 'Markdown Table Generator — Build GitHub-Flavored Markdown tables';
+const description = 'Build, format, preview, and copy accessible GitHub-Flavored Markdown tables directly in your browser. Import CSV or TSV with no uploads.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Myztic Tools Markdown Table Generator',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any web browser',
+  url: 'https://myzticdev.github.io/MyzticTools/tools/markdown-table-generator/',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'myztic_dev', url: 'https://github.com/myzticdev' }
+};
+---
+
+<BaseLayout {title} {description} path="tools/markdown-table-generator/" {jsonLd}>
+  <section class="tool-hero">
+    <div class="shell">
+      <p class="eyebrow">MD_06 // Available now</p>
+      <h1>Markdown Table <span class="gradient-text">Generator</span></h1>
+      <p class="lede">Build, format, preview, and copy Markdown tables directly in your browser.</p>
+    </div>
+  </section>
+
+  <section class="shell" aria-label="Markdown table generator workspace">
+    <div class="privacy-banner"><span aria-hidden="true">●</span><strong>Runs locally in your browser.</strong></div>
+    <div class="table-tool-shell">
+      <section aria-labelledby="editor-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Editor // Spreadsheet</p><h2 id="editor-heading">Table editor</h2></div>
+          <p id="selection-summary">Selected row 1, column 1.</p>
+        </div>
+
+        <div class="editor-actions" aria-label="Table editing actions">
+          <button class="button" type="button" data-action="add-row">Add row</button>
+          <button class="button" type="button" data-action="add-column">Add column</button>
+          <button class="button secondary" type="button" data-action="remove-row">Remove selected row</button>
+          <button class="button secondary" type="button" data-action="remove-column">Remove selected column</button>
+          <button class="button ghost" type="button" data-action="duplicate-row">Duplicate selected row</button>
+          <button class="button ghost" type="button" data-action="row-up">Move selected row up</button>
+          <button class="button ghost" type="button" data-action="row-down">Move selected row down</button>
+          <button class="button ghost" type="button" data-action="column-left">Move selected column left</button>
+          <button class="button ghost" type="button" data-action="column-right">Move selected column right</button>
+          <button class="button secondary" type="button" data-action="load-example">Load example</button>
+          <button class="button danger-button" type="button" data-action="clear">Clear table</button>
+        </div>
+
+        <div class="table-editor-scroll" tabindex="0" aria-label="Editable table; scroll horizontally for wide tables">
+          <table class="table-editor" id="table-editor"></table>
+        </div>
+        <p class="editor-help">Select any heading or cell to choose its row and column. Heading fields form the first Markdown row. Each column’s labeled alignment control changes its separator and preview alignment.</p>
+      </section>
+
+      <section class="import-panel" aria-labelledby="import-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Import // CSV or TSV</p><h2 id="import-heading">Paste structured text</h2></div><span>Maximum 1 MB</span></div>
+        <label for="import-text">CSV or TSV text</label>
+        <textarea id="import-text" rows="6" placeholder="Name,Status,Owner&#10;Docs,Ready,Sam" spellcheck="false"></textarea>
+        <fieldset class="delimiter-options">
+          <legend>Delimiter</legend>
+          <label><input type="radio" name="delimiter" value="auto" checked /> Auto-detect</label>
+          <label><input type="radio" name="delimiter" value="csv" /> CSV</label>
+          <label><input type="radio" name="delimiter" value="tsv" /> TSV</label>
+        </fieldset>
+        <button class="button" type="button" data-action="import">Import table</button>
+        <p class="import-help">The first imported row becomes the headings. Uneven rows are padded to the widest row without discarding data.</p>
+      </section>
+
+      <div class="output-grid">
+        <section class="output-panel" aria-labelledby="markdown-heading">
+          <div class="panel-heading"><div><p class="eyebrow">Output // GFM</p><h2 id="markdown-heading">Markdown</h2></div><label class="compact-option"><input id="compact-output" type="checkbox" /> Compact output</label></div>
+          <label class="sr-only" for="markdown-output">Generated Markdown output</label>
+          <textarea id="markdown-output" rows="13" readonly spellcheck="false"></textarea>
+          <div class="output-actions" aria-label="Markdown output actions">
+            <button class="button" type="button" data-action="copy">Copy Markdown</button>
+            <button class="button secondary" type="button" data-action="download">Download .md</button>
+            <button class="button ghost" type="button" data-action="select-all">Select All</button>
+          </div>
+        </section>
+
+        <section class="preview-panel" aria-labelledby="preview-heading">
+          <div class="panel-heading"><div><p class="eyebrow">Preview // Safe text</p><h2 id="preview-heading">Rendered preview</h2></div></div>
+          <div id="rendered-preview" class="rendered-preview" tabindex="0" aria-label="Rendered Markdown table preview"></div>
+        </section>
+      </div>
+
+      <div class="result-bar">
+        <p id="status-message" class="status idle" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot" aria-hidden="true"></span><span>Ready. The default table has 3 columns and 3 data rows.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="shell"><AdPlaceholder /></div></section>
+
+  <section class="section" aria-labelledby="guide-heading">
+    <div class="shell content-grid">
+      <article class="prose">
+        <p class="eyebrow">Guide // Markdown tables</p>
+        <h2 id="guide-heading">What is this useful for?</h2>
+        <p>Markdown tables make structured information easier to scan in README files, GitHub issues and pull requests, technical documentation, comparison tables, changelogs, project planning, and API documentation.</p>
+        <h3>How Markdown tables work</h3>
+        <p>The first row is the header. The separator row beneath it controls alignment: hyphens create a default left-aligned column, colons on both sides center it, and a colon on the right aligns it right. This generator targets GitHub-Flavored Markdown.</p>
+        <h3>Renderer limitations</h3>
+        <p>Markdown tables vary slightly between renderers. Table cells cannot represent true nested tables or block-level Markdown consistently. Line breaks are converted to <code>&lt;br&gt;</code>, pipes and backslashes are escaped, and entered HTML is encoded as text for safer output. Backticks are preserved, but Markdown syntax inside cells may be styled by the destination renderer.</p>
+        <h3>Privacy</h3>
+        <p>No API calls, uploads, tracking, server-side processing, or storage of table contents are used. Table contents and imported CSV or TSV text remain in browser memory and may reset when the page refreshes.</p>
+        <h3>Related tools</h3>
+        <p>Prepare structured source data with the <a href={withBase('tools/json-formatter/')}>JSON Formatter & Validator</a>, encode text with the <a href={withBase('tools/url-encoder-decoder/')}>URL Encoder & Decoder</a>, or browse the <a href={withBase('tools/')}>complete tools directory</a>.</p>
+      </article>
+      <aside class="guide-aside" aria-label="Markdown table quick reference">
+        <div class="quick-card">
+          <p class="eyebrow">Quick reference</p>
+          <ul>
+            <li>Target: GitHub-Flavored Markdown</li>
+            <li>Columns: 1–25</li>
+            <li>Data rows: 1–250</li>
+            <li>Import: CSV or TSV, up to 1 MB</li>
+            <li>Processing: browser only</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import {
+      addColumn, addRow, createDefaultTable, createExampleTable, duplicateRow, generateMarkdown,
+      importDelimitedText, moveColumn, moveRow, removeColumn, removeRow,
+      type ColumnAlignment, type ImportDelimiter
+    } from '../../../lib/markdownTable';
+
+    const editor = document.querySelector<HTMLTableElement>('#table-editor');
+    const output = document.querySelector<HTMLTextAreaElement>('#markdown-output');
+    const preview = document.querySelector<HTMLElement>('#rendered-preview');
+    const status = document.querySelector<HTMLElement>('#status-message');
+    const selectionSummary = document.querySelector<HTMLElement>('#selection-summary');
+    const compact = document.querySelector<HTMLInputElement>('#compact-output');
+    const importText = document.querySelector<HTMLTextAreaElement>('#import-text');
+    let table = createDefaultTable();
+    let selectedRow = 0;
+    let selectedColumn = 0;
+
+    const rowLabel = (count: number) => `${count} data ${count === 1 ? 'row' : 'rows'}`;
+    const columnLabel = (count: number) => `${count} ${count === 1 ? 'column' : 'columns'}`;
+
+    function setStatus(kind: 'idle' | 'valid' | 'invalid', message: string) {
+      if (!status) return;
+      status.className = `status ${kind}`;
+      const text = status.querySelector('span:last-child');
+      if (text) text.textContent = message;
+    }
+
+    function columnName(index: number) {
+      const name = table.headers[index].trim();
+      return name || `Column ${index + 1}`;
+    }
+
+    function updateControls() {
+      document.querySelectorAll<HTMLButtonElement>('[data-action="remove-row"]').forEach((button) => button.disabled = table.rows.length <= 1);
+      document.querySelectorAll<HTMLButtonElement>('[data-action="remove-column"]').forEach((button) => button.disabled = table.headers.length <= 1);
+      document.querySelectorAll<HTMLButtonElement>('[data-action="row-up"]').forEach((button) => button.disabled = selectedRow <= 0);
+      document.querySelectorAll<HTMLButtonElement>('[data-action="row-down"]').forEach((button) => button.disabled = selectedRow >= table.rows.length - 1);
+      document.querySelectorAll<HTMLButtonElement>('[data-action="column-left"]').forEach((button) => button.disabled = selectedColumn <= 0);
+      document.querySelectorAll<HTMLButtonElement>('[data-action="column-right"]').forEach((button) => button.disabled = selectedColumn >= table.headers.length - 1);
+      if (selectionSummary) selectionSummary.textContent = `Selected row ${selectedRow + 1}, column ${selectedColumn + 1} (${columnName(selectedColumn)}).`;
+    }
+
+    function chooseCell(row: number, column: number) {
+      selectedRow = Math.min(Math.max(row, 0), table.rows.length - 1);
+      selectedColumn = Math.min(Math.max(column, 0), table.headers.length - 1);
+      editor?.querySelectorAll<HTMLElement>('tr[data-editor-row]').forEach((element) => {
+        const elementRow = Number(element.dataset.editorRow);
+        element.classList.toggle('selected-row', elementRow === selectedRow);
+        const marker = element.querySelector<HTMLElement>('[data-row-marker]');
+        if (marker) marker.textContent = `${elementRow + 1}${elementRow === selectedRow ? ' — selected' : ''}`;
+      });
+      editor?.querySelectorAll<HTMLElement>('[data-editor-column]').forEach((element) => {
+        element.classList.toggle('selected-column', Number(element.dataset.editorColumn) === selectedColumn);
+      });
+      editor?.querySelectorAll<HTMLElement>('[data-editor-cell]').forEach((element) => {
+        element.classList.toggle('selected-cell', Number(element.dataset.editorRow) === selectedRow && Number(element.dataset.editorColumn) === selectedColumn);
+      });
+      editor?.querySelectorAll<HTMLElement>('[data-column-badge]').forEach((badge) => {
+        const columnIndex = Number(badge.dataset.columnBadge);
+        badge.textContent = `Column ${columnIndex + 1}${columnIndex === selectedColumn ? ' — selected' : ''}`;
+      });
+      updateControls();
+    }
+
+    function makeCellInput(value: string, row: number, column: number, heading = false) {
+      const input = document.createElement('textarea');
+      input.rows = 1;
+      input.value = value;
+      input.dataset.row = String(row);
+      input.dataset.column = String(column);
+      input.dataset.kind = heading ? 'heading' : 'body';
+      input.setAttribute('aria-label', heading ? `Heading for column ${column + 1}` : `Data row ${row + 1}, column ${column + 1}, ${columnName(column)}`);
+      input.addEventListener('focus', () => {
+        if (selectedRow !== row || selectedColumn !== column) chooseCell(row, column);
+      });
+      input.addEventListener('input', () => {
+        if (heading) {
+          table.headers[column] = input.value;
+          editor?.querySelectorAll<HTMLTextAreaElement>(`textarea[data-kind="body"][data-column="${column}"]`).forEach((bodyInput) => {
+            bodyInput.setAttribute('aria-label', `Data row ${Number(bodyInput.dataset.row) + 1}, column ${column + 1}, ${columnName(column)}`);
+          });
+          const alignmentName = `Alignment for ${columnName(column)}, column ${column + 1}`;
+          const alignmentSelect = editor?.querySelector<HTMLSelectElement>(`select[data-alignment-column="${column}"]`);
+          const alignmentLabel = editor?.querySelector<HTMLElement>(`label[data-alignment-label="${column}"]`);
+          alignmentSelect?.setAttribute('aria-label', alignmentName);
+          if (alignmentLabel) alignmentLabel.textContent = alignmentName;
+        } else table.rows[row][column] = input.value;
+        updateOutput();
+        updateControls();
+      });
+      return input;
+    }
+
+    function renderEditor() {
+      if (!editor) return;
+      editor.replaceChildren();
+      const head = document.createElement('thead');
+      const headingRow = document.createElement('tr');
+      const headingMarker = document.createElement('th');
+      headingMarker.scope = 'col';
+      headingMarker.textContent = 'Row';
+      headingRow.append(headingMarker);
+      table.headers.forEach((header, column) => {
+        const cell = document.createElement('th');
+        cell.scope = 'col';
+        cell.dataset.editorColumn = String(column);
+        cell.classList.toggle('selected-column', column === selectedColumn);
+        const badge = document.createElement('span');
+        badge.className = 'column-badge';
+        badge.dataset.columnBadge = String(column);
+        badge.textContent = `Column ${column + 1}${column === selectedColumn ? ' — selected' : ''}`;
+        cell.append(badge, makeCellInput(header, selectedRow, column, true));
+        headingRow.append(cell);
+      });
+      head.append(headingRow);
+
+      const alignmentRow = document.createElement('tr');
+      const alignmentHeading = document.createElement('th');
+      alignmentHeading.scope = 'row';
+      alignmentHeading.textContent = 'Align';
+      alignmentRow.append(alignmentHeading);
+      table.alignments.forEach((alignment, column) => {
+        const cell = document.createElement('td');
+        cell.dataset.editorColumn = String(column);
+        cell.classList.toggle('selected-column', column === selectedColumn);
+        const label = document.createElement('label');
+        label.className = 'sr-only';
+        label.dataset.alignmentLabel = String(column);
+        label.textContent = `Alignment for ${columnName(column)}, column ${column + 1}`;
+        const select = document.createElement('select');
+        select.dataset.alignmentColumn = String(column);
+        select.setAttribute('aria-label', label.textContent);
+        [['left', 'Default / left'], ['center', 'Center'], ['right', 'Right']].forEach(([value, text]) => select.add(new Option(text, value, false, value === alignment)));
+        select.addEventListener('focus', () => chooseCell(selectedRow, column));
+        select.addEventListener('change', () => {
+          table.alignments[column] = select.value as ColumnAlignment;
+          updateOutput();
+          setStatus('valid', `${columnName(column)} alignment changed to ${select.options[select.selectedIndex].text.toLowerCase()}.`);
+        });
+        cell.append(label, select);
+        alignmentRow.append(cell);
+      });
+      head.append(alignmentRow);
+      editor.append(head);
+
+      const body = document.createElement('tbody');
+      table.rows.forEach((row, rowIndex) => {
+        const tr = document.createElement('tr');
+        tr.dataset.editorRow = String(rowIndex);
+        tr.classList.toggle('selected-row', rowIndex === selectedRow);
+        const marker = document.createElement('th');
+        marker.scope = 'row';
+        marker.dataset.rowMarker = '';
+        marker.textContent = `${rowIndex + 1}${rowIndex === selectedRow ? ' — selected' : ''}`;
+        tr.append(marker);
+        row.forEach((value, column) => {
+          const cell = document.createElement('td');
+          cell.dataset.editorRow = String(rowIndex);
+          cell.dataset.editorColumn = String(column);
+          cell.dataset.editorCell = '';
+          cell.classList.toggle('selected-column', column === selectedColumn);
+          cell.classList.toggle('selected-cell', rowIndex === selectedRow && column === selectedColumn);
+          cell.append(makeCellInput(value, rowIndex, column));
+          tr.append(cell);
+        });
+        body.append(tr);
+      });
+      editor.append(body);
+      updateControls();
+    }
+
+    function renderPreview() {
+      if (!preview) return;
+      preview.replaceChildren();
+      const previewTable = document.createElement('table');
+      const head = document.createElement('thead');
+      const headRow = document.createElement('tr');
+      table.headers.forEach((header, column) => {
+        const cell = document.createElement('th');
+        cell.scope = 'col';
+        cell.textContent = header;
+        cell.style.textAlign = table.alignments[column];
+        headRow.append(cell);
+      });
+      head.append(headRow);
+      const body = document.createElement('tbody');
+      table.rows.forEach((row) => {
+        const tr = document.createElement('tr');
+        row.forEach((value, column) => {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          cell.style.textAlign = table.alignments[column];
+          tr.append(cell);
+        });
+        body.append(tr);
+      });
+      previewTable.append(head, body);
+      preview.append(previewTable);
+    }
+
+    function updateOutput() {
+      if (output) output.value = generateMarkdown(table, compact?.checked ?? false);
+      renderPreview();
+    }
+
+    function applyOperation(action: string) {
+      try {
+        if (action === 'add-row') {
+          table = addRow(table, selectedRow); selectedRow += 1;
+          setStatus('valid', `Added a row. The table now has ${rowLabel(table.rows.length)}.`);
+        } else if (action === 'add-column') {
+          table = addColumn(table, selectedColumn); selectedColumn += 1;
+          setStatus('valid', `Added a column. The table now has ${columnLabel(table.headers.length)}.`);
+        } else if (action === 'remove-row') {
+          table = removeRow(table, selectedRow); selectedRow = Math.min(selectedRow, table.rows.length - 1);
+          setStatus('valid', `Removed the selected row. ${rowLabel(table.rows.length)} remain.`);
+        } else if (action === 'remove-column') {
+          table = removeColumn(table, selectedColumn); selectedColumn = Math.min(selectedColumn, table.headers.length - 1);
+          setStatus('valid', `Removed the selected column. ${columnLabel(table.headers.length)} remain.`);
+        } else if (action === 'duplicate-row') {
+          table = duplicateRow(table, selectedRow); selectedRow += 1;
+          setStatus('valid', `Duplicated row ${selectedRow}.`);
+        } else if (action === 'row-up' && selectedRow > 0) {
+          table = moveRow(table, selectedRow, selectedRow - 1); selectedRow -= 1;
+          setStatus('valid', `Moved the selected row to position ${selectedRow + 1}.`);
+        } else if (action === 'row-down' && selectedRow < table.rows.length - 1) {
+          table = moveRow(table, selectedRow, selectedRow + 1); selectedRow += 1;
+          setStatus('valid', `Moved the selected row to position ${selectedRow + 1}.`);
+        } else if (action === 'column-left' && selectedColumn > 0) {
+          table = moveColumn(table, selectedColumn, selectedColumn - 1); selectedColumn -= 1;
+          setStatus('valid', `Moved the selected column to position ${selectedColumn + 1}.`);
+        } else if (action === 'column-right' && selectedColumn < table.headers.length - 1) {
+          table = moveColumn(table, selectedColumn, selectedColumn + 1); selectedColumn += 1;
+          setStatus('valid', `Moved the selected column to position ${selectedColumn + 1}.`);
+        } else if (action === 'load-example') {
+          table = createExampleTable(); selectedRow = 0; selectedColumn = 0;
+          setStatus('valid', 'Loaded an example table with 3 columns and 3 data rows.');
+        } else if (action === 'clear') {
+          table = { headers: [''], rows: [['']], alignments: ['left'] }; selectedRow = 0; selectedColumn = 0;
+          if (importText) importText.value = '';
+          setStatus('idle', 'Cleared the table. One blank heading column and one blank data row remain.');
+        }
+        renderEditor();
+        updateOutput();
+      } catch (error) {
+        setStatus('invalid', error instanceof Error ? error.message : 'The table could not be updated.');
+      }
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => button.addEventListener('click', async () => {
+      const action = button.dataset.action ?? '';
+      if (['add-row', 'add-column', 'remove-row', 'remove-column', 'duplicate-row', 'row-up', 'row-down', 'column-left', 'column-right', 'load-example', 'clear'].includes(action)) {
+        applyOperation(action);
+      } else if (action === 'import') {
+        const delimiter = document.querySelector<HTMLInputElement>('input[name="delimiter"]:checked')?.value as ImportDelimiter ?? 'auto';
+        try {
+          const result = importDelimitedText(importText?.value ?? '', delimiter);
+          table = result.table; selectedRow = 0; selectedColumn = 0;
+          renderEditor(); updateOutput();
+          const format = result.delimiter === 'csv' ? 'CSV' : 'TSV';
+          const notice = result.normalized ? ' Rows had different column counts, so missing cells were filled with empty values.' : '';
+          setStatus(result.normalized ? 'idle' : 'valid', `Imported ${rowLabel(table.rows.length)} and ${columnLabel(table.headers.length)} from ${format}.${notice}`);
+        } catch (error) {
+          setStatus('invalid', error instanceof Error ? error.message : 'The text could not be imported.');
+        }
+      } else if (action === 'select-all' && output) {
+        output.focus(); output.select();
+        setStatus('valid', 'Selected all generated Markdown.');
+      } else if (action === 'copy' && output) {
+        try {
+          await navigator.clipboard.writeText(output.value);
+          setStatus('valid', 'Copied Markdown to the clipboard.');
+        } catch {
+          output.focus(); output.select();
+          setStatus('invalid', 'Clipboard access was unavailable. The Markdown is selected; press Ctrl+C or Command+C to copy it.');
+        }
+      } else if (action === 'download' && output) {
+        try {
+          const url = URL.createObjectURL(new Blob([`${output.value}\n`], { type: 'text/markdown;charset=utf-8' }));
+          const link = document.createElement('a');
+          link.href = url; link.download = 'markdown-table.md'; link.click();
+          URL.revokeObjectURL(url);
+          setStatus('valid', 'Downloaded markdown-table.md.');
+        } catch {
+          setStatus('invalid', 'The browser could not download the Markdown file.');
+        }
+      }
+    }));
+
+    compact?.addEventListener('change', () => {
+      updateOutput();
+      setStatus('valid', compact.checked ? 'Compact Markdown output enabled.' : 'Readable Markdown output enabled.');
+    });
+
+    renderEditor();
+    updateOutput();
+  </script>
+</BaseLayout>
+
+<style>
+  .tool-hero { padding: 4.5rem 0 2.5rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .tool-hero h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); }
+  .privacy-banner { display: flex; align-items: center; gap: .65rem; margin-bottom: 1rem; padding: .85rem 1rem; border: 1px solid rgb(121 242 176 / 38%); border-radius: 12px; background: rgb(121 242 176 / 7%); }
+  .privacy-banner span { color: var(--mint); font-size: .7rem; }
+  .table-tool-shell { display: grid; gap: 1.25rem; }
+  .table-tool-shell > section, .output-panel, .preview-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: rgb(16 24 20 / 94%); box-shadow: var(--shadow); }
+  .panel-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .panel-heading h2 { margin: 0; font-size: 1.45rem; }
+  .panel-heading .eyebrow { margin-bottom: .35rem; }
+  .panel-heading > p, .panel-heading > span, #selection-summary { margin: 0; color: var(--muted); font-size: .85rem; }
+  .editor-actions, .output-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+  .editor-actions .button, .output-actions .button { min-height: 40px; padding: .55rem .75rem; font-size: .84rem; }
+  button:disabled { opacity: .42; cursor: not-allowed; }
+  .danger-button { border-color: rgb(255 141 141 / 55%); background: transparent; color: var(--danger); }
+  .table-editor-scroll, .rendered-preview { overflow-x: auto; border: 1px solid var(--line); border-radius: 11px; background: #0c120f; }
+  .table-editor { width: 100%; min-width: 650px; border-collapse: collapse; }
+  .table-editor th, .table-editor td { min-width: 170px; padding: .55rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table-editor th:first-child { min-width: 92px; width: 92px; color: var(--muted); font: 700 .72rem/1.4 ui-monospace, monospace; text-align: left; }
+  .table-editor textarea, .table-editor select, .import-panel textarea, #markdown-output { width: 100%; border: 1px solid #3a5145; border-radius: 8px; background: #111b16; color: var(--text); }
+  .table-editor textarea { min-height: 44px; padding: .55rem; resize: vertical; line-height: 1.35; }
+  .table-editor select { min-height: 38px; padding: .45rem; }
+  .column-badge { display: block; margin-bottom: .35rem; color: var(--muted); font-size: .7rem; }
+  .table-editor .selected-column { background: rgb(121 242 176 / 7%); box-shadow: inset 2px 0 var(--mint), inset -2px 0 var(--mint); }
+  .table-editor .selected-row > * { border-top: 2px solid var(--amber); border-bottom: 2px solid var(--amber); }
+  .table-editor .selected-cell { background: rgb(255 199 106 / 12%); }
+  .table-editor .selected-cell textarea { border-color: var(--amber); }
+  .editor-help, .import-help { margin: .8rem 0 0; color: var(--muted); font-size: .85rem; }
+  .import-panel > label { display: block; margin-bottom: .35rem; font-weight: 700; }
+  .import-panel textarea, #markdown-output { padding: .8rem; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; line-height: 1.45; }
+  .delimiter-options { display: flex; flex-wrap: wrap; gap: .8rem 1.3rem; margin: 1rem 0; padding: 0; border: 0; }
+  .delimiter-options legend { margin-bottom: .4rem; font-weight: 700; }
+  .delimiter-options label, .compact-option { display: flex; align-items: center; gap: .45rem; color: var(--muted); }
+  .output-grid { display: grid; gap: 1.25rem; }
+  .output-actions { margin: 1rem 0 0; }
+  .rendered-preview { max-width: 100%; }
+  .rendered-preview table { width: 100%; min-width: 420px; border-collapse: collapse; }
+  .rendered-preview th, .rendered-preview td { padding: .7rem .8rem; border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rendered-preview th { background: var(--surface-2); color: var(--mint); }
+  .result-bar { padding: .2rem .25rem; }
+  .status { display: flex; align-items: center; gap: .55rem; min-height: 28px; margin: 0; color: var(--muted); font-size: .9rem; }
+  .status-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: var(--amber); }
+  .status.valid .status-dot { background: var(--mint); }
+  .status.invalid { color: var(--danger); }
+  .status.invalid .status-dot { background: var(--danger); }
+  .quick-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .quick-card ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+  @media (min-width: 950px) { .output-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 620px) {
+    .tool-hero { padding-top: 3rem; }
+    .panel-heading { align-items: start; flex-direction: column; }
+    .editor-actions .button, .output-actions .button { flex: 1 1 145px; }
+    .table-editor-scroll { margin-inline: -.25rem; }
+  }
+</style>
