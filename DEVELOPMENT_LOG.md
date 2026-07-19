@@ -1,5 +1,28 @@
 # Development log
 
+## 2026-07-19 - CSS Clamp Generator
+
+### Implementation
+
+- Added the browser-only CSS Clamp Generator at `/tools/css-clamp-generator/`, preserving the `/MyzticTools/` GitHub Pages base path.
+- Added reusable TypeScript validation, unit conversion, interpolation, formatting, declaration, preview-value, state, and preset logic in `src/lib/cssClamp.ts`.
+- Added live px/rem output, explicit input errors, three use-case declarations, copy actions with fallbacks, swap, reset, example loading, four presets, a simulated-width preview, state markers, computed values, and a formula breakdown.
+- Promoted `CSS_07` to Ready on the homepage and tools directory, removed it from upcoming tools, and updated live counts, footer navigation, sitemap, privacy copy, cross-links, metadata, structured data, and README.
+- Inputs and generated CSS remain only in browser memory; no backend, API, upload, tracking, analytics, or persistence was added.
+
+### Tests added
+
+`tests/cssClamp.test.ts` covers px/rem calculations, root-size conversion, interpolation bounds and midpoint, clamping, precision, formatting, negative intercept and negative-zero handling, invalid input, declarations, preview calculations, and preset application.
+
+### Validation results
+
+- Full Vitest suite with Node 24: 7 files passed, 130 tests passed.
+- Astro check: 36 files checked with 0 errors, warnings, or hints.
+- Static production build: succeeded with 13 pages, including the CSS Clamp Generator route.
+- Browser verification covered the default known calculation; px/rem and a 20px root size; 2, 3, and 4 decimal precision; all use-case declarations and previews; all four presets; below/minimum/midpoint/maximum/above preview widths; equal and reversed viewport errors; swap; both clipboard actions; Load example; reset; and a 390x844 mobile viewport without horizontal overflow.
+- Browser checks confirmed the Ready homepage and directory cards, `07 live` count, `/MyzticTools/` canonical/asset paths, and no console warnings or errors.
+- No lint or formatting command is configured in `package.json`; `git diff --check` passed.
+
 ## 2026-07-19 - Markdown Table Generator
 
 ### Implementation

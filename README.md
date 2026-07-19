@@ -2,7 +2,7 @@
 
 Myztic Tools is a production-ready static developer tools site by [myztic_dev](https://github.com/myzticdev). It provides lightweight browser-based utilities with no backend, accounts, database, or external production API.
 
-The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, a Unix Timestamp Converter, and a Markdown Table Generator. Tool input and generated values are processed in memory with browser-native JavaScript and are never uploaded.
+The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, a Unix Timestamp Converter, a Markdown Table Generator, and a CSS Clamp Generator. Tool input and generated values are processed in memory with browser-native JavaScript and are never uploaded.
 
 ## Current features
 
@@ -21,6 +21,7 @@ The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64
 - Unix timestamp conversion between seconds, milliseconds, readable Local/UTC dates, and ISO 8601 values
 - Date-to-timestamp conversion with explicit Local or UTC interpretation, relative time, a pausable current-time utility, transfer actions, and graceful clipboard errors
 - Accessible Markdown table editing, row and column operations, per-column alignment, live GFM output, safe rendered preview, copy, and `.md` download
+- Validated CSS `clamp()` generation with px/rem conversion, presets, copy-ready declarations, calculation breakdowns, and simulated-width previews
 - Dependency-free CSV/TSV import with quoted CSV handling, delimiter detection, uneven-row normalization, and explicit limits
 - Browser-only processing with no analytics, telemetry, forms, or advertising scripts
 - Unique page metadata, canonical URLs, social cards, sitemap, robots file, manifest, and favicon
@@ -185,6 +186,25 @@ The deployment follows the current [GitHub custom workflow guidance](https://doc
 
 Internal links and public asset references are generated through `src/lib/paths.ts`. Canonical URLs, sitemap entries, manifest paths, and robots directives include the repository subpath.
 
+## CSS Clamp Generator
+
+The CSS clamp tool is available at:
+
+`https://myzticdev.github.io/MyzticTools/tools/css-clamp-generator/`
+
+Its reusable core lives in `src/lib/cssClamp.ts`. The module validates raw input, converts rem values through the selected root font size, calculates linear interpolation in pixels, formats fixed terms back to the selected unit, and keeps the `vw` coefficient unitless. It also provides declaration generation, clamped preview calculations, state detection, and shared presets independently of the DOM.
+
+The interface regenerates valid output live, offers font-size, spacing, and custom-property declarations, previews the computed result at a simulated viewport width, explains the formula, and keeps invalid values out of the preview. Values are bounded to a 10,000px equivalent, viewport widths to 1–10,000px, and the root font size to 1–100px.
+
+Manual checklist:
+
+1. Confirm the default output is `clamp(16px, calc(10.667px + 1.667vw), 32px)`.
+2. Load the rem example and confirm `clamp(1rem, calc(0.667rem + 1.667vw), 2rem)`.
+3. Test both units, a non-default root size, all precision choices, use cases, presets, copy actions, swap, and reset.
+4. Move the preview slider below, within, and above the configured range and compare the state and computed value.
+5. Test empty, nonnumeric, equal, reversed, nonpositive, and excessive configurations.
+6. Check keyboard operation, visible focus, status announcements, and desktop/mobile layouts.
+
 ## Add another tool
 
 1. Add testable core logic to `src/lib/`.
@@ -236,7 +256,7 @@ Before adding AdSense or another network:
 
 ## Privacy considerations
 
-- JSON, Base64, URL, UUID, timestamp, date, Markdown table, CSV, and TSV values are never sent through `fetch`, forms, beacons, analytics, or logging.
+- JSON, Base64, URL, UUID, timestamp, date, Markdown table, CSV, TSV, and CSS clamp values are never sent through `fetch`, forms, beacons, analytics, or logging.
 - Current tool state exists only in page memory.
 - Download uses a temporary browser `Blob` URL.
 - Copy uses the browser clipboard API after an explicit button action.

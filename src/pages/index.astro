@@ -4,7 +4,7 @@ import ToolCard from '../components/ToolCard.astro';
 import AdPlaceholder from '../components/AdPlaceholder.astro';
 import { withBase } from '../lib/paths';
 const title = 'Myztic Tools — Lightweight browser-based developer tools';
-const description = 'Fast, private developer utilities that run entirely in your browser. Format JSON, build Markdown tables, encode text, generate UUIDs, and convert timestamps with no uploads or tracking.';
+const description = 'Fast, private developer utilities that run entirely in your browser. Generate CSS clamp values, format JSON, build Markdown tables, encode text, and more with no uploads or tracking.';
 ---
 
 <BaseLayout {title} {description}>
@@ -33,6 +33,7 @@ const description = 'Fast, private developer utilities that run entirely in your
         <ToolCard name="UUID Generator" description="Generate secure UUIDs locally for databases, APIs, test data, and distributed systems." code="ID_04" href="tools/uuid-generator/" status="ready" />
         <ToolCard name="Unix Timestamp Converter" description="Convert Unix timestamps to readable dates or turn dates into Unix timestamps." code="TIME_05" href="tools/unix-timestamp-converter/" status="ready" />
         <ToolCard name="Markdown Table Generator" description="Build, format, preview, and copy Markdown tables directly in your browser." code="MD_06" href="tools/markdown-table-generator/" status="ready" />
+        <ToolCard name="CSS Clamp Generator" description="Generate responsive CSS clamp() values for fluid typography and spacing." code="CSS_07" href="tools/css-clamp-generator/" status="ready" />
       </div>
     </div>
   </section>

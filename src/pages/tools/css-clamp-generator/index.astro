@@ -1,0 +1,352 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+import { withBase } from '../../../lib/paths';
+
+const title = 'CSS Clamp Generator — Fluid typography and spacing';
+const description = 'Generate responsive CSS clamp() values for fluid typography and spacing. Preview, validate, and copy production-ready CSS entirely in your browser.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Myztic Tools CSS Clamp Generator',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any web browser',
+  url: 'https://myzticdev.github.io/MyzticTools/tools/css-clamp-generator/',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'myztic_dev', url: 'https://github.com/myzticdev' }
+};
+---
+
+<BaseLayout {title} {description} path="tools/css-clamp-generator/" {jsonLd}>
+  <section class="tool-hero">
+    <div class="shell">
+      <p class="eyebrow">CSS_07 // Available now</p>
+      <h1>CSS Clamp <span class="gradient-text">Generator</span></h1>
+      <p class="lede">Generate responsive CSS <code>clamp()</code> values for fluid typography and spacing.</p>
+    </div>
+  </section>
+
+  <section class="shell" aria-label="CSS clamp generator workspace">
+    <div class="privacy-banner"><span aria-hidden="true">●</span><strong>Runs locally in your browser.</strong></div>
+    <div class="clamp-shell">
+      <section class="controls-panel" aria-labelledby="settings-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Input // Fluid range</p><h2 id="settings-heading">Generator settings</h2></div><span>Live output</span></div>
+
+        <fieldset class="control-group">
+          <legend>Fluid values</legend>
+          <div class="field-grid">
+            <div class="field"><label for="minimum">Minimum value</label><input id="minimum" name="minimum" type="number" min="0" step="any" value="16" inputmode="decimal" aria-describedby="minimum-help minimum-error" /><small id="minimum-help">From 0 to the equivalent of 10,000px.</small><span class="field-error" id="minimum-error"></span></div>
+            <div class="field"><label for="maximum">Maximum value</label><input id="maximum" name="maximum" type="number" min="0" step="any" value="32" inputmode="decimal" aria-describedby="maximum-help maximum-error" /><small id="maximum-help">Must be greater than the minimum.</small><span class="field-error" id="maximum-error"></span></div>
+            <div class="field"><label for="unit">Value unit</label><select id="unit" name="unit" aria-describedby="unit-help unit-error"><option value="px" selected>px</option><option value="rem">rem</option></select><small id="unit-help">Fixed output terms use this unit.</small><span class="field-error" id="unit-error"></span></div>
+            <div class="field"><label for="root-font-size">Root font size (px)</label><input id="root-font-size" name="rootFontSize" type="number" min="1" max="100" step="any" value="16" inputmode="decimal" aria-describedby="root-help rootFontSize-error" /><small id="root-help">Used to convert rem values internally.</small><span class="field-error" id="rootFontSize-error"></span></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>Viewport range</legend>
+          <div class="field-grid">
+            <div class="field"><label for="minimum-viewport">Minimum viewport width (px)</label><input id="minimum-viewport" name="minimumViewport" type="number" min="1" max="10000" step="1" value="320" inputmode="numeric" aria-describedby="minimum-viewport-help minimumViewport-error" /><small id="minimum-viewport-help">Allowed range: 1–10,000px.</small><span class="field-error" id="minimumViewport-error"></span></div>
+            <div class="field"><label for="maximum-viewport">Maximum viewport width (px)</label><input id="maximum-viewport" name="maximumViewport" type="number" min="1" max="10000" step="1" value="1280" inputmode="numeric" aria-describedby="maximum-viewport-help maximumViewport-error" /><small id="maximum-viewport-help">Must be greater than the minimum width.</small><span class="field-error" id="maximumViewport-error"></span></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group compact-group">
+          <legend>Output options</legend>
+          <div class="field-grid">
+            <div class="field"><label for="precision">Decimal precision</label><select id="precision" name="precision" aria-describedby="precision-help precision-error"><option value="2">2 decimals</option><option value="3" selected>3 decimals</option><option value="4">4 decimals</option></select><small id="precision-help">Trailing zeroes are removed.</small><span class="field-error" id="precision-error"></span></div>
+            <div class="field"><label for="use-case">Use case</label><select id="use-case" name="useCase" aria-describedby="use-case-help useCase-error"><option value="font-size" selected>Font size</option><option value="spacing">Spacing</option><option value="custom-property">Custom property</option></select><small id="use-case-help">Controls the ready-to-copy declaration and preview.</small><span class="field-error" id="useCase-error"></span></div>
+          </div>
+        </fieldset>
+
+        <div class="actions-row" aria-label="Generator actions">
+          <button class="button secondary" type="button" data-action="swap">Swap min / max</button>
+          <button class="button secondary" type="button" data-action="example">Load example</button>
+          <button class="button ghost" type="button" data-action="reset">Clear / reset</button>
+        </div>
+
+        <fieldset class="presets">
+          <legend>Example presets</legend>
+          <div class="preset-grid">
+            <button type="button" class="preset-button" data-preset="body">Fluid body text <span>16px → 20px</span></button>
+            <button type="button" class="preset-button" data-preset="heading">Fluid heading <span>32px → 64px</span></button>
+            <button type="button" class="preset-button" data-preset="spacing">Fluid spacing <span>16px → 48px</span></button>
+            <button type="button" class="preset-button" data-preset="gap">Fluid container gap <span>12px → 32px</span></button>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="output-panel" aria-labelledby="output-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Output // Valid CSS</p><h2 id="output-heading">Generated CSS</h2></div><span id="output-badge">px · font size</span></div>
+        <div class="output-field"><label for="clamp-output">Clamp value</label><textarea id="clamp-output" rows="3" readonly spellcheck="false"></textarea><button class="button" type="button" data-action="copy-value">Copy clamp value</button></div>
+        <div class="output-field"><label for="declaration-output">Complete CSS declaration</label><textarea id="declaration-output" rows="3" readonly spellcheck="false"></textarea><button class="button secondary" type="button" data-action="copy-declaration">Copy declaration</button></div>
+      </section>
+
+      <section class="preview-panel" aria-labelledby="preview-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Preview // Simulated width</p><h2 id="preview-heading">Live preview</h2></div><span id="preview-state" class="state-chip">Fluid</span></div>
+        <div class="slider-label"><label for="preview-width">Preview width</label><output id="preview-width-output" for="preview-width">800px</output></div>
+        <input id="preview-width" class="width-slider" type="range" min="80" max="1520" step="1" value="800" aria-describedby="preview-slider-help" />
+        <p id="preview-slider-help" class="slider-help">Move the slider to test the calculation without resizing your browser.</p>
+        <div class="range-track" aria-hidden="true"><span id="minimum-marker"></span><span id="maximum-marker"></span></div>
+        <div class="marker-labels"><span id="minimum-marker-label">Min 320px</span><span id="maximum-marker-label">Max 1280px</span></div>
+        <p class="computed-line">Computed value: <strong id="computed-value">24px</strong></p>
+        <div id="preview-frame" class="preview-frame">
+          <div id="font-preview" class="preview-mode"><h3>Fluid design, steady rhythm.</h3><p>This heading and paragraph scale at the simulated viewport width.</p></div>
+          <div id="spacing-preview" class="preview-mode" hidden><div class="spacing-card"><strong>Responsive card</strong><p>Its padding follows the generated value.</p></div></div>
+          <div id="custom-preview" class="preview-mode" hidden><div class="custom-block"><span>--fluid-value</span></div></div>
+        </div>
+      </section>
+
+      <section class="formula-panel" aria-labelledby="formula-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Formula // Linear interpolation</p><h2 id="formula-heading">Calculation breakdown</h2></div></div>
+        <dl class="formula-grid">
+          <div><dt>Minimum size</dt><dd id="formula-minimum">—</dd></div><div><dt>Maximum size</dt><dd id="formula-maximum">—</dd></div>
+          <div><dt>Minimum viewport</dt><dd id="formula-min-viewport">—</dd></div><div><dt>Maximum viewport</dt><dd id="formula-max-viewport">—</dd></div>
+          <div><dt>Slope (px per px)</dt><dd id="formula-slope">—</dd></div><div><dt>vw coefficient</dt><dd id="formula-vw">—</dd></div>
+          <div><dt>Intercept</dt><dd id="formula-intercept">—</dd></div><div class="formula-final"><dt>Final expression</dt><dd id="formula-final">—</dd></div>
+        </dl>
+        <details><summary>How is this calculated?</summary><p>The tool converts sizes to pixels, finds how much the value changes for each pixel of viewport growth, and calculates the starting intercept. It expresses that rate in <code>vw</code>, then converts the fixed terms back to your selected unit. The result grows linearly between the two viewport widths and stays clamped to the minimum below the range and the maximum above it.</p></details>
+      </section>
+
+      <div class="result-bar"><p id="status-message" class="status valid" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot" aria-hidden="true"></span><span>Valid clamp value generated.</span></p></div>
+    </div>
+  </section>
+
+  <section class="section"><div class="shell"><AdPlaceholder /></div></section>
+
+  <section class="section" aria-labelledby="guide-heading">
+    <div class="shell content-grid">
+      <article class="prose">
+        <p class="eyebrow">Guide // CSS clamp()</p>
+        <h2 id="guide-heading">What is CSS clamp() useful for?</h2>
+        <p><code>clamp()</code> is useful for fluid typography, responsive spacing, container padding, gaps, component sizing, and reducing media-query boilerplate. It lets a value adapt smoothly while retaining deliberate lower and upper limits.</p>
+        <h3>The three arguments</h3>
+        <p>The first argument is the minimum value, the second is the preferred or fluid value, and the third is the maximum value. The browser chooses the preferred value while keeping it between the two bounds.</p>
+        <h3>Viewport and font units</h3>
+        <p><code>vw</code> is based on viewport width. <code>rem</code> depends on the root font size, so this generator uses the root-size input when converting values. Using relative font units can help browser zoom and user font settings remain respected.</p>
+        <h3>Use fluid values deliberately</h3>
+        <p>Fluid values do not eliminate every need for media queries. Extremely large ranges can harm readability and layout stability, so choose bounds that work at both ends and test the space between them.</p>
+        <h3>Privacy</h3>
+        <p>No API calls, tracking, uploads, or persistence are used. No generated CSS is stored or transmitted. Inputs, output, preview values, and all calculations exist only in browser memory.</p>
+        <h3>Related tools</h3>
+        <p>Document generated CSS with the <a href={withBase('tools/markdown-table-generator/')}>Markdown Table Generator</a>, encode CSS-related URL values with the <a href={withBase('tools/url-encoder-decoder/')}>URL Encoder & Decoder</a>, or browse the <a href={withBase('tools/')}>complete tools directory</a>.</p>
+      </article>
+      <aside class="guide-aside" aria-label="CSS clamp quick reference"><div class="quick-card"><p class="eyebrow">Quick reference</p><ul><li>Size bounds: 0–10,000px equivalent</li><li>Viewports: 1–10,000px</li><li>Root size: 1–100px</li><li>Precision: 2, 3, or 4 decimals</li><li>Processing: browser only</li></ul></div></aside>
+    </div>
+  </section>
+
+  <script>
+    import { ClampValidationError, applyPreset, calculateClamp, computeValueAtViewport, formatNumber, getClampState, type ClampInput, type ClampPrecision, type ClampResult, type ClampUnit, type ClampUseCase } from '../../../lib/cssClamp';
+
+    const fields = {
+      minimum: document.querySelector<HTMLInputElement>('#minimum'), maximum: document.querySelector<HTMLInputElement>('#maximum'),
+      unit: document.querySelector<HTMLSelectElement>('#unit'), minimumViewport: document.querySelector<HTMLInputElement>('#minimum-viewport'),
+      maximumViewport: document.querySelector<HTMLInputElement>('#maximum-viewport'), rootFontSize: document.querySelector<HTMLInputElement>('#root-font-size'),
+      precision: document.querySelector<HTMLSelectElement>('#precision'), useCase: document.querySelector<HTMLSelectElement>('#use-case')
+    };
+    const clampOutput = document.querySelector<HTMLTextAreaElement>('#clamp-output');
+    const declarationOutput = document.querySelector<HTMLTextAreaElement>('#declaration-output');
+    const status = document.querySelector<HTMLElement>('#status-message');
+    const previewSlider = document.querySelector<HTMLInputElement>('#preview-width');
+    let result: ClampResult | null = null;
+
+    function setStatus(kind: 'idle' | 'valid' | 'invalid', message: string) {
+      if (!status) return;
+      status.className = `status ${kind}`;
+      const text = status.querySelector('span:last-child');
+      if (text) text.textContent = message;
+    }
+
+    function readInput(): ClampInput {
+      return {
+        minimum: fields.minimum?.value ?? '', maximum: fields.maximum?.value ?? '', unit: fields.unit?.value as ClampUnit,
+        minimumViewport: fields.minimumViewport?.value ?? '', maximumViewport: fields.maximumViewport?.value ?? '',
+        rootFontSize: fields.rootFontSize?.value ?? '', precision: Number(fields.precision?.value) as ClampPrecision,
+        useCase: fields.useCase?.value as ClampUseCase
+      };
+    }
+
+    function clearErrors() {
+      Object.keys(fields).forEach((name) => {
+        document.querySelector(`#${name}-error`)?.replaceChildren();
+        fields[name as keyof typeof fields]?.removeAttribute('aria-invalid');
+      });
+    }
+
+    function showError(error: ClampValidationError) {
+      const target = document.querySelector<HTMLElement>(`#${error.field}-error`);
+      if (target) target.textContent = error.message;
+      fields[error.field as keyof typeof fields]?.setAttribute('aria-invalid', 'true');
+    }
+
+    function text(id: string, value: string) { const element = document.querySelector<HTMLElement>(id); if (element) element.textContent = value; }
+
+    function updateSliderRange(current: ClampResult) {
+      if (!previewSlider) return;
+      const span = current.maximumViewport - current.minimumViewport;
+      const sliderMin = Math.max(1, Math.floor(current.minimumViewport - span * .25));
+      const sliderMax = Math.min(10000, Math.ceil(current.maximumViewport + span * .25));
+      previewSlider.min = String(sliderMin); previewSlider.max = String(sliderMax);
+      const currentValue = Number(previewSlider.value);
+      if (currentValue < sliderMin || currentValue > sliderMax) previewSlider.value = String(Math.round((current.minimumViewport + current.maximumViewport) / 2));
+      const range = sliderMax - sliderMin;
+      const minPosition = ((current.minimumViewport - sliderMin) / range) * 100;
+      const maxPosition = ((current.maximumViewport - sliderMin) / range) * 100;
+      document.querySelector<HTMLElement>('#minimum-marker')?.style.setProperty('left', `${minPosition}%`);
+      document.querySelector<HTMLElement>('#maximum-marker')?.style.setProperty('left', `${maxPosition}%`);
+      text('#minimum-marker-label', `Min ${formatNumber(current.minimumViewport, current.precision)}px`);
+      text('#maximum-marker-label', `Max ${formatNumber(current.maximumViewport, current.precision)}px`);
+    }
+
+    function updatePreview() {
+      if (!result || !previewSlider) return;
+      const width = Number(previewSlider.value);
+      const computed = computeValueAtViewport(result, width);
+      const computedPx = result.unit === 'rem' ? computed * result.rootFontSize : computed;
+      const safePx = `${Math.max(0, Math.min(10000, computedPx))}px`;
+      text('#preview-width-output', `${width}px`);
+      text('#computed-value', `${formatNumber(computed, result.precision)}${result.unit}${result.unit === 'rem' ? ` (${formatNumber(computedPx, result.precision)}px)` : ''}`);
+      const state = getClampState(result, width);
+      text('#preview-state', state[0].toUpperCase() + state.slice(1));
+      const frame = document.querySelector<HTMLElement>('#preview-frame');
+      frame?.style.setProperty('--preview-value', safePx);
+      frame?.style.setProperty('--fluid-value', safePx);
+      frame?.style.setProperty('--preview-frame-width', `${Math.min(100, Math.max(35, width / Number(previewSlider.max) * 100))}%`);
+      const useCase = result.useCase;
+      document.querySelector<HTMLElement>('#font-preview')!.hidden = useCase !== 'font-size';
+      document.querySelector<HTMLElement>('#spacing-preview')!.hidden = useCase !== 'spacing';
+      document.querySelector<HTMLElement>('#custom-preview')!.hidden = useCase !== 'custom-property';
+    }
+
+    function render(current: ClampResult) {
+      result = current;
+      if (clampOutput) clampOutput.value = current.clampValue;
+      if (declarationOutput) declarationOutput.value = current.declaration;
+      text('#output-badge', `${current.unit} · ${current.useCase.replace('-', ' ')}`);
+      text('#formula-minimum', `${formatNumber(current.minimum, current.precision)}${current.unit}`);
+      text('#formula-maximum', `${formatNumber(current.maximum, current.precision)}${current.unit}`);
+      text('#formula-min-viewport', `${formatNumber(current.minimumViewport, current.precision)}px`);
+      text('#formula-max-viewport', `${formatNumber(current.maximumViewport, current.precision)}px`);
+      text('#formula-slope', formatNumber(current.slope, current.precision));
+      text('#formula-vw', formatNumber(current.vwCoefficient, current.precision));
+      text('#formula-intercept', `${formatNumber(current.intercept, current.precision)}${current.unit}`);
+      text('#formula-final', current.clampValue);
+      updateSliderRange(current); updatePreview();
+    }
+
+    function regenerate(announce = false) {
+      clearErrors();
+      try {
+        const current = calculateClamp(readInput());
+        render(current);
+        setStatus('valid', announce ? 'Valid clamp value generated.' : 'Output updated. Valid clamp value generated.');
+      } catch (error) {
+        result = null;
+        if (clampOutput) clampOutput.value = '';
+        if (declarationOutput) declarationOutput.value = '';
+        if (error instanceof ClampValidationError) { showError(error); setStatus('invalid', error.message); }
+        else setStatus('invalid', 'The clamp value could not be generated.');
+      }
+    }
+
+    function populate(input: ClampInput) {
+      if (fields.minimum) fields.minimum.value = String(input.minimum); if (fields.maximum) fields.maximum.value = String(input.maximum);
+      if (fields.unit) fields.unit.value = input.unit; if (fields.minimumViewport) fields.minimumViewport.value = String(input.minimumViewport);
+      if (fields.maximumViewport) fields.maximumViewport.value = String(input.maximumViewport); if (fields.rootFontSize) fields.rootFontSize.value = String(input.rootFontSize);
+      if (fields.precision) fields.precision.value = String(input.precision); if (fields.useCase) fields.useCase.value = input.useCase;
+      regenerate(true);
+    }
+
+    async function copyOutput(output: HTMLTextAreaElement | null, label: string) {
+      if (!output?.value) { setStatus('invalid', `There is no valid ${label} to copy.`); return; }
+      try { await navigator.clipboard.writeText(output.value); setStatus('valid', `${label[0].toUpperCase() + label.slice(1)} copied to the clipboard.`); }
+      catch { output.focus(); output.select(); setStatus('invalid', `Clipboard access was unavailable. The ${label} is selected; press Ctrl+C or Command+C to copy it.`); }
+    }
+
+    Object.values(fields).forEach((field) => { field?.addEventListener('input', () => regenerate()); field?.addEventListener('change', () => regenerate()); });
+    previewSlider?.addEventListener('input', updatePreview);
+    document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => button.addEventListener('click', async () => {
+      const action = button.dataset.action;
+      if (action === 'copy-value') await copyOutput(clampOutput, 'clamp value');
+      if (action === 'copy-declaration') await copyOutput(declarationOutput, 'CSS declaration');
+      if (action === 'swap' && fields.minimum && fields.maximum) { const value = fields.minimum.value; fields.minimum.value = fields.maximum.value; fields.maximum.value = value; regenerate(true); }
+      if (action === 'example') { populate({ minimum: 1, maximum: 2, unit: 'rem', minimumViewport: 320, maximumViewport: 1280, rootFontSize: 16, precision: 3, useCase: 'font-size' }); setStatus('valid', 'Loaded the 1rem to 2rem example.'); }
+      if (action === 'reset') { populate({ minimum: 16, maximum: 32, unit: 'px', minimumViewport: 320, maximumViewport: 1280, rootFontSize: 16, precision: 3, useCase: 'font-size' }); setStatus('idle', 'Reset to the recommended defaults.'); }
+    }));
+    document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) => button.addEventListener('click', () => {
+      try { populate(applyPreset(button.dataset.preset ?? '')); setStatus('valid', `Loaded ${button.firstChild?.textContent?.trim() ?? 'example'} preset.`); }
+      catch { setStatus('invalid', 'The preset could not be loaded.'); }
+    }));
+    regenerate(true);
+  </script>
+</BaseLayout>
+
+<style>
+  .tool-hero { padding: 4.5rem 0 2.5rem; }
+  .tool-hero h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); }
+  .tool-hero code { color: var(--text); }
+  .privacy-banner { display: flex; align-items: center; gap: .65rem; margin-bottom: 1rem; padding: .85rem 1rem; border: 1px solid rgb(121 242 176 / 38%); border-radius: 12px; background: rgb(121 242 176 / 7%); }
+  .privacy-banner span { color: var(--mint); font-size: .7rem; }
+  .clamp-shell { display: grid; gap: 1.25rem; }
+  .controls-panel, .output-panel, .preview-panel, .formula-panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: rgb(16 24 20 / 94%); box-shadow: var(--shadow); }
+  .panel-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+  .panel-heading h2 { margin: 0; font-size: 1.45rem; }
+  .panel-heading .eyebrow { margin-bottom: .35rem; }
+  .panel-heading > span { color: var(--muted); font-size: .82rem; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: .8rem; font-weight: 800; }
+  .control-group + .control-group { margin-top: 1.3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .field-grid { display: grid; gap: 1rem; }
+  .field label, .output-field label { display: block; margin-bottom: .35rem; font-weight: 750; }
+  .field input, .field select, .output-field textarea { width: 100%; min-height: 44px; padding: .62rem .7rem; border: 1px solid #3a5145; border-radius: 8px; background: #0c120f; color: var(--text); }
+  .field input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+  .field small, .field-error { display: block; margin-top: .3rem; color: var(--muted); font-size: .76rem; }
+  .field-error:not(:empty) { color: #ffc1c1; font-weight: 700; }
+  .actions-row { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.4rem; }
+  .actions-row .button, .output-field .button { min-height: 40px; padding: .55rem .75rem; font-size: .84rem; }
+  .presets { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .preset-grid { display: grid; gap: .65rem; }
+  .preset-button { min-height: 54px; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--text); text-align: left; cursor: pointer; }
+  .preset-button:hover { border-color: var(--mint); }
+  .preset-button span { display: block; color: var(--muted); font-size: .75rem; }
+  .output-panel { display: grid; gap: 1rem; }
+  .output-panel .panel-heading { margin-bottom: 0; }
+  .output-field { min-width: 0; }
+  .output-field textarea { margin-bottom: .65rem; resize: vertical; font: .88rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+  .slider-label { display: flex; justify-content: space-between; gap: 1rem; font-weight: 750; }
+  .slider-label output, .computed-line strong { color: var(--mint); }
+  .width-slider { width: 100%; margin: .8rem 0 .25rem; accent-color: var(--mint-strong); }
+  .slider-help { margin: 0 0 .8rem; color: var(--muted); font-size: .82rem; }
+  .range-track { position: relative; height: 5px; margin: .9rem 8px .25rem; border-radius: 999px; background: var(--line); }
+  .range-track span { position: absolute; top: 50%; width: 3px; height: 15px; border-radius: 2px; background: var(--amber); transform: translate(-50%, -50%); }
+  .marker-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: .72rem; }
+  .computed-line { margin: 1rem 0; }
+  .state-chip { padding: .25rem .55rem; border: 1px solid rgb(121 242 176 / 40%); border-radius: 999px; color: var(--mint) !important; }
+  .preview-frame { --preview-value: 24px; --preview-frame-width: 60%; width: var(--preview-frame-width); min-width: min(100%, 260px); max-width: 100%; margin-inline: auto; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: #0c120f; transition: width .15s ease; }
+  .preview-mode[hidden] { display: none; }
+  #font-preview h3 { margin-bottom: .5rem; font-size: var(--preview-value); overflow-wrap: anywhere; }
+  #font-preview p { margin: 0; color: var(--muted); font-size: max(14px, calc(var(--preview-value) * .55)); }
+  .spacing-card { padding: var(--preview-value); border: 1px solid rgb(121 242 176 / 38%); border-radius: 10px; background: var(--surface-2); }
+  .spacing-card p { margin: .3rem 0 0; color: var(--muted); }
+  .custom-block { display: grid; place-items: center; min-height: var(--fluid-value); padding: .8rem; border-radius: 8px; background: linear-gradient(90deg, var(--mint-strong), var(--mint)); color: #07110b; font-weight: 850; }
+  .formula-grid { display: grid; gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--line); }
+  .formula-grid div { min-width: 0; padding: .8rem; background: #0c120f; }
+  .formula-grid dt { color: var(--muted); font-size: .75rem; }
+  .formula-grid dd { margin: .25rem 0 0; font: .84rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+  .formula-final { grid-column: 1 / -1; }
+  details { margin-top: 1rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 10px; }
+  summary { color: var(--mint); font-weight: 800; cursor: pointer; }
+  details p { margin-bottom: 0; color: var(--muted); }
+  .result-bar { padding: .2rem .25rem; }
+  .status { display: flex; align-items: center; gap: .55rem; min-height: 28px; margin: 0; color: var(--muted); font-size: .9rem; }
+  .status-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: var(--amber); }
+  .status.valid .status-dot { background: var(--mint); }
+  .status.invalid { color: #ffc1c1; }
+  .status.invalid .status-dot { background: var(--danger); }
+  .quick-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .quick-card ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+  @media (min-width: 680px) { .field-grid, .preset-grid, .formula-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1000px) { .clamp-shell { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); } .controls-panel { grid-row: span 2; } .formula-panel { grid-column: 1 / -1; } }
+  @media (max-width: 620px) { .tool-hero { padding-top: 3rem; } .panel-heading { align-items: start; flex-direction: column; } .actions-row .button, .output-field .button { flex: 1 1 145px; } .preview-frame { width: 100% !important; } }
+  @media (prefers-reduced-motion: reduce) { .preview-frame { transition: none; } }
+</style>
