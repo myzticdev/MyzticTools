@@ -2,7 +2,7 @@
 
 Myztic Tools is a production-ready static developer tools site by [myztic_dev](https://github.com/myzticdev). It provides lightweight browser-based utilities with no backend, accounts, database, or external production API.
 
-The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, a Unix Timestamp Converter, a Markdown Table Generator, and a CSS Clamp Generator. Tool input and generated values are processed in memory with browser-native JavaScript and are never uploaded.
+The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, a Unix Timestamp Converter, a Markdown Table Generator, a CSS Clamp Generator, and a Color Converter & Contrast Checker. Tool input and generated values are processed in memory with browser-native JavaScript and are never uploaded.
 
 ## Current features
 
@@ -22,6 +22,8 @@ The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64
 - Date-to-timestamp conversion with explicit Local or UTC interpretation, relative time, a pausable current-time utility, transfer actions, and graceful clipboard errors
 - Accessible Markdown table editing, row and column operations, per-column alignment, live GFM output, safe rendered preview, copy, and `.md` download
 - Validated CSS `clamp()` generation with px/rem conversion, presets, copy-ready declarations, calculation breakdowns, and simulated-width previews
+- HEX, RGB, RGBA, HSL, and HSLA conversion with synchronized channels, alpha, native color input, formatting, copy actions, and HSL adjustments
+- WCAG contrast ratios, visible AA/AAA normal/large results, foreground compositing, and explicit handling for unknown translucent backgrounds
 - Dependency-free CSV/TSV import with quoted CSV handling, delimiter detection, uneven-row normalization, and explicit limits
 - Browser-only processing with no analytics, telemetry, forms, or advertising scripts
 - Unique page metadata, canonical URLs, social cards, sitemap, robots file, manifest, and favicon
@@ -205,6 +207,25 @@ Manual checklist:
 5. Test empty, nonnumeric, equal, reversed, nonpositive, and excessive configurations.
 6. Check keyboard operation, visible focus, status announcements, and desktop/mobile layouts.
 
+## Color Converter & Contrast Checker
+
+The color tool is available at:
+
+`https://myzticdev.github.io/MyzticTools/tools/color-converter/`
+
+Its reusable core lives in `src/lib/color.ts`. It strictly parses supported legacy and modern CSS RGB/HSL syntax into one canonical RGBA representation, converts RGB and HSL without display-rounding the internal values, and formats uppercase HEX plus normalized CSS functions. The same module calculates sRGB relative luminance, contrast ratios, alpha compositing, WCAG thresholds, and bounded 5% HSL adjustments.
+
+The contrast checker composites translucent foreground colors over an opaque selected background. It intentionally withholds a ratio and pass/fail claims when the background is translucent because the underlying backing color is unknown.
+
+Manual checklist:
+
+1. Parse short and long HEX, RGB/RGBA, HSL/HSLA, and modern space/slash syntax.
+2. Try malformed syntax, invalid HEX, out-of-range channels, unsupported named colors, and invalid alpha.
+3. Use the native picker, alpha slider, RGB/HSL numeric controls, every copy action, adjustments, Undo, Reset to parsed color, example, and clear.
+4. Confirm black on white is `21.00:1`, identical colors are `1.00:1`, swapping preserves the ratio, and each WCAG result includes visible text.
+5. Test a translucent foreground and confirm it is composited; test a translucent background and confirm definitive results are withheld.
+6. Check keyboard controls, status announcements, visible focus, reduced motion, and desktop/mobile layouts.
+
 ## Add another tool
 
 1. Add testable core logic to `src/lib/`.
@@ -256,7 +277,7 @@ Before adding AdSense or another network:
 
 ## Privacy considerations
 
-- JSON, Base64, URL, UUID, timestamp, date, Markdown table, CSV, TSV, and CSS clamp values are never sent through `fetch`, forms, beacons, analytics, or logging.
+- JSON, Base64, URL, UUID, timestamp, date, Markdown table, CSV, TSV, CSS clamp, and color values are never sent through `fetch`, forms, beacons, analytics, or logging.
 - Current tool state exists only in page memory.
 - Download uses a temporary browser `Blob` URL.
 - Copy uses the browser clipboard API after an explicit button action.

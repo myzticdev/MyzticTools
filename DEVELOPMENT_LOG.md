@@ -1,5 +1,35 @@
 # Development log
 
+## 2026-07-19 - Color Converter & Contrast Checker
+
+### Implementation
+
+- Added the browser-only Color Converter & Contrast Checker at `/tools/color-converter/`, preserving the `/MyzticTools/` GitHub Pages base path.
+- Added reusable TypeScript parsing, validation, conversion, formatting, sRGB luminance, contrast, alpha-compositing, WCAG evaluation, and HSL adjustment logic in `src/lib/color.ts` around one canonical RGBA representation.
+- Added legacy and modern HEX/RGB/HSL input, synchronized native picker, alpha slider, labeled RGB/HSL controls, checkerboard preview, six copyable formats, Copy All, CSS custom-property copy, clear/example actions, predictable 5% HSL adjustments, Undo, and Reset to parsed color.
+- Added an accessible contrast checker with foreground/background colors and pickers, swap, copyable results, normal/large examples, visible AA/AAA pass/fail text, exact thresholds, translucent-foreground compositing, and deliberately non-definitive results for translucent backgrounds.
+- Promoted `CLR_08` to Ready on the homepage and tools directory, removed Color Converter from upcoming tools, updated the live count to 8, and updated footer navigation, privacy copy, sitemap, cross-links, structured data, metadata, and README.
+- Color values remain only in browser memory; no backend, API, upload, analytics, tracking, or persistence was added.
+
+### Tests added
+
+`tests/color.test.ts` contains 56 focused cases covering short/long HEX and alpha, legacy and modern RGB/HSL syntax, invalid and unsupported input, primary and achromatic conversions, round trips, alpha preservation, hue normalization, formatting, negative-zero removal, contrast ratios and thresholds, swapping, alpha compositing, translucent-background handling, all four HSL adjustments, boundaries, and reset behavior.
+
+### Validation results
+
+- Full Vitest suite with Node 24: 8 files passed, 186 tests passed.
+- Astro check: 39 files checked with 0 errors, warnings, or hints.
+- Static production build: succeeded with 14 pages, including the Color Converter & Contrast Checker route.
+- Browser verification covered every documented input syntax; black, white, red, and transparent output; malformed, empty, unsupported, and out-of-range input; native picker and alpha slider synchronization; individual, all-format, CSS-property, and contrast copy actions; adjustments, Undo, and reset; 21:1, 1:1, AA/AAA pass/fail boundaries, swapping, alpha compositing, and non-definitive translucent backgrounds.
+- A 390×844 browser viewport had no page or output-row horizontal overflow. Production-preview CSS and script URLs loaded under `/MyzticTools/_astro/`, the canonical URL retained `/MyzticTools/`, and the browser console had no warnings or errors.
+- No lint or formatting script is configured in `package.json`; `git diff --check` passed.
+
+### Manual browser checklist
+
+1. Enter values in each RGB and HSL numeric field, leave the field, and confirm all six output formats update without disrupting partially typed input.
+2. Use arrow keys on the alpha slider and confirm its visible percentage and outputs update.
+3. If browser permissions can be changed, deny clipboard access and confirm the status explains how to copy the selected value manually.
+
 ## 2026-07-19 - CSS Clamp Generator
 
 ### Implementation

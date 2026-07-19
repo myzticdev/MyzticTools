@@ -1,0 +1,366 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+import { withBase } from '../../../lib/paths';
+
+const title = 'Color Converter & Contrast Checker — HEX, RGB, HSL and WCAG';
+const description = 'Convert HEX, RGB, and HSL colors and check accessible contrast ratios. Browser-only conversion, alpha compositing, WCAG results, and HSL adjustments.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Myztic Tools Color Converter & Contrast Checker',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any web browser',
+  url: 'https://myzticdev.github.io/MyzticTools/tools/color-converter/',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'myztic_dev', url: 'https://github.com/myzticdev' }
+};
+---
+
+<BaseLayout {title} {description} path="tools/color-converter/" {jsonLd}>
+  <section class="tool-hero">
+    <div class="shell">
+      <p class="eyebrow">CLR_08 // Available now</p>
+      <h1>Color Converter <span class="gradient-text">& Contrast Checker</span></h1>
+      <p class="lede">Convert HEX, RGB, and HSL colors, preserve alpha, and evaluate WCAG contrast locally.</p>
+    </div>
+  </section>
+
+  <section class="shell" aria-label="Color converter workspace">
+    <div class="privacy-banner"><span aria-hidden="true">●</span><strong>Runs locally in your browser.</strong></div>
+    <div class="color-shell">
+      <section class="panel converter-panel" aria-labelledby="converter-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Input // CSS color</p><h2 id="converter-heading">Convert a color</h2></div><span>HEX · RGB · HSL</span></div>
+
+        <fieldset class="control-group">
+          <legend>Color value</legend>
+          <div class="parse-row">
+            <div class="field grow"><label for="color-input">HEX, RGB, RGBA, HSL, or HSLA</label><input id="color-input" type="text" value="#79F2B0" spellcheck="false" autocomplete="off" aria-describedby="color-input-help" /><small id="color-input-help">Examples: #79F2B0, rgba(121, 242, 176, 0.5), hsl(147, 82%, 71%).</small></div>
+            <button class="button" type="button" data-action="parse">Parse / Convert</button>
+          </div>
+          <div class="picker-row">
+            <div class="field picker-field"><label for="color-picker">Opaque color picker</label><input id="color-picker" type="color" value="#79f2b0" /></div>
+            <div class="field grow"><div class="slider-label"><label for="alpha-slider">Alpha</label><output id="alpha-output" for="alpha-slider">100%</output></div><input id="alpha-slider" type="range" min="0" max="100" step="1" value="100" /></div>
+          </div>
+        </fieldset>
+
+        <div class="preview-wrap checkerboard"><div id="color-preview" class="color-preview"><span>Live color preview</span></div></div>
+
+        <fieldset class="control-group">
+          <legend>RGB channels</legend>
+          <div class="channel-grid">
+            <div class="field"><label for="red">Red</label><input id="red" type="number" min="0" max="255" step="1" /></div>
+            <div class="field"><label for="green">Green</label><input id="green" type="number" min="0" max="255" step="1" /></div>
+            <div class="field"><label for="blue">Blue</label><input id="blue" type="number" min="0" max="255" step="1" /></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>HSL and alpha channels</legend>
+          <div class="channel-grid four">
+            <div class="field"><label for="hue">Hue (degrees)</label><input id="hue" type="number" step="0.1" /></div>
+            <div class="field"><label for="saturation">Saturation (%)</label><input id="saturation" type="number" min="0" max="100" step="0.1" /></div>
+            <div class="field"><label for="lightness">Lightness (%)</label><input id="lightness" type="number" min="0" max="100" step="0.1" /></div>
+            <div class="field"><label for="alpha-number">Alpha (%)</label><input id="alpha-number" type="number" min="0" max="100" step="1" /></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>HSL adjustments <span class="legend-note">5% steps; not perceptually uniform</span></legend>
+          <div class="actions-row">
+            <button class="button secondary" type="button" data-adjust="lighten">Lighten 5%</button>
+            <button class="button secondary" type="button" data-adjust="darken">Darken 5%</button>
+            <button class="button secondary" type="button" data-adjust="saturate">Saturate 5%</button>
+            <button class="button secondary" type="button" data-adjust="desaturate">Desaturate 5%</button>
+            <button class="button ghost" type="button" data-action="undo" disabled>Undo adjustment</button>
+            <button class="button ghost" type="button" data-action="reset-parsed">Reset to parsed color</button>
+          </div>
+        </fieldset>
+
+        <div class="actions-row">
+          <button class="button secondary" type="button" data-action="example">Load example</button>
+          <button class="button ghost" type="button" data-action="clear">Clear / reset</button>
+        </div>
+      </section>
+
+      <section class="panel output-panel" aria-labelledby="output-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Output // Synchronized</p><h2 id="output-heading">Generated formats</h2></div><span id="output-alpha">Opaque</span></div>
+        <div id="format-list" class="format-list">
+          {['hex', 'hexa', 'rgb', 'rgba', 'hsl', 'hsla'].map((format) => (
+            <div class="output-field">
+              <label for={`output-${format}`}>{format === 'hexa' ? 'HEX with alpha' : format.toUpperCase()}</label>
+              <div class="copy-row"><input id={`output-${format}`} type="text" readonly spellcheck="false" /><button class="button secondary" type="button" data-copy={format}>Copy</button></div>
+            </div>
+          ))}
+        </div>
+        <div class="actions-row">
+          <button class="button" type="button" data-action="copy-all">Copy all formats</button>
+          <button class="button secondary" type="button" data-action="copy-css">Copy CSS custom property</button>
+          <button class="button ghost" type="button" data-action="clear">Clear / reset</button>
+        </div>
+      </section>
+
+      <section class="panel contrast-panel" aria-labelledby="contrast-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Accessibility // WCAG</p><h2 id="contrast-heading">Contrast checker</h2></div><span>sRGB luminance</span></div>
+        <fieldset class="contrast-colors">
+          <legend>Foreground and background colors</legend>
+          <div class="contrast-inputs">
+            <div class="field"><label for="foreground-input">Foreground color</label><div class="color-input-row"><input id="foreground-input" type="text" value="#000000" spellcheck="false" /><input id="foreground-picker" type="color" value="#000000" aria-label="Foreground native color picker" /></div></div>
+            <button class="swap-button" type="button" data-action="swap-contrast" aria-label="Swap foreground and background colors">⇄ <span>Swap</span></button>
+            <div class="field"><label for="background-input">Background color</label><div class="color-input-row"><input id="background-input" type="text" value="#FFFFFF" spellcheck="false" /><input id="background-picker" type="color" value="#ffffff" aria-label="Background native color picker" /></div></div>
+          </div>
+        </fieldset>
+        <div class="contrast-summary">
+          <div><span>Contrast ratio</span><strong id="contrast-ratio">21.00:1</strong><small id="contrast-note">Definitive result for two opaque rendered colors.</small></div>
+          <button class="button secondary" type="button" data-action="copy-contrast">Copy result</button>
+        </div>
+        <div class="wcag-grid" aria-label="WCAG contrast results">
+          <div><span>AA normal text</span><strong id="aa-normal">Pass</strong><small>4.5:1</small></div>
+          <div><span>AA large text</span><strong id="aa-large">Pass</strong><small>3:1</small></div>
+          <div><span>AAA normal text</span><strong id="aaa-normal">Pass</strong><small>7:1</small></div>
+          <div><span>AAA large text</span><strong id="aaa-large">Pass</strong><small>4.5:1</small></div>
+        </div>
+        <div id="contrast-preview" class="contrast-preview">
+          <p class="normal-example">Example normal text at 16px. Readability depends on the rendered colors.</p>
+          <p class="large-example">Example large text at 24px.</p>
+        </div>
+      </section>
+
+      <div class="result-bar"><p id="status-message" class="status valid" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot" aria-hidden="true"></span><span>Color parsed. All formats are synchronized.</span></p></div>
+    </div>
+  </section>
+
+  <section class="section"><div class="shell"><AdPlaceholder /></div></section>
+
+  <section class="section" aria-labelledby="guide-heading">
+    <div class="shell content-grid">
+      <article class="prose">
+        <p class="eyebrow">Guide // Color formats</p>
+        <h2 id="guide-heading">What is this useful for?</h2>
+        <p>This converter supports CSS development, design systems, theme creation, accessibility testing, UI debugging, brand palettes, and transparent overlays.</p>
+        <h3>HEX, RGB, HSL, and alpha</h3>
+        <p>HEX is a compact RGB representation. RGB describes red, green, and blue channels. HSL describes hue, saturation, and lightness. Alpha controls opacity. Converting formats does not change the intended color, aside from normal display rounding.</p>
+        <h3>Adjustments and contrast</h3>
+        <p>HSL adjustments are convenient but are not perceptually uniform. WCAG contrast requirements depend on text size and weight: large text has a lower threshold than normal text. A translucent foreground is composited over the selected opaque background. A translucent background has an unknown backing color, so the checker intentionally withholds definitive pass/fail results.</p>
+        <h3>Supported syntax</h3>
+        <p>The parser accepts 3-, 4-, 6-, and 8-digit HEX plus comma-separated and modern space-separated RGB/HSL syntax. Named colors, LAB, LCH, OKLAB, OKLCH, CMYK, and wide-gamut color spaces are intentionally unsupported.</p>
+        <h3>Privacy</h3>
+        <p>No API calls, uploads, tracking, persistence, or external processing are used. No color values are stored or transmitted. All parsing and calculations happen in browser memory.</p>
+        <h3>Related tools</h3>
+        <p>Generate responsive styles with the <a href={withBase('tools/css-clamp-generator/')}>CSS Clamp Generator</a>, document palettes with the <a href={withBase('tools/markdown-table-generator/')}>Markdown Table Generator</a>, or browse the <a href={withBase('tools/')}>complete tools directory</a>.</p>
+      </article>
+      <aside class="guide-aside" aria-label="Color converter quick reference"><div class="quick-card"><p class="eyebrow">Quick reference</p><ul><li>HEX: 3, 4, 6, or 8 digits</li><li>RGB: 0–255 per channel</li><li>HSL: hue, 0–100%, 0–100%</li><li>Alpha: 0–1 or 0–100%</li><li>AA normal: 4.5:1</li><li>AAA normal: 7:1</li><li>Processing: browser only</li></ul></div></aside>
+    </div>
+  </section>
+
+  <script>
+    import { ColorParseError, adjustColor, colorFromChannels, colorFromHslChannels, evaluateContrast, formatColor, formatNumber, parseColor, rgbToHsl, type Color, type ColorAdjustment, type ColorFormats } from '../../../lib/color';
+
+    const input = document.querySelector<HTMLInputElement>('#color-input');
+    const picker = document.querySelector<HTMLInputElement>('#color-picker');
+    const alphaSlider = document.querySelector<HTMLInputElement>('#alpha-slider');
+    const status = document.querySelector<HTMLElement>('#status-message');
+    const undoButton = document.querySelector<HTMLButtonElement>('[data-action="undo"]');
+    const channels = {
+      red: document.querySelector<HTMLInputElement>('#red'), green: document.querySelector<HTMLInputElement>('#green'), blue: document.querySelector<HTMLInputElement>('#blue'),
+      hue: document.querySelector<HTMLInputElement>('#hue'), saturation: document.querySelector<HTMLInputElement>('#saturation'), lightness: document.querySelector<HTMLInputElement>('#lightness'), alpha: document.querySelector<HTMLInputElement>('#alpha-number')
+    };
+    const outputs = Object.fromEntries(['hex', 'hexa', 'rgb', 'rgba', 'hsl', 'hsla'].map((key) => [key, document.querySelector<HTMLInputElement>(`#output-${key}`)])) as Record<keyof ColorFormats, HTMLInputElement | null>;
+    let current: Color = parseColor('#79F2B0');
+    let parsedBase: Color = { ...current };
+    let history: Color[] = [];
+    let lastFormats: ColorFormats = formatColor(current);
+
+    function setStatus(kind: 'idle' | 'valid' | 'invalid', message: string) {
+      if (!status) return;
+      status.className = `status ${kind}`;
+      status.querySelector('span:last-child')!.textContent = message;
+    }
+
+    function pickerHex(color: Color) { return formatColor({ ...color, a: 1 }).hex.toLowerCase(); }
+    function cssColor(color: Color) { return formatColor(color).rgba; }
+
+    function render(updateTextInput = true) {
+      const formats = formatColor(current);
+      lastFormats = formats;
+      const hsl = rgbToHsl(current);
+      if (updateTextInput && input) input.value = current.a === 1 ? formats.hex : formats.hexa;
+      if (picker) picker.value = pickerHex(current);
+      if (alphaSlider) alphaSlider.value = String(Math.round(current.a * 100));
+      document.querySelector<HTMLOutputElement>('#alpha-output')!.value = `${Math.round(current.a * 100)}%`;
+      channels.red!.value = String(Math.round(current.r)); channels.green!.value = String(Math.round(current.g)); channels.blue!.value = String(Math.round(current.b));
+      channels.hue!.value = formatNumber(hsl.h, 1); channels.saturation!.value = formatNumber(hsl.s, 1); channels.lightness!.value = formatNumber(hsl.l, 1); channels.alpha!.value = formatNumber(current.a * 100, 1);
+      Object.entries(outputs).forEach(([key, field]) => { if (field) field.value = formats[key as keyof ColorFormats]; });
+      document.querySelector<HTMLElement>('#output-alpha')!.textContent = current.a === 1 ? 'Opaque' : `${formatNumber(current.a * 100, 1)}% alpha`;
+      document.querySelector<HTMLElement>('#color-preview')!.style.backgroundColor = cssColor(current);
+      undoButton!.disabled = history.length === 0;
+    }
+
+    function parseMain(value = input?.value ?? '', announcement = 'Color parsed. All formats are synchronized.') {
+      try {
+        current = parseColor(value); parsedBase = { ...current }; history = []; render(); setStatus('valid', announcement);
+      } catch (error) {
+        setStatus('invalid', error instanceof ColorParseError ? error.message : 'The color could not be parsed.');
+      }
+    }
+
+    function numericValue(field: HTMLInputElement | null, label: string) {
+      if (!field || field.value.trim() === '') throw new ColorParseError(`${label} is required.`);
+      return Number(field.value);
+    }
+
+    function updateFromRgb() {
+      try {
+        current = colorFromChannels(numericValue(channels.red, 'Red'), numericValue(channels.green, 'Green'), numericValue(channels.blue, 'Blue'), numericValue(channels.alpha, 'Alpha') / 100);
+        parsedBase = { ...current }; history = []; render(); setStatus('valid', 'RGB channels applied. All formats are synchronized.');
+      } catch (error) { setStatus('invalid', error instanceof ColorParseError ? error.message : 'The RGB channels are invalid.'); }
+    }
+
+    function updateFromHsl() {
+      try {
+        current = colorFromHslChannels(numericValue(channels.hue, 'Hue'), numericValue(channels.saturation, 'Saturation'), numericValue(channels.lightness, 'Lightness'), numericValue(channels.alpha, 'Alpha') / 100);
+        parsedBase = { ...current }; history = []; render(); setStatus('valid', 'HSL channels applied. All formats are synchronized.');
+      } catch (error) { setStatus('invalid', error instanceof ColorParseError ? error.message : 'The HSL channels are invalid.'); }
+    }
+
+    async function copyText(value: string, label: string, fallback?: HTMLInputElement | null) {
+      if (!value) { setStatus('invalid', `There is no ${label} to copy.`); return; }
+      try { await navigator.clipboard.writeText(value); setStatus('valid', `${label} copied to the clipboard.`); }
+      catch { fallback?.focus(); fallback?.select(); setStatus('invalid', `Clipboard permission was unavailable. ${fallback ? 'The value is selected; press Ctrl+C or Command+C.' : 'Select the displayed value and copy it manually.'}`); }
+    }
+
+    input?.addEventListener('keydown', (event) => { if (event.key === 'Enter') parseMain(); });
+    picker?.addEventListener('input', () => { const selected = parseColor(picker.value); current = { ...selected, a: current.a }; parsedBase = { ...current }; history = []; render(); setStatus('valid', 'Color picker value applied; alpha was preserved.'); });
+    alphaSlider?.addEventListener('input', () => { current = { ...current, a: Number(alphaSlider.value) / 100 }; parsedBase = { ...current }; history = []; render(); setStatus('valid', `Alpha set to ${alphaSlider.value}%.`); });
+    [channels.red, channels.green, channels.blue].forEach((field) => field?.addEventListener('change', updateFromRgb));
+    [channels.hue, channels.saturation, channels.lightness].forEach((field) => field?.addEventListener('change', updateFromHsl));
+    channels.alpha?.addEventListener('change', () => { const raw = channels.alpha!.value.trim(); if (raw === '') { setStatus('invalid', 'Alpha is required.'); return; } const value = Number(raw); if (!Number.isFinite(value) || value < 0 || value > 100) { setStatus('invalid', 'Alpha must be between 0% and 100%.'); return; } current = { ...current, a: value / 100 }; parsedBase = { ...current }; history = []; render(); setStatus('valid', `Alpha set to ${formatNumber(value, 1)}%.`); });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-adjust]').forEach((button) => button.addEventListener('click', () => {
+      history.push({ ...current }); current = adjustColor(current, button.dataset.adjust as ColorAdjustment); render(); setStatus('valid', `${button.textContent?.trim()} applied in HSL.`);
+    }));
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => button.addEventListener('click', () => {
+      const key = button.dataset.copy as keyof ColorFormats; copyText(lastFormats[key], `${key === 'hexa' ? 'HEX with alpha' : key.toUpperCase()} value`, outputs[key]);
+    }));
+
+    const foregroundInput = document.querySelector<HTMLInputElement>('#foreground-input')!;
+    const backgroundInput = document.querySelector<HTMLInputElement>('#background-input')!;
+    const foregroundPicker = document.querySelector<HTMLInputElement>('#foreground-picker')!;
+    const backgroundPicker = document.querySelector<HTMLInputElement>('#background-picker')!;
+    let foreground = parseColor(foregroundInput.value);
+    let background = parseColor(backgroundInput.value);
+    let contrastCopy = '';
+
+    function renderContrast() {
+      const result = evaluateContrast(foreground, background);
+      const ratio = document.querySelector<HTMLElement>('#contrast-ratio')!;
+      ratio.textContent = result.ratio === null ? 'Unavailable' : `${result.ratio.toFixed(2)}:1`;
+      document.querySelector<HTMLElement>('#contrast-note')!.textContent = result.message;
+      const values = [['#aa-normal', result.aaNormal], ['#aa-large', result.aaLarge], ['#aaa-normal', result.aaaNormal], ['#aaa-large', result.aaaLarge]] as const;
+      values.forEach(([selector, value]) => { const element = document.querySelector<HTMLElement>(selector)!; element.textContent = value === null ? 'Not definitive' : value ? 'Pass' : 'Fail'; element.dataset.result = value === null ? 'unknown' : value ? 'pass' : 'fail'; });
+      const preview = document.querySelector<HTMLElement>('#contrast-preview')!;
+      preview.style.color = cssColor(foreground); preview.style.backgroundColor = cssColor(background);
+      foregroundPicker.value = pickerHex(foreground); backgroundPicker.value = pickerHex(background);
+      contrastCopy = result.ratio === null ? `Contrast result unavailable. ${result.message}` : `Contrast ratio: ${result.ratio.toFixed(2)}:1. AA normal: ${result.aaNormal ? 'Pass' : 'Fail'}; AA large: ${result.aaLarge ? 'Pass' : 'Fail'}; AAA normal: ${result.aaaNormal ? 'Pass' : 'Fail'}; AAA large: ${result.aaaLarge ? 'Pass' : 'Fail'}. ${result.message}`;
+    }
+
+    function parseContrast(which: 'foreground' | 'background') {
+      const field = which === 'foreground' ? foregroundInput : backgroundInput;
+      try { const parsed = parseColor(field.value); if (which === 'foreground') foreground = parsed; else background = parsed; renderContrast(); setStatus('valid', `${which[0].toUpperCase() + which.slice(1)} contrast color updated.`); }
+      catch (error) { setStatus('invalid', `${which[0].toUpperCase() + which.slice(1)}: ${error instanceof ColorParseError ? error.message : 'invalid color.'}`); }
+    }
+    foregroundInput.addEventListener('blur', () => parseContrast('foreground')); backgroundInput.addEventListener('blur', () => parseContrast('background'));
+    foregroundInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') parseContrast('foreground'); }); backgroundInput.addEventListener('keydown', (event) => { if (event.key === 'Enter') parseContrast('background'); });
+    foregroundPicker.addEventListener('input', () => { foreground = parseColor(foregroundPicker.value); foregroundInput.value = formatColor(foreground).hex; renderContrast(); setStatus('valid', 'Foreground picker value applied.'); });
+    backgroundPicker.addEventListener('input', () => { background = parseColor(backgroundPicker.value); backgroundInput.value = formatColor(background).hex; renderContrast(); setStatus('valid', 'Background picker value applied.'); });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => button.addEventListener('click', async () => {
+      const action = button.dataset.action;
+      if (action === 'parse') parseMain();
+      if (action === 'example') { if (input) input.value = 'rgb(93 63 211 / 72%)'; parseMain(input?.value, 'Loaded and parsed a modern RGB alpha example.'); }
+      if (action === 'clear') { current = parseColor('#79F2B0'); parsedBase = { ...current }; history = []; render(); setStatus('idle', 'Reset to the default mint color.'); }
+      if (action === 'undo' && history.length) { current = history.pop()!; render(); setStatus('valid', 'Undid the last HSL adjustment.'); }
+      if (action === 'reset-parsed') { current = { ...parsedBase }; history = []; render(); setStatus('valid', 'Reset to the last parsed or directly edited color.'); }
+      if (action === 'copy-all') await copyText(Object.entries(lastFormats).map(([key, value]) => `${key === 'hexa' ? 'HEX with alpha' : key.toUpperCase()}: ${value}`).join('\n'), 'All color formats');
+      if (action === 'copy-css') await copyText(`--color: ${current.a === 1 ? lastFormats.hex : lastFormats.hexa};`, 'CSS custom property');
+      if (action === 'swap-contrast') { const temp = foreground; foreground = background; background = temp; foregroundInput.value = foreground.a === 1 ? formatColor(foreground).hex : formatColor(foreground).hexa; backgroundInput.value = background.a === 1 ? formatColor(background).hex : formatColor(background).hexa; renderContrast(); setStatus('valid', 'Foreground and background colors swapped. Contrast ratio is unchanged.'); }
+      if (action === 'copy-contrast') await copyText(contrastCopy, 'Contrast result');
+    }));
+
+    render(); renderContrast();
+  </script>
+</BaseLayout>
+
+<style>
+  .tool-hero { padding: 4.5rem 0 2.5rem; }
+  .tool-hero h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); }
+  .privacy-banner { display: flex; align-items: center; gap: .65rem; margin-bottom: 1rem; padding: .85rem 1rem; border: 1px solid rgb(121 242 176 / 38%); border-radius: 12px; background: rgb(121 242 176 / 7%); }
+  .privacy-banner span { color: var(--mint); font-size: .7rem; }
+  .color-shell { display: grid; gap: 1.25rem; }
+  .panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: rgb(16 24 20 / 94%); box-shadow: var(--shadow); }
+  .panel-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+  .panel-heading h2 { margin: 0; font-size: 1.45rem; }
+  .panel-heading .eyebrow { margin-bottom: .35rem; }
+  .panel-heading > span { color: var(--muted); font-size: .82rem; }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  legend { margin-bottom: .8rem; font-weight: 800; }
+  .legend-note { color: var(--muted); font-size: .74rem; font-weight: 500; }
+  .control-group + .control-group, .preview-wrap + .control-group { margin-top: 1.3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .field label, .output-field label { display: block; margin-bottom: .35rem; font-weight: 750; }
+  .field input:not([type="color"]):not([type="range"]), .output-field input { width: 100%; min-height: 44px; padding: .62rem .7rem; border: 1px solid #3a5145; border-radius: 8px; background: #0c120f; color: var(--text); }
+  .field small { display: block; margin-top: .3rem; color: var(--muted); font-size: .76rem; }
+  .grow { flex: 1 1 260px; }
+  .parse-row { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; }
+  .parse-row .button { margin-bottom: 1.32rem; }
+  .picker-row { display: flex; align-items: end; gap: 1rem; margin-top: 1rem; }
+  .picker-field { flex: 0 0 120px; }
+  input[type="color"] { width: 100%; min-height: 44px; padding: .2rem; border: 1px solid #3a5145; border-radius: 8px; background: #0c120f; cursor: pointer; }
+  input[type="range"] { width: 100%; min-height: 30px; accent-color: var(--mint-strong); }
+  .slider-label { display: flex; justify-content: space-between; gap: 1rem; }
+  .slider-label output { color: var(--mint); font-weight: 800; }
+  .checkerboard { background-color: #e8e8e8; background-image: linear-gradient(45deg, #bbb 25%, transparent 25%), linear-gradient(-45deg, #bbb 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #bbb 75%), linear-gradient(-45deg, transparent 75%, #bbb 75%); background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0; }
+  .preview-wrap { min-height: 190px; margin-top: 1.25rem; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; }
+  .color-preview { display: grid; place-items: center; min-height: 190px; padding: 1rem; }
+  .color-preview span { padding: .45rem .65rem; border-radius: 7px; background: rgb(7 17 11 / 88%); color: #f4fff8; font-weight: 800; box-shadow: 0 1px 5px rgb(0 0 0 / 30%); }
+  .channel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .channel-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .actions-row { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.25rem; }
+  .actions-row .button, .parse-row .button, .copy-row .button { min-height: 40px; padding: .55rem .75rem; font-size: .84rem; }
+  .output-panel { align-self: start; }
+  .format-list { display: grid; gap: .85rem; }
+  .copy-row, .color-input-row { display: flex; gap: .5rem; }
+  .copy-row input { min-width: 0; font: .86rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .copy-row .button { flex: 0 0 auto; }
+  .contrast-panel { grid-column: 1 / -1; }
+  .contrast-inputs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: .8rem; }
+  .color-input-row input[type="text"] { min-width: 0; }
+  .color-input-row input[type="color"] { width: 58px; flex: 0 0 58px; }
+  .swap-button { min-height: 44px; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--text); font-weight: 800; cursor: pointer; }
+  .contrast-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.35rem; padding: 1rem; border: 1px solid var(--line); border-radius: 11px; background: #0c120f; }
+  .contrast-summary span, .contrast-summary small { display: block; color: var(--muted); }
+  .contrast-summary strong { display: block; margin: .2rem 0; color: var(--mint); font-size: 2rem; }
+  .wcag-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-top: 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: var(--line); }
+  .wcag-grid div { padding: .85rem; background: #0c120f; }
+  .wcag-grid span, .wcag-grid small { display: block; color: var(--muted); font-size: .75rem; }
+  .wcag-grid strong { display: block; margin: .25rem 0; }
+  .wcag-grid strong[data-result="pass"] { color: var(--mint); }
+  .wcag-grid strong[data-result="fail"] { color: #ffc1c1; }
+  .wcag-grid strong[data-result="unknown"] { color: var(--amber); }
+  .contrast-preview { margin-top: 1rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: 11px; }
+  .contrast-preview p { margin: 0; }
+  .contrast-preview .large-example { margin-top: .8rem; font-size: 1.5rem; font-weight: 700; }
+  .result-bar { grid-column: 1 / -1; padding: .2rem .25rem; }
+  .status { display: flex; align-items: center; gap: .55rem; min-height: 28px; margin: 0; color: var(--muted); font-size: .9rem; }
+  .status-dot { width: 8px; height: 8px; flex: 0 0 auto; border-radius: 50%; background: var(--amber); }
+  .status.valid .status-dot { background: var(--mint); }
+  .status.invalid { color: #ffc1c1; }
+  .status.invalid .status-dot { background: var(--danger); }
+  .quick-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .quick-card ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+  @media (min-width: 1000px) { .color-shell { grid-template-columns: minmax(0, 1.2fr) minmax(340px, .8fr); } }
+  @media (max-width: 780px) { .channel-grid.four, .wcag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .contrast-inputs { grid-template-columns: 1fr; } .swap-button { justify-self: start; } }
+  @media (max-width: 620px) { .tool-hero { padding-top: 3rem; } .panel-heading { align-items: start; flex-direction: column; } .channel-grid { grid-template-columns: 1fr; } .channel-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .picker-row, .contrast-summary { align-items: stretch; flex-direction: column; } .picker-field { flex-basis: auto; } .actions-row .button { flex: 1 1 145px; } .copy-row { align-items: stretch; } .copy-row .button { flex: 0 0 66px; } }
+  @media (max-width: 390px) { .channel-grid.four, .wcag-grid { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+</style>

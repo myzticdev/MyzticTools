@@ -2,9 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolCard from '../../components/ToolCard.astro';
 const title = 'All Developer Tools | Myztic Tools';
-const description = 'Browse private browser-based developer tools for CSS clamp generation, JSON, Base64, URL encoding, UUIDs, timestamps, and Markdown tables.';
+const description = 'Browse private browser-based developer tools for color conversion, contrast checking, CSS clamp generation, JSON, Base64, URL encoding, UUIDs, timestamps, and Markdown tables.';
 const upcoming = [
-  ['Color Converter', 'Convert HEX, RGB, HSL, and related formats.', 'CLR_08'],
   ['robots.txt Generator', 'Build a clear robots.txt file with guidance.', 'SEO_09'],
   ['Open Graph Preview', 'Preview social sharing metadata and cards.', 'SEO_10'],
   ['HTTP Status Code Lookup', 'Find the meaning and use of HTTP status codes.', 'HTTP_11']
@@ -14,7 +13,7 @@ const upcoming = [
 <BaseLayout {title} {description} path="tools/">
   <section class="page-hero">
     <div class="shell">
-      <p class="eyebrow">Tool directory // 07 live</p>
+      <p class="eyebrow">Tool directory // 08 live</p>
       <h1>Developer tools,<br /><span class="gradient-text">without the baggage.</span></h1>
       <p class="lede">Every tool is designed to do one job well and run entirely in your browser.</p>
     </div>
@@ -30,6 +29,7 @@ const upcoming = [
         <ToolCard name="Unix Timestamp Converter" description="Convert Unix timestamps to readable dates or turn dates into Unix timestamps." code="TIME_05" href="tools/unix-timestamp-converter/" status="ready" />
         <ToolCard name="Markdown Table Generator" description="Build, format, preview, and copy Markdown tables directly in your browser." code="MD_06" href="tools/markdown-table-generator/" status="ready" />
         <ToolCard name="CSS Clamp Generator" description="Generate responsive CSS clamp() values for fluid typography and spacing." code="CSS_07" href="tools/css-clamp-generator/" status="ready" />
+        <ToolCard name="Color Converter & Contrast Checker" description="Convert HEX, RGB, and HSL colors and check accessible contrast ratios." code="CLR_08" href="tools/color-converter/" status="ready" />
         {upcoming.map(([name, cardDescription, code]) => <ToolCard {name} description={cardDescription} {code} />)}
       </div>
     </div>
