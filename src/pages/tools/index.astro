@@ -2,10 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolCard from '../../components/ToolCard.astro';
 const title = 'All Developer Tools | Myztic Tools';
-const description = 'Browse private, lightweight browser-based developer tools from Myztic Tools, including JSON, Base64, and URL encoding utilities.';
+const description = 'Browse private browser-based developer tools for JSON, Base64, URL encoding, UUID v4 generation, and Unix timestamp conversion.';
 const upcoming = [
-  ['UUID Generator', 'Generate standards-based unique identifiers.', 'ID_04'],
-  ['Unix Timestamp Converter', 'Convert timestamps and human-readable dates.', 'TIME_05'],
   ['Markdown Table Generator', 'Build clean Markdown tables visually.', 'MD_06'],
   ['CSS Clamp Generator', 'Create responsive clamp() expressions.', 'CSS_07'],
   ['Color Converter', 'Convert HEX, RGB, HSL, and related formats.', 'CLR_08'],
@@ -18,7 +16,7 @@ const upcoming = [
 <BaseLayout {title} {description} path="tools/">
   <section class="page-hero">
     <div class="shell">
-      <p class="eyebrow">Tool directory // 03 live</p>
+      <p class="eyebrow">Tool directory // 05 live</p>
       <h1>Developer tools,<br /><span class="gradient-text">without the baggage.</span></h1>
       <p class="lede">Every tool is designed to do one job well and run entirely in your browser.</p>
     </div>
@@ -30,6 +28,8 @@ const upcoming = [
         <ToolCard name="JSON Formatter & Validator" description="Beautify, minify, validate, copy, and download JSON without uploads." code="JSON_01" href="tools/json-formatter/" status="ready" />
         <ToolCard name="Base64 Encoder & Decoder" description="Encode UTF-8 text to Base64 or decode it locally." code="ENC_02" href="tools/base64-encoder-decoder/" status="ready" />
         <ToolCard name="URL Encoder & Decoder" description="Encode text for safe use in URLs or decode URL-encoded strings back into readable text." code="URL_03" href="tools/url-encoder-decoder/" status="ready" />
+        <ToolCard name="UUID Generator" description="Generate secure UUIDs locally for databases, APIs, test data, and distributed systems." code="ID_04" href="tools/uuid-generator/" status="ready" />
+        <ToolCard name="Unix Timestamp Converter" description="Convert Unix timestamps to readable dates or turn dates into Unix timestamps." code="TIME_05" href="tools/unix-timestamp-converter/" status="ready" />
         {upcoming.map(([name, cardDescription, code]) => <ToolCard {name} description={cardDescription} {code} />)}
       </div>
     </div>

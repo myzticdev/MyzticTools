@@ -1,5 +1,71 @@
 # Development log
 
+## 2026-07-19 - Unix Timestamp Converter
+
+### Implementation
+
+- Added the browser-only Unix Timestamp Converter at `/tools/unix-timestamp-converter/`, preserving the `/MyzticTools/` GitHub Pages base path.
+- Added reusable TypeScript logic in `src/lib/timestamp.ts` for strict integer parsing, seconds/milliseconds detection and overrides, supported-date-range validation, Local/UTC date interpretation, ISO output, relative time, and injected current-time values.
+- Added two responsive conversion modes, explicit time-zone guidance, accessible error/status feedback, Use Current Time, Clear, copy, and cross-mode transfer actions.
+- Added a pausable current Unix time display that updates no more than once per second and starts paused when `prefers-reduced-motion` is enabled.
+- Promoted `TIME_05` to Ready on the homepage and tools directory, removed it from upcoming tools, and updated the footer, sitemap, privacy copy, related links, metadata, structured data, README, and tool counts.
+- Timestamp and date input remains only in page memory; no API, upload, tracking, server conversion, or storage was added.
+
+### Tests added
+
+`tests/timestamp.test.ts` covers epoch zero, deterministic second/millisecond conversions, auto-detection, explicit overrides, negative timestamps, known UTC and ISO values, Local and UTC date interpretation, invalid and impossible input, relative-time boundaries and pluralization, and an injected current time.
+
+### Validation results
+
+- Full Vitest suite with Node 24: 5 files passed, 78 tests passed.
+- Astro check: 30 files checked with 0 errors, warnings, or hints.
+- Static production build: succeeded with 11 pages, including the Unix Timestamp Converter route.
+- Browser verification: confirmed epoch, known seconds and milliseconds, auto-detection, explicit override, negative, malformed, decimal, and out-of-range cases; UTC date conversion and transfer; Use Current Time; copy; live-clock pause/resume; and a 390x844 mobile viewport without horizontal overflow.
+- Browser checks confirmed the Ready cards, `05 live` tool count, and CSS/script paths under `/MyzticTools/`; no browser console errors or warnings remained.
+- No lint or formatting command is configured in `package.json`; staged and unstaged `git diff --check` both passed.
+
+### Manual browser checklist
+
+1. Convert `0`, `1704067200`, and `1704067200000`.
+2. Test auto-detection, explicit unit overrides, a negative value, malformed input, decimals, and an out-of-range value.
+3. Convert a date under both Local and UTC interpretation and transfer it between modes.
+4. Test Use Current Time, live-clock pause/resume, copy controls, and clipboard failure handling.
+5. Check desktop, mobile, and reduced-motion behavior and confirm assets load under `/MyzticTools/`.
+
+## 2026-07-18 — UUID Generator
+
+### Implementation
+
+- Added the browser-only UUID Generator at `/tools/uuid-generator/`, preserving the `/MyzticTools/` GitHub Pages base path.
+- Added reusable TypeScript logic in `src/lib/uuid.ts` for UUID v4 generation, secure fallback generation, quantity normalization, batch generation, and display formatting.
+- Used `crypto.randomUUID()` when available and a `crypto.getRandomValues()` fallback with explicit UUID v4 version and RFC variant bits. No `Math.random()` is used.
+- Added quantity validation and clamping from 1–100, lowercase/uppercase and include/remove-hyphen controls, Generate, Regenerate, Copy All, individual copy, and Clear actions.
+- Added explicit labels, visible keyboard focus, disabled states, singular/plural messages, a polite live status region, graceful clipboard and secure-crypto failure feedback, and a responsive output list.
+- Promoted `ID_04` to Ready on the homepage and tool directory, removed it from upcoming tools, and updated the footer, sitemap, privacy copy, related links, metadata, structured data, and README.
+- Generated UUIDs remain only in page memory and are never transmitted, stored, logged, or tracked.
+
+### Tests added
+
+`tests/uuid.test.ts` covers standard UUID v4 format, version nibble, variant bits, quantity boundaries, invalid and fractional quantities, uppercase formatting, hyphen removal, uniqueness across a 100-item batch, native `randomUUID()` selection, and deterministic fallback generation.
+
+### Validation results
+
+- Full Vitest suite with Node 24: 4 files passed, 66 tests passed.
+- Astro check: 27 files checked with 0 errors, warnings, or hints.
+- Static production build: succeeded with 10 pages, including the UUID Generator route.
+- Browser verification: generated 1 and 100 UUIDs, confirmed UUID v4 format and a duplicate-free 100-item batch, tested uppercase/no-hyphen formatting, Copy All, individual copy, invalid quantity clamping, and a 390×844 mobile viewport without horizontal overflow.
+- Source and generated-output scans confirmed the `/MyzticTools/` base path and found no UUID generation using `Math.random()`, network requests, tracking, storage, or logging.
+- No lint or formatting command is configured in `package.json`; `git diff --check` passed.
+
+### Manual browser checklist
+
+1. Generate 1 UUID and confirm standard UUID v4 format.
+2. Generate 100 UUIDs and confirm the count and list.
+3. Switch between lowercase and uppercase and include/remove hyphens.
+4. Test Copy All and one individual Copy action.
+5. Test 0, 101, fractional, empty, and nonnumeric quantities.
+6. Check the toolbar, controls, and output at mobile width.
+
 ## 2026-07-18 — Base64 Encoder & Decoder
 
 ### Implementation

@@ -1,0 +1,378 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+import { withBase } from '../../../lib/paths';
+
+const title = 'Unix Timestamp Converter - Seconds, milliseconds, dates';
+const description = 'Convert Unix timestamps to readable local, UTC, and ISO dates or turn dates into Unix seconds and milliseconds, entirely in your browser.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Myztic Tools Unix Timestamp Converter',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any web browser',
+  url: 'https://myzticdev.github.io/MyzticTools/tools/unix-timestamp-converter/',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'myztic_dev', url: 'https://github.com/myzticdev' }
+};
+---
+
+<BaseLayout {title} {description} path="tools/unix-timestamp-converter/" {jsonLd}>
+  <section class="tool-hero">
+    <div class="shell">
+      <p class="eyebrow">TIME_05 // Available now</p>
+      <h1>Unix Timestamp <span class="gradient-text">Converter</span></h1>
+      <p class="lede">Convert Unix timestamps and human-readable dates locally in your browser.</p>
+    </div>
+  </section>
+
+  <section class="shell" aria-label="Unix timestamp converter workspace">
+    <div class="privacy-banner"><span aria-hidden="true">●</span><strong>Runs locally in your browser.</strong></div>
+    <div class="converter-shell">
+      <div class="mode-grid">
+        <form id="timestamp-form" class="mode-panel" novalidate>
+          <fieldset>
+            <legend>Timestamp to Date</legend>
+            <p class="mode-help">Unix timestamps identify an instant and contain no time-zone information.</p>
+            <label for="timestamp-input">Unix timestamp</label>
+            <input id="timestamp-input" name="timestamp" type="text" inputmode="numeric" autocomplete="off" placeholder="1704067200" aria-describedby="timestamp-help status-message" />
+            <span id="timestamp-help" class="field-help">Whole numbers only; negative timestamps before 1970 are supported.</span>
+
+            <label for="timestamp-unit">Timestamp unit</label>
+            <select id="timestamp-unit" name="unit">
+              <option value="auto">Auto-detect</option>
+              <option value="seconds">Seconds</option>
+              <option value="milliseconds">Milliseconds</option>
+            </select>
+            <p class="rule-note">Auto-detect treats absolute values of 100,000,000,000 or more as milliseconds; choose a unit to override this rule.</p>
+          </fieldset>
+          <div class="panel-actions">
+            <button class="button" type="submit">Convert</button>
+            <button class="button secondary" type="button" data-action="timestamp-now">Use Current Time</button>
+            <button class="button ghost" type="button" data-action="timestamp-clear">Clear</button>
+          </div>
+          <section class="result-panel" aria-labelledby="timestamp-results-heading">
+            <h2 id="timestamp-results-heading">Date results</h2>
+            <dl>
+              <div><dt>Local date and time</dt><dd id="result-local">-</dd></div>
+              <div><dt>UTC date and time</dt><dd id="result-utc">-</dd></div>
+              <div><dt>ISO 8601</dt><dd id="result-iso">-</dd></div>
+              <div><dt>Relative time</dt><dd id="result-relative">-</dd></div>
+              <div><dt>Timestamp unit</dt><dd id="result-unit">-</dd></div>
+            </dl>
+            <div class="result-actions">
+              <button type="button" class="mini-button" data-copy="timestamp-iso" disabled>Copy ISO</button>
+              <button type="button" class="mini-button" data-action="to-date" disabled>Use in Date to Timestamp</button>
+            </div>
+          </section>
+        </form>
+
+        <form id="date-form" class="mode-panel" novalidate>
+          <fieldset>
+            <legend>Date to Timestamp</legend>
+            <p class="mode-help">Choose exactly how the entered wall-clock time should be interpreted.</p>
+            <label for="date-input">Date and time</label>
+            <input id="date-input" name="date" type="datetime-local" step="1" aria-describedby="date-help status-message" />
+            <span id="date-help" class="field-help">Enter a complete date and time.</span>
+
+            <label for="date-zone">Time-zone interpretation</label>
+            <select id="date-zone" name="zone">
+              <option value="local">Local time</option>
+              <option value="utc">UTC</option>
+            </select>
+            <p id="zone-explanation" class="rule-note">The input is interpreted in your browser/device time zone.</p>
+          </fieldset>
+          <div class="panel-actions">
+            <button class="button" type="submit">Convert</button>
+            <button class="button secondary" type="button" data-action="date-now">Use Current Time</button>
+            <button class="button ghost" type="button" data-action="date-clear">Clear</button>
+          </div>
+          <section class="result-panel" aria-labelledby="date-results-heading">
+            <h2 id="date-results-heading">Timestamp results</h2>
+            <dl>
+              <div><dt>Unix seconds</dt><dd id="date-seconds">-</dd></div>
+              <div><dt>Unix milliseconds</dt><dd id="date-milliseconds">-</dd></div>
+              <div><dt>ISO 8601</dt><dd id="date-iso">-</dd></div>
+            </dl>
+            <div class="result-actions">
+              <button type="button" class="mini-button" data-copy="date-seconds" disabled>Copy Seconds</button>
+              <button type="button" class="mini-button" data-copy="date-milliseconds" disabled>Copy Milliseconds</button>
+              <button type="button" class="mini-button" data-copy="date-iso" disabled>Copy ISO</button>
+              <button type="button" class="mini-button" data-action="to-timestamp" disabled>Use in Timestamp to Date</button>
+            </div>
+          </section>
+        </form>
+      </div>
+
+      <section class="current-panel" aria-labelledby="current-time-heading">
+        <div class="current-heading">
+          <div><p class="eyebrow">Live utility</p><h2 id="current-time-heading">Current Unix Time</h2></div>
+          <button type="button" class="button secondary" data-action="clock-toggle">Pause live clock</button>
+        </div>
+        <dl class="current-grid">
+          <div><dt>Seconds</dt><dd id="current-seconds">-</dd><button type="button" class="mini-button" data-copy="current-seconds">Copy Seconds</button></div>
+          <div><dt>Milliseconds</dt><dd id="current-milliseconds">-</dd><button type="button" class="mini-button" data-copy="current-milliseconds">Copy Milliseconds</button></div>
+          <div><dt>Local date and time</dt><dd id="current-local">-</dd></div>
+          <div><dt>UTC date and time</dt><dd id="current-utc">-</dd></div>
+        </dl>
+      </section>
+
+      <div class="status-bar">
+        <p id="status-message" class="status idle" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot" aria-hidden="true"></span><span>Ready to convert timestamps and dates.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="shell"><AdPlaceholder /></div></section>
+
+  <section class="section" aria-labelledby="unix-time-heading">
+    <div class="shell content-grid">
+      <article class="prose">
+        <p class="eyebrow">Guide // Time values</p>
+        <h2 id="unix-time-heading">What is Unix time?</h2>
+        <p>Unix time counts elapsed seconds since January 1, 1970 at 00:00:00 UTC. JavaScript commonly uses milliseconds, while APIs, databases, logs, and backend systems often use seconds.</p>
+        <p>A Unix timestamp represents an instant in time; it does not contain a time zone. Local output depends on the browser or device time zone, while UTC and ISO output describe the same instant universally. Leap-second handling is platform-dependent, so Unix time is not intended as a perfect astronomical clock.</p>
+        <h3>What is this useful for?</h3>
+        <p>Use timestamp conversion for API testing, database records, log analysis, cache expiration, scheduled jobs, authentication token expiration, and debugging distributed systems.</p>
+        <h3>Privacy</h3>
+        <p>No API calls, tracking, input uploads, server-side date conversion, or storage of entered timestamps or dates are used. All conversion happens in page memory and disappears when you leave or reload.</p>
+        <h3>Related tools</h3>
+        <p>Inspect API data with the <a href={withBase('tools/json-formatter/')}>JSON Formatter & Validator</a>, generate identifiers with the <a href={withBase('tools/uuid-generator/')}>UUID Generator</a>, or browse the <a href={withBase('tools/')}>complete tools directory</a>.</p>
+      </article>
+      <aside class="guide-aside" aria-label="Unix timestamp quick reference">
+        <div class="quick-card">
+          <p class="eyebrow">Quick reference</p>
+          <ul>
+            <li>Epoch: 1970-01-01 00:00:00 UTC</li>
+            <li>API convention: often seconds</li>
+            <li>JavaScript convention: milliseconds</li>
+            <li>Time-zone data: none</li>
+            <li>Processing: browser only</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import { dateToTimestamp, formatRelativeTime, getCurrentTime, timestampToDate, type TimeZoneInterpretation, type TimestampUnit } from '../../../lib/timestamp';
+
+    const byId = <T extends HTMLElement>(id: string) => document.querySelector<T>(`#${id}`);
+    const timestampForm = byId<HTMLFormElement>('timestamp-form');
+    const dateForm = byId<HTMLFormElement>('date-form');
+    const timestampInput = byId<HTMLInputElement>('timestamp-input');
+    const timestampUnit = byId<HTMLSelectElement>('timestamp-unit');
+    const dateInput = byId<HTMLInputElement>('date-input');
+    const dateZone = byId<HTMLSelectElement>('date-zone');
+    const status = byId<HTMLElement>('status-message');
+    let lastTimestampMilliseconds: number | null = null;
+    let lastDateResult: ReturnType<typeof dateToTimestamp> | null = null;
+    let clockTimer: number | null = null;
+    let clockPaused = false;
+
+    const localFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeStyle: 'long' });
+    const utcFormatter = new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeStyle: 'long', timeZone: 'UTC' });
+    const setText = (id: string, value: string) => { const element = byId(id); if (element) element.textContent = value; };
+    const setStatus = (kind: 'idle' | 'valid' | 'invalid', message: string) => {
+      if (!status) return;
+      status.className = `status ${kind}`;
+      const text = status.querySelector('span:last-child');
+      if (text) text.textContent = message;
+    };
+    const setEnabled = (selector: string, enabled: boolean) => document.querySelectorAll<HTMLButtonElement>(selector).forEach((button) => { button.disabled = !enabled; });
+
+    function formatDateTimeInput(date: Date, utc: boolean) {
+      const get = (part: 'FullYear' | 'Month' | 'Date' | 'Hours' | 'Minutes' | 'Seconds') =>
+        date[`get${utc ? 'UTC' : ''}${part}` as keyof Date] as unknown as () => number;
+      const year = get('FullYear').call(date);
+      const month = String(get('Month').call(date) + 1).padStart(2, '0');
+      const day = String(get('Date').call(date)).padStart(2, '0');
+      const hour = String(get('Hours').call(date)).padStart(2, '0');
+      const minute = String(get('Minutes').call(date)).padStart(2, '0');
+      const second = String(get('Seconds').call(date)).padStart(2, '0');
+      return `${String(year).padStart(4, '0')}-${month}-${day}T${hour}:${minute}:${second}`;
+    }
+
+    function convertTimestamp() {
+      if (!timestampInput || !timestampUnit) return;
+      try {
+        const result = timestampToDate(timestampInput.value, timestampUnit.value as TimestampUnit);
+        const date = new Date(result.milliseconds);
+        lastTimestampMilliseconds = result.milliseconds;
+        setText('result-local', localFormatter.format(date));
+        setText('result-utc', utcFormatter.format(date));
+        setText('result-iso', result.iso);
+        setText('result-relative', formatRelativeTime(result.milliseconds, Date.now()));
+        setText('result-unit', `${result.unit === 'seconds' ? 'Seconds' : 'Milliseconds'}${timestampUnit.value === 'auto' ? ' (auto-detected)' : ' (selected)'}`);
+        setEnabled('[data-copy="timestamp-iso"], [data-action="to-date"]', true);
+        setStatus('valid', `Converted ${result.unit} timestamp successfully.`);
+      } catch (error) {
+        lastTimestampMilliseconds = null;
+        setEnabled('[data-copy="timestamp-iso"], [data-action="to-date"]', false);
+        setStatus('invalid', error instanceof Error ? error.message : 'The timestamp could not be converted.');
+      }
+    }
+
+    function convertDate() {
+      if (!dateInput || !dateZone) return;
+      try {
+        lastDateResult = dateToTimestamp(dateInput.value, dateZone.value as TimeZoneInterpretation);
+        setText('date-seconds', String(lastDateResult.seconds));
+        setText('date-milliseconds', String(lastDateResult.milliseconds));
+        setText('date-iso', lastDateResult.iso);
+        setEnabled('[data-copy^="date-"], [data-action="to-timestamp"]', true);
+        setStatus('valid', `Converted date interpreted as ${lastDateResult.interpretation === 'utc' ? 'UTC' : 'Local time'}.`);
+      } catch (error) {
+        lastDateResult = null;
+        setEnabled('[data-copy^="date-"], [data-action="to-timestamp"]', false);
+        setStatus('invalid', error instanceof Error ? error.message : 'The date could not be converted.');
+      }
+    }
+
+    function updateClock() {
+      const current = getCurrentTime();
+      const date = new Date(current.milliseconds);
+      setText('current-seconds', String(current.seconds));
+      setText('current-milliseconds', String(current.milliseconds));
+      setText('current-local', localFormatter.format(date));
+      setText('current-utc', utcFormatter.format(date));
+    }
+
+    function startClock() {
+      if (clockTimer !== null) window.clearInterval(clockTimer);
+      updateClock();
+      clockTimer = window.setInterval(updateClock, 1000);
+      clockPaused = false;
+      const button = document.querySelector<HTMLButtonElement>('[data-action="clock-toggle"]');
+      if (button) button.textContent = 'Pause live clock';
+    }
+
+    function pauseClock(message = true) {
+      if (clockTimer !== null) window.clearInterval(clockTimer);
+      clockTimer = null;
+      clockPaused = true;
+      const button = document.querySelector<HTMLButtonElement>('[data-action="clock-toggle"]');
+      if (button) button.textContent = 'Resume live clock';
+      if (message) setStatus('idle', 'Live clock paused. Displayed values are frozen.');
+    }
+
+    async function copyText(value: string, label: string) {
+      try {
+        await navigator.clipboard.writeText(value);
+        setStatus('valid', `${label} copied to the clipboard.`);
+      } catch {
+        setStatus('invalid', `Clipboard access was blocked. Select and copy the ${label.toLowerCase()} manually.`);
+      }
+    }
+
+    timestampForm?.addEventListener('submit', (event) => { event.preventDefault(); convertTimestamp(); });
+    dateForm?.addEventListener('submit', (event) => { event.preventDefault(); convertDate(); });
+    dateZone?.addEventListener('change', () => {
+      setText('zone-explanation', dateZone.value === 'utc' ? 'The input is interpreted as UTC, regardless of the browser time zone.' : 'The input is interpreted in your browser/device time zone.');
+    });
+
+    document.addEventListener('click', async (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button');
+      if (!button) return;
+      const action = button.dataset.action;
+      if (action === 'timestamp-now' && timestampInput && timestampUnit) {
+        timestampInput.value = String(getCurrentTime().seconds); timestampUnit.value = 'seconds'; convertTimestamp();
+      }
+      if (action === 'date-now' && dateInput && dateZone) {
+        dateInput.value = formatDateTimeInput(new Date(), dateZone.value === 'utc'); convertDate();
+      }
+      if (action === 'timestamp-clear') {
+        timestampForm?.reset(); lastTimestampMilliseconds = null;
+        ['result-local', 'result-utc', 'result-iso', 'result-relative', 'result-unit'].forEach((id) => setText(id, '-'));
+        setEnabled('[data-copy="timestamp-iso"], [data-action="to-date"]', false); setStatus('idle', 'Timestamp input and results cleared.');
+      }
+      if (action === 'date-clear') {
+        dateForm?.reset(); lastDateResult = null;
+        ['date-seconds', 'date-milliseconds', 'date-iso'].forEach((id) => setText(id, '-'));
+        setText('zone-explanation', 'The input is interpreted in your browser/device time zone.');
+        setEnabled('[data-copy^="date-"], [data-action="to-timestamp"]', false); setStatus('idle', 'Date input and results cleared.');
+      }
+      if (action === 'to-date' && lastTimestampMilliseconds !== null && dateInput && dateZone) {
+        dateInput.value = formatDateTimeInput(new Date(lastTimestampMilliseconds), dateZone.value === 'utc'); convertDate();
+      }
+      if (action === 'to-timestamp' && lastDateResult && timestampInput && timestampUnit) {
+        timestampInput.value = String(lastDateResult.seconds); timestampUnit.value = 'seconds'; convertTimestamp();
+      }
+      if (action === 'clock-toggle') clockPaused ? startClock() : pauseClock();
+
+      const copy = button.dataset.copy;
+      if (copy) {
+        const element = byId(copy === 'timestamp-iso' ? 'result-iso' : copy);
+        const value = element?.textContent;
+        if (value && value !== '-') await copyText(value, button.textContent?.replace('Copy ', '') || 'Value');
+      }
+    });
+
+    updateClock();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      pauseClock(false);
+      setStatus('idle', 'Live clock is paused because reduced motion is enabled.');
+    } else startClock();
+  </script>
+</BaseLayout>
+
+<style>
+  .tool-hero { padding: 4rem 0 2rem; }
+  .tool-hero h1 { margin-bottom: 1rem; font-size: clamp(2.7rem, 7vw, 5rem); }
+  .privacy-banner { display: flex; align-items: center; gap: .65rem; padding: .85rem 1rem; border: 1px solid rgb(121 242 176 / 38%); border-bottom: 0; border-radius: 14px 14px 0 0; background: rgb(121 242 176 / 8%); color: #dcffea; font-size: .9rem; }
+  .privacy-banner span { color: var(--mint); }
+  .converter-shell { overflow: hidden; border: 1px solid var(--line); border-radius: 0 0 14px 14px; background: #0b110e; box-shadow: var(--shadow); }
+  .mode-grid { display: grid; }
+  .mode-panel { display: flex; min-width: 0; flex-direction: column; }
+  .mode-panel + .mode-panel { border-top: 1px solid var(--line); }
+  fieldset { min-width: 0; margin: 0; padding: 1.25rem; border: 0; }
+  legend { padding: 1.25rem 0 0; font-size: 1.35rem; font-weight: 850; letter-spacing: -.02em; }
+  label { display: block; margin: 1rem 0 .4rem; font-weight: 800; }
+  input, select { width: 100%; min-height: 46px; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: 9px; background: var(--ink); color: var(--text); font: inherit; }
+  input::placeholder { color: #6f8176; }
+  .mode-help, .rule-note, .field-help { color: var(--muted); font-size: .84rem; }
+  .mode-help { margin: .3rem 0 .8rem; }
+  .rule-note { margin: .6rem 0 0; }
+  .field-help { display: block; margin-top: .35rem; }
+  .panel-actions, .result-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .panel-actions { padding: 0 1.25rem 1.25rem; }
+  .panel-actions .button { min-height: 40px; padding: .5rem .75rem; font-size: .82rem; }
+  .result-panel { margin-top: auto; border-top: 1px solid var(--line); background: #09100c; }
+  .result-panel h2 { margin: 0; padding: .8rem 1rem; border-bottom: 1px solid var(--line); font-size: .9rem; letter-spacing: .05em; text-transform: uppercase; }
+  dl { margin: 0; }
+  .result-panel dl > div { padding: .7rem 1rem; border-bottom: 1px solid rgb(42 61 50 / 60%); }
+  dt { color: var(--muted); font-size: .76rem; font-weight: 750; text-transform: uppercase; letter-spacing: .04em; }
+  dd { margin: .2rem 0 0; overflow-wrap: anywhere; color: #cdf9dd; font: 700 .88rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .result-actions { padding: .8rem 1rem; }
+  .mini-button { min-height: 36px; padding: .4rem .65rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); font: 750 .76rem/1.2 inherit; cursor: pointer; }
+  .mini-button:hover { border-color: var(--mint-strong); color: var(--mint); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .current-panel { padding: 1.25rem; border-top: 1px solid var(--line); background: var(--surface); }
+  .current-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .current-heading .eyebrow { margin-bottom: .35rem; }
+  .current-heading h2 { margin: 0; font-size: 1.7rem; }
+  .current-heading .button { min-height: 40px; padding: .5rem .8rem; font-size: .82rem; }
+  .current-grid { display: grid; gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--line); }
+  .current-grid > div { min-width: 0; padding: .85rem; background: #0b110e; }
+  .current-grid .mini-button { margin-top: .7rem; }
+  .status-bar { min-height: 58px; display: flex; align-items: center; padding: .85rem 1rem; border-top: 1px solid var(--line); }
+  .status { display: flex; align-items: center; gap: .55rem; margin: 0; color: var(--muted); font-size: .86rem; }
+  .status-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #78877e; }
+  .status.valid { color: #baffd4; } .status.valid .status-dot { background: var(--mint); }
+  .status.invalid { color: #ffd1d1; } .status.invalid .status-dot { background: var(--danger); }
+  .guide-aside { align-self: start; }
+  .quick-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .quick-card ul { margin-bottom: 0; padding-left: 1.25rem; color: var(--muted); }
+  @media (min-width: 820px) {
+    .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mode-panel + .mode-panel { border-top: 0; border-left: 1px solid var(--line); }
+    .current-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .guide-aside { position: sticky; top: 90px; }
+  }
+  @media (min-width: 1080px) { .current-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 540px) {
+    .panel-actions .button { flex: 1 1 calc(50% - .55rem); }
+    .current-heading .button { width: 100%; }
+  }
+</style>

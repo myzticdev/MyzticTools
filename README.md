@@ -2,7 +2,7 @@
 
 Myztic Tools is a production-ready static developer tools site by [myztic_dev](https://github.com/myzticdev). It provides lightweight browser-based utilities with no backend, accounts, database, or external production API.
 
-The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, and a URL Encoder & Decoder. Tool input is processed in memory with browser-native JavaScript and is never uploaded.
+The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, and a Unix Timestamp Converter. Tool input and generated values are processed in memory with browser-native JavaScript and are never uploaded.
 
 ## Current features
 
@@ -16,6 +16,10 @@ The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64
 - Base64 copy, clear, example loading, input/output character counts, and accessible live status messages
 - URL component encoding with UTF-8 support, `%20` spaces, strict RFC 3986 punctuation encoding, and graceful malformed-input errors
 - URL decode, copy, clear, and input/output swap actions with accessible labels and live status messages
+- Secure UUID v4 generation in batches of 1–100 using `crypto.randomUUID()` with a `crypto.getRandomValues()` fallback
+- UUID uppercase, lowercase, hyphen formatting, Copy All, individual copy, clear, and accessible validation feedback
+- Unix timestamp conversion between seconds, milliseconds, readable Local/UTC dates, and ISO 8601 values
+- Date-to-timestamp conversion with explicit Local or UTC interpretation, relative time, a pausable current-time utility, transfer actions, and graceful clipboard errors
 - Browser-only processing with no analytics, telemetry, forms, or advertising scripts
 - Unique page metadata, canonical URLs, social cards, sitemap, robots file, manifest, and favicon
 - Accessible labels, landmarks, live status messages, visible focus, reduced-motion support, and keyboard shortcut
@@ -91,6 +95,44 @@ Manual browser review:
 4. Confirm `%`, `%GG`, and incomplete UTF-8 sequences show a clear error.
 5. Try Copy Output, Clear, and Swap Input/Output.
 6. Check the workspace and toolbar at mobile width.
+
+## UUID Generator
+
+The UUID tool is available at:
+
+`https://myzticdev.github.io/MyzticTools/tools/uuid-generator/`
+
+Its testable core lives in `src/lib/uuid.ts`. Generation uses `crypto.randomUUID()` with a secure `crypto.getRandomValues()` fallback that applies the UUID v4 version and RFC variant bits. Quantity normalization clamps values to 1–100, while letter case and hyphen formatting are applied after generation so display preferences do not affect randomness.
+
+Focused coverage lives in `tests/uuid.test.ts` and checks standard UUID v4 format, version and variant fields, quantity boundaries and invalid inputs, uppercase and no-hyphen formatting, batch uniqueness, and deterministic fallback behavior.
+
+Manual browser review:
+
+1. Generate one UUID and confirm standard lowercase v4 format.
+2. Generate 100 UUIDs and confirm the list and count.
+3. Switch to uppercase and remove hyphens.
+4. Try Copy All and an individual Copy button.
+5. Enter quantities below 1, above 100, fractional, empty, and nonnumeric values.
+6. Check the settings, toolbar, and output list at mobile width.
+
+## Unix Timestamp Converter
+
+The timestamp tool is available at:
+
+`https://myzticdev.github.io/MyzticTools/tools/unix-timestamp-converter/`
+
+Its reusable core lives in `src/lib/timestamp.ts`. Integer input is parsed with `BigInt` before conversion so invalid syntax and values beyond JavaScript's supported `Date` range are rejected explicitly. Auto-detection treats absolute values of `100000000000` or more as milliseconds and smaller values as seconds; the interface exposes Seconds and Milliseconds overrides for ambiguous historical or far-future values.
+
+Focused coverage lives in `tests/timestamp.test.ts` and checks the epoch, known second and millisecond values, automatic detection, overrides, negative timestamps, UTC and ISO output, Local and UTC date interpretation, invalid values, relative-time boundaries, and an injected current time.
+
+Manual browser review:
+
+1. Convert `0`, `1704067200`, and `1704067200000` and inspect Local, UTC, ISO, relative-time, and unit output.
+2. Test auto-detection, explicit overrides, a negative timestamp, malformed input, a decimal, and an out-of-range value.
+3. Enter `2024-01-01T00:00` under both Local and UTC interpretation and transfer results between modes.
+4. Use Current Time in both modes and pause/resume the live clock.
+5. Test all copy controls, including blocked clipboard behavior where browser permissions can be changed.
+6. Check the complete interface at mobile width and with reduced motion enabled.
 
 ## GitHub Pages deployment
 
@@ -173,7 +215,7 @@ Before adding AdSense or another network:
 
 ## Privacy considerations
 
-- JSON and Base64 input is never sent through `fetch`, forms, beacons, analytics, or logging.
+- JSON, Base64, URL, UUID, timestamp, and date values are never sent through `fetch`, forms, beacons, analytics, or logging.
 - Current tool state exists only in page memory.
 - Download uses a temporary browser `Blob` URL.
 - Copy uses the browser clipboard API after an explicit button action.
@@ -189,8 +231,8 @@ Before adding AdSense or another network:
 ├── src/
 │   ├── components/                 # Header, footer, cards, ad reservation
 │   ├── layouts/BaseLayout.astro    # Shared metadata and document shell
-│   ├── lib/                        # JSON logic and base-path helper
-│   ├── pages/                      # Static routes and JSON tool UI
+│   ├── lib/                        # Testable tool logic and base-path helper
+│   ├── pages/                      # Static routes and tool interfaces
 │   └── styles/global.css           # Shared responsive design system
 ├── tests/json.test.ts              # JSON utility tests
 ├── astro.config.mjs

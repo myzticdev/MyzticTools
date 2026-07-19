@@ -1,0 +1,303 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+import { withBase } from '../../../lib/paths';
+
+const title = 'UUID Generator — Secure browser-based UUID v4 tool';
+const description = 'Generate 1 to 100 secure UUID v4 identifiers locally in your browser, with uppercase and hyphen formatting options, individual copy, and Copy All.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Myztic Tools UUID Generator',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any web browser',
+  url: 'https://myzticdev.github.io/MyzticTools/tools/uuid-generator/',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'myztic_dev', url: 'https://github.com/myzticdev' }
+};
+---
+
+<BaseLayout {title} {description} path="tools/uuid-generator/" {jsonLd}>
+  <section class="tool-hero">
+    <div class="shell">
+      <p class="eyebrow">ID_04 // Available now</p>
+      <h1>UUID <span class="gradient-text">Generator</span></h1>
+      <p class="lede">Generate secure unique identifiers locally in your browser.</p>
+    </div>
+  </section>
+
+  <section class="shell" aria-label="UUID generator workspace">
+    <div class="privacy-banner"><span aria-hidden="true">●</span><strong>Runs locally in your browser.</strong></div>
+    <div class="tool-shell">
+      <div class="generator-settings">
+        <div class="quantity-control">
+          <label for="uuid-quantity">Quantity</label>
+          <input id="uuid-quantity" type="number" min="1" max="100" step="1" value="1" inputmode="numeric" aria-describedby="quantity-help status-message" />
+          <span id="quantity-help">Choose from 1 to 100 UUIDs.</span>
+        </div>
+
+        <fieldset>
+          <legend>Letter case</legend>
+          <label><input type="radio" name="letter-case" value="lowercase" checked /> Lowercase</label>
+          <label><input type="radio" name="letter-case" value="uppercase" /> Uppercase</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Hyphens</legend>
+          <label><input type="radio" name="hyphens" value="include" checked /> Include hyphens</label>
+          <label><input type="radio" name="hyphens" value="remove" /> Remove hyphens</label>
+        </fieldset>
+      </div>
+
+      <div class="tool-actions" role="toolbar" aria-label="UUID generation actions">
+        <button class="button" type="button" data-action="generate" aria-label="Generate UUIDs">Generate</button>
+        <button class="button secondary" type="button" data-action="regenerate" aria-label="Regenerate UUIDs" disabled>Regenerate</button>
+        <span class="toolbar-spacer"></span>
+        <button class="button ghost" type="button" data-action="copy-all" aria-label="Copy all generated UUIDs" disabled>Copy All</button>
+        <button class="button ghost" type="button" data-action="clear" aria-label="Clear generated UUIDs" disabled>Clear</button>
+      </div>
+
+      <section class="output-panel" aria-labelledby="output-heading">
+        <div class="output-heading">
+          <h2 id="output-heading">Generated UUIDs</h2>
+          <span id="output-count">0 UUIDs</span>
+        </div>
+        <div id="uuid-output" class="uuid-output" tabindex="0" aria-describedby="output-help status-message">
+          <p class="empty-state">Choose your options, then select Generate.</p>
+        </div>
+        <span id="output-help" class="sr-only">Generated UUIDs appear as a list with an individual copy button for each value.</span>
+      </section>
+
+      <div class="result-bar">
+        <p id="status-message" class="status idle" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot" aria-hidden="true"></span><span>Ready to generate UUIDs.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="shell"><AdPlaceholder /></div></section>
+
+  <section class="section" aria-labelledby="guide-heading">
+    <div class="shell content-grid">
+      <article class="prose">
+        <p class="eyebrow">Guide // UUID v4</p>
+        <h2 id="guide-heading">What are UUIDs useful for?</h2>
+        <p>UUIDs are useful as database identifiers, values in API payloads, test fixtures, identifiers across distributed systems, and correlation or request IDs used to follow work across services.</p>
+        <h3>How UUID v4 generation works</h3>
+        <p>UUID v4 is randomly generated. This tool uses <code>crypto.randomUUID()</code> when available, with a browser-native <code>crypto.getRandomValues()</code> fallback that sets the required version and variant bits. Formatting changes only the displayed letters and hyphens; it does not change the random source.</p>
+        <h3>Are UUIDs guaranteed to be unique?</h3>
+        <p>UUIDs are designed to be unique, and collisions are extraordinarily unlikely when UUID v4 values come from a secure random source, but absolute uniqueness is not mathematically guaranteed.</p>
+        <h3>UUIDs are identifiers, not secrets</h3>
+        <p>Do not use UUIDs as passwords, access tokens, or encryption keys. A UUID labels a resource; it is not a substitute for authentication, authorization, or purpose-built cryptographic key material.</p>
+        <h3>Privacy</h3>
+        <p>Everything runs client-side. The tool makes no API requests and does not transmit, store, log, or track generated UUIDs.</p>
+        <h3>Related tools</h3>
+        <p>Format structured data with the <a href={withBase('tools/json-formatter/')}>JSON Formatter & Validator</a>, convert time values with the <a href={withBase('tools/unix-timestamp-converter/')}>Unix Timestamp Converter</a>, or browse the <a href={withBase('tools/')}>complete tools index</a>.</p>
+      </article>
+      <aside class="guide-aside" aria-label="UUID quick reference">
+        <div class="quick-card">
+          <p class="eyebrow">Quick reference</p>
+          <ul>
+            <li>Version: UUID v4</li>
+            <li>Random source: Web Crypto</li>
+            <li>Standard length: 36 characters</li>
+            <li>Without hyphens: 32 characters</li>
+            <li>Processing: browser only</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import { formatUuid, generateUuidBatch, normalizeQuantity, type UuidFormatOptions } from '../../../lib/uuid';
+
+    const quantityInput = document.querySelector<HTMLInputElement>('#uuid-quantity');
+    const output = document.querySelector<HTMLElement>('#uuid-output');
+    const outputCount = document.querySelector<HTMLElement>('#output-count');
+    const status = document.querySelector<HTMLElement>('#status-message');
+    const regenerateButton = document.querySelector<HTMLButtonElement>('[data-action="regenerate"]');
+    const copyAllButton = document.querySelector<HTMLButtonElement>('[data-action="copy-all"]');
+    const clearButton = document.querySelector<HTMLButtonElement>('[data-action="clear"]');
+    let generatedUuids: string[] = [];
+
+    const uuidLabel = (count: number) => `${count} ${count === 1 ? 'UUID' : 'UUIDs'}`;
+
+    function getFormatOptions(): UuidFormatOptions {
+      const letterCase = document.querySelector<HTMLInputElement>('input[name="letter-case"]:checked')?.value === 'uppercase' ? 'uppercase' : 'lowercase';
+      const includeHyphens = document.querySelector<HTMLInputElement>('input[name="hyphens"]:checked')?.value !== 'remove';
+      return { letterCase, includeHyphens };
+    }
+
+    function formattedUuids() {
+      const options = getFormatOptions();
+      return generatedUuids.map((uuid) => formatUuid(uuid, options));
+    }
+
+    function setStatus(kind: 'idle' | 'valid' | 'invalid', message: string) {
+      if (!status) return;
+      status.className = `status ${kind}`;
+      const text = status.querySelector('span:last-child');
+      if (text) text.textContent = message;
+    }
+
+    function updateButtons() {
+      const empty = generatedUuids.length === 0;
+      if (regenerateButton) regenerateButton.disabled = empty;
+      if (copyAllButton) copyAllButton.disabled = empty;
+      if (clearButton) clearButton.disabled = empty;
+    }
+
+    function renderOutput() {
+      if (!output || !outputCount) return;
+      output.replaceChildren();
+      const values = formattedUuids();
+      outputCount.textContent = uuidLabel(values.length);
+
+      if (values.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'empty-state';
+        empty.textContent = 'Choose your options, then select Generate.';
+        output.append(empty);
+        updateButtons();
+        return;
+      }
+
+      const list = document.createElement('ol');
+      list.className = 'uuid-list';
+      values.forEach((uuid, index) => {
+        const item = document.createElement('li');
+        const value = document.createElement('code');
+        value.textContent = uuid;
+        const copy = document.createElement('button');
+        copy.className = 'copy-uuid';
+        copy.type = 'button';
+        copy.dataset.copyIndex = String(index);
+        copy.textContent = 'Copy';
+        copy.setAttribute('aria-label', `Copy UUID ${index + 1}: ${uuid}`);
+        item.append(value, copy);
+        list.append(item);
+      });
+      output.append(list);
+      updateButtons();
+    }
+
+    function generate() {
+      if (!quantityInput) return;
+      const result = normalizeQuantity(quantityInput.value);
+      quantityInput.value = String(result.quantity);
+      try {
+        generatedUuids = generateUuidBatch(result.quantity);
+        renderOutput();
+        const generatedMessage = `Generated ${uuidLabel(generatedUuids.length)} securely.`;
+        setStatus(result.valid ? 'valid' : 'invalid', result.valid ? generatedMessage : `${result.message} ${generatedMessage}`);
+      } catch {
+        generatedUuids = [];
+        renderOutput();
+        setStatus('invalid', 'Secure browser cryptography is unavailable. No UUIDs were generated.');
+      }
+    }
+
+    async function copyText(value: string, successMessage: string) {
+      try {
+        await navigator.clipboard.writeText(value);
+        setStatus('valid', successMessage);
+      } catch {
+        setStatus('invalid', 'Clipboard access was blocked. Select the UUID text and copy it manually.');
+      }
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const action = button.dataset.action;
+        if (action === 'generate' || action === 'regenerate') generate();
+        if (action === 'copy-all' && generatedUuids.length > 0) {
+          await copyText(formattedUuids().join('\n'), `${uuidLabel(generatedUuids.length)} copied to clipboard.`);
+        }
+        if (action === 'clear') {
+          generatedUuids = [];
+          renderOutput();
+          setStatus('idle', 'Cleared. Ready to generate UUIDs.');
+          quantityInput?.focus();
+        }
+      });
+    });
+
+    output?.addEventListener('click', async (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('[data-copy-index]');
+      if (!button) return;
+      const index = Number(button.dataset.copyIndex);
+      const value = formattedUuids()[index];
+      if (value) await copyText(value, `UUID ${index + 1} copied to clipboard.`);
+    });
+
+    document.querySelectorAll<HTMLInputElement>('input[name="letter-case"], input[name="hyphens"]').forEach((input) => {
+      input.addEventListener('change', () => {
+        renderOutput();
+        if (generatedUuids.length > 0) setStatus('valid', `Reformatted ${uuidLabel(generatedUuids.length)} without generating new values.`);
+      });
+    });
+
+    quantityInput?.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') generate();
+    });
+    updateButtons();
+  </script>
+</BaseLayout>
+
+<style>
+  .tool-hero { padding: 4rem 0 2rem; }
+  .tool-hero h1 { margin-bottom: 1rem; font-size: clamp(2.7rem, 7vw, 5rem); }
+  .privacy-banner { display: flex; align-items: center; gap: .65rem; padding: .85rem 1rem; border: 1px solid rgb(121 242 176 / 38%); border-bottom: 0; border-radius: 14px 14px 0 0; background: rgb(121 242 176 / 8%); color: #dcffea; font-size: .9rem; }
+  .privacy-banner span { color: var(--mint); }
+  .tool-shell { overflow: hidden; border: 1px solid var(--line); border-radius: 0 0 14px 14px; background: #0b110e; box-shadow: var(--shadow); }
+  .generator-settings { display: grid; gap: 1rem; padding: 1rem; border-bottom: 1px solid var(--line); background: #0d1511; }
+  .quantity-control, fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .quantity-control label, legend { display: block; margin-bottom: .45rem; color: var(--text); font-weight: 800; }
+  .quantity-control input { width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 8px; background: var(--ink); color: var(--text); }
+  .quantity-control span { display: block; margin-top: .35rem; color: var(--muted); font-size: .78rem; }
+  fieldset label { display: inline-flex; align-items: center; gap: .45rem; margin: .25rem .8rem .25rem 0; color: var(--muted); cursor: pointer; }
+  fieldset input { width: 1rem; height: 1rem; accent-color: var(--mint-strong); }
+  .tool-actions, .result-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; padding: .85rem; background: var(--surface); }
+  .tool-actions { border-bottom: 1px solid var(--line); }
+  .tool-actions .button { min-height: 40px; padding: .5rem .8rem; font-size: .85rem; }
+  .toolbar-spacer { flex: 1; }
+  .output-panel { min-width: 0; }
+  .output-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem .9rem; border-bottom: 1px solid var(--line); background: #0d1511; }
+  .output-heading h2 { margin: 0; font-size: .9rem; text-transform: uppercase; letter-spacing: .04em; }
+  .output-heading span { color: var(--muted); font: 700 .78rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .uuid-output { min-height: 250px; max-height: 520px; overflow: auto; background: #09100c; }
+  .uuid-output:focus { outline-offset: -3px; }
+  .empty-state { margin: 0; padding: 3rem 1rem; color: #75847b; text-align: center; }
+  .uuid-list { margin: 0; padding: 0; list-style: none; counter-reset: uuid; }
+  .uuid-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .75rem; padding: .7rem .85rem; border-bottom: 1px solid rgb(42 61 50 / 65%); counter-increment: uuid; }
+  .uuid-list li::before { content: counter(uuid, decimal-leading-zero); grid-row: 1; color: #607168; font: 700 .72rem/1 ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .uuid-list code { grid-column: 1; overflow-wrap: anywhere; color: #c8f7da; font: 14px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .copy-uuid { grid-column: 2; grid-row: 1 / span 2; min-height: 36px; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--muted); font-weight: 800; cursor: pointer; }
+  .copy-uuid:hover { border-color: var(--mint-strong); color: var(--mint); }
+  .result-bar { min-height: 58px; border-top: 1px solid var(--line); }
+  .status { display: flex; align-items: center; gap: .55rem; margin: 0; color: var(--muted); font-size: .86rem; }
+  .status-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #78877e; }
+  .status.valid { color: #baffd4; }
+  .status.valid .status-dot { background: var(--mint); }
+  .status.invalid { color: #ffd1d1; }
+  .status.invalid .status-dot { background: var(--danger); }
+  button:disabled { opacity: .42; cursor: not-allowed; }
+  .guide-aside { align-self: start; }
+  .quick-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .quick-card ul { margin-bottom: 0; padding-left: 1.25rem; color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (min-width: 760px) {
+    .generator-settings { grid-template-columns: minmax(160px, .65fr) 1fr 1fr; align-items: start; }
+    .guide-aside { position: sticky; top: 90px; }
+    .uuid-list li { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+    .uuid-list li::before { grid-column: 1; grid-row: 1; }
+    .uuid-list code { grid-column: 2; grid-row: 1; }
+    .copy-uuid { grid-column: 3; grid-row: 1; }
+  }
+  @media (max-width: 680px) {
+    .toolbar-spacer { display: none; }
+    .tool-actions .button { flex: 1 1 calc(50% - .6rem); }
+    .uuid-output { min-height: 220px; }
+  }
+</style>

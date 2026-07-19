@@ -4,7 +4,7 @@ import ToolCard from '../components/ToolCard.astro';
 import AdPlaceholder from '../components/AdPlaceholder.astro';
 import { withBase } from '../lib/paths';
 const title = 'Myztic Tools — Lightweight browser-based developer tools';
-const description = 'Fast, private developer utilities that run entirely in your browser. Format JSON and encode Base64 or URL components with no uploads, accounts, or tracking.';
+const description = 'Fast, private developer utilities that run entirely in your browser. Format JSON, encode text, generate UUIDs, and convert Unix timestamps with no uploads, accounts, or tracking.';
 ---
 
 <BaseLayout {title} {description}>
@@ -30,6 +30,8 @@ const description = 'Fast, private developer utilities that run entirely in your
         <ToolCard name="JSON Formatter & Validator" description="Beautify, minify, validate, copy, and download JSON without sending it anywhere." code="JSON_01" href="tools/json-formatter/" status="ready" />
         <ToolCard name="Base64 Encoder & Decoder" description="Convert text and Base64 locally with clear UTF-8 handling." code="ENC_02" href="tools/base64-encoder-decoder/" status="ready" />
         <ToolCard name="URL Encoder & Decoder" description="Encode text for safe use in URLs or decode URL-encoded strings back into readable text." code="URL_03" href="tools/url-encoder-decoder/" status="ready" />
+        <ToolCard name="UUID Generator" description="Generate secure UUIDs locally for databases, APIs, test data, and distributed systems." code="ID_04" href="tools/uuid-generator/" status="ready" />
+        <ToolCard name="Unix Timestamp Converter" description="Convert Unix timestamps to readable dates or turn dates into Unix timestamps." code="TIME_05" href="tools/unix-timestamp-converter/" status="ready" />
       </div>
     </div>
   </section>
