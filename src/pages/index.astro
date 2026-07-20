@@ -4,7 +4,7 @@ import ToolCard from '../components/ToolCard.astro';
 import AdPlaceholder from '../components/AdPlaceholder.astro';
 import { withBase } from '../lib/paths';
 const title = 'Myztic Tools — Lightweight browser-based developer tools';
-const description = 'Fast, private developer utilities that run entirely in your browser. Convert colors, check contrast, generate CSS clamp values, format JSON, and more with no uploads or tracking.';
+const description = 'Fast, private developer utilities that run entirely in your browser. Generate robots.txt files, convert colors, check contrast, format JSON, and more with no uploads or tracking.';
 ---
 
 <BaseLayout {title} {description}>
@@ -35,6 +35,7 @@ const description = 'Fast, private developer utilities that run entirely in your
         <ToolCard name="Markdown Table Generator" description="Build, format, preview, and copy Markdown tables directly in your browser." code="MD_06" href="tools/markdown-table-generator/" status="ready" />
         <ToolCard name="CSS Clamp Generator" description="Generate responsive CSS clamp() values for fluid typography and spacing." code="CSS_07" href="tools/css-clamp-generator/" status="ready" />
         <ToolCard name="Color Converter & Contrast Checker" description="Convert HEX, RGB, and HSL colors and check accessible contrast ratios." code="CLR_08" href="tools/color-converter/" status="ready" />
+        <ToolCard name="robots.txt Generator & Validator" description="Build, validate, preview, copy, and download a robots.txt file for your website." code="SEO_09" href="tools/robots-txt-generator/" status="ready" />
       </div>
     </div>
   </section>

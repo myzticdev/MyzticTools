@@ -1,5 +1,37 @@
 # Development log
 
+## 2026-07-20 - robots.txt Generator & Validator
+
+### Implementation
+
+- Added the browser-only robots.txt Generator & Validator at `/tools/robots-txt-generator/`, preserving the `/MyzticTools/` GitHub Pages base path.
+- Added reusable TypeScript logic in `src/lib/robotsTxt.ts` for deterministic output generation, validation, safe line handling, and import parsing.
+- Added multiple crawler groups and user-agents, Allow/Disallow rules, rule reordering, Crawl-delay, Sitemap, Host, comments, comment preservation, duplicate/remove controls, safe Clear and Reset states, live preview, copy, and `robots.txt` download.
+- Added six clearly described presets. Block-all has a search-removal warning, and staging explains that robots.txt is not access control and must be paired with authentication or network restrictions.
+- Added blocking and advisory checks for user-agents, rule paths, line-break injection, crawl delays, absolute Sitemap URLs, Host syntax and compatibility, empty rows, malformed import lines, and unsupported imported directives.
+- Promoted `SEO_09` to Ready on the homepage and tool directory, removed its upcoming entry, updated the live count to 9, and updated footer navigation, privacy copy, sitemap, cross-links, structured data, metadata, and README.
+- Imported and generated content remains only in browser memory; no backend, API, upload, analytics, tracking, or persistence was added.
+
+### Tests and validation
+
+- Added 10 focused tests covering formatting, multiple groups and agents, comments, comment omission, blank-row omission, injection resistance, Sitemap and Host validation, compatibility warnings, imports, malformed lines, and unsupported directives.
+- Full Vitest suite with Node 24: 9 files passed, 196 tests passed.
+- Astro check: 42 files checked with 0 errors, warnings, or hints.
+- Static production build: succeeded with 15 pages, including the robots.txt Generator & Validator route.
+- Browser verification covered block-all and staging warnings, import feedback, comment preservation, group duplication, rule addition and reordering, safe Clear behavior, exact clipboard output, the Ready directory card, and a 390×844 layout without horizontal overflow.
+- Browser console review found no warnings or errors. Source scans found no network, storage, analytics, or random-number APIs in the new tool.
+- `git diff --check` passed.
+
+### Manual browser checklist
+
+1. Apply each preset and review the description and any warning.
+2. Add, duplicate, and remove groups and user-agents; verify one group always remains.
+3. Add, edit, remove, and reorder Allow and Disallow rules.
+4. Exercise valid and invalid Sitemap, Host, and Crawl-delay inputs.
+5. Import valid, malformed, commented, and unsupported content and toggle comment preservation.
+6. Test Copy output, Download `robots.txt`, Load example, Clear, and Reset.
+7. Review keyboard focus, announcements, reduced motion, and desktop/mobile layouts.
+
 ## 2026-07-19 - Color Converter & Contrast Checker
 
 ### Implementation

@@ -2,7 +2,7 @@
 
 Myztic Tools is a production-ready static developer tools site by [myztic_dev](https://github.com/myzticdev). It provides lightweight browser-based utilities with no backend, accounts, database, or external production API.
 
-The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, a Unix Timestamp Converter, a Markdown Table Generator, a CSS Clamp Generator, and a Color Converter & Contrast Checker. Tool input and generated values are processed in memory with browser-native JavaScript and are never uploaded.
+The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, a Unix Timestamp Converter, a Markdown Table Generator, a CSS Clamp Generator, a Color Converter & Contrast Checker, and a robots.txt Generator & Validator. Tool input and generated values are processed in memory with browser-native JavaScript and are never uploaded.
 
 ## Current features
 
@@ -226,6 +226,26 @@ Manual checklist:
 5. Test a translucent foreground and confirm it is composited; test a translucent background and confirm definitive results are withheld.
 6. Check keyboard controls, status announcements, visible focus, reduced motion, and desktop/mobile layouts.
 
+## robots.txt Generator & Validator
+
+The robots.txt tool is available at:
+
+`https://myzticdev.github.io/MyzticTools/tools/robots-txt-generator/`
+
+Its reusable core lives in `src/lib/robotsTxt.ts`. It generates conventional crawler-group and global-directive formatting, validates line-break injection, user-agents, paths, crawl delays, Sitemap URLs, Host syntax, and comments, and imports the supported directives from existing files without executing or transmitting their content.
+
+The interface supports multiple user-agents and crawler groups, reorderable Allow and Disallow rules, optional Crawl-delay, multiple Sitemap URLs, optional Host and comments, comment preservation, safe presets, live validation, copy, and a `robots.txt` download. Presets are explicitly presented as reviewable starting points. Block-all and staging configurations include prominent risk guidance, and Clear always retains one clean crawler group.
+
+Manual checklist:
+
+1. Apply every preset and review the block-all and staging warnings.
+2. Add, duplicate, and remove crawler groups; confirm the final group cannot be removed.
+3. Add and remove user-agents and path rules, then reorder rules and confirm the preview follows.
+4. Add valid and invalid Sitemap, Host, Crawl-delay, path, and user-agent values and review validation.
+5. Import comments, multiple groups, global directives, malformed lines, and unsupported directives.
+6. Toggle comment preservation, copy the output, and download `robots.txt`.
+7. Use Clear and Reset, then check keyboard controls and desktop/mobile layouts.
+
 ## Add another tool
 
 1. Add testable core logic to `src/lib/`.
@@ -277,7 +297,7 @@ Before adding AdSense or another network:
 
 ## Privacy considerations
 
-- JSON, Base64, URL, UUID, timestamp, date, Markdown table, CSV, TSV, CSS clamp, and color values are never sent through `fetch`, forms, beacons, analytics, or logging.
+- JSON, Base64, URL, UUID, timestamp, date, Markdown table, CSV, TSV, CSS clamp, color, and robots.txt values are never sent through `fetch`, forms, beacons, analytics, or logging.
 - Current tool state exists only in page memory.
 - Download uses a temporary browser `Blob` URL.
 - Copy uses the browser clipboard API after an explicit button action.

@@ -1,0 +1,517 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+import { withBase } from '../../../lib/paths';
+
+const title = 'robots.txt Generator & Validator — Build crawler rules safely';
+const description = 'Build, validate, preview, copy, and download a robots.txt file for your website. Create crawler groups, rules, sitemaps, comments, and optional directives locally.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Myztic Tools robots.txt Generator & Validator',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any web browser',
+  url: 'https://myzticdev.github.io/MyzticTools/tools/robots-txt-generator/',
+  description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'myztic_dev', url: 'https://github.com/myzticdev' }
+};
+---
+
+<BaseLayout {title} {description} path="tools/robots-txt-generator/" {jsonLd}>
+  <section class="tool-hero">
+    <div class="shell">
+      <p class="eyebrow">SEO_09 // Available now</p>
+      <h1>robots.txt Generator <span class="gradient-text">& Validator</span></h1>
+      <p class="lede">Build crawler groups, check common mistakes, and export a conventional robots.txt file without sending your configuration anywhere.</p>
+    </div>
+  </section>
+
+  <section class="shell" aria-label="robots.txt generator workspace">
+    <div class="privacy-banner"><span aria-hidden="true">●</span><strong>Runs locally in your browser.</strong> Nothing is uploaded or saved.</div>
+
+    <div class="workspace">
+      <section class="panel setup-panel" aria-labelledby="setup-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Configure // Starting point</p><h2 id="setup-heading">Choose a preset</h2></div>
+          <span>Review before publishing</span>
+        </div>
+        <div class="preset-row">
+          <div class="field grow">
+            <label for="preset">Configuration preset</label>
+            <select id="preset">
+              <option value="allow-all">Allow all crawlers</option>
+              <option value="block-all">Block all crawlers</option>
+              <option value="private-paths">Allow all except private paths</option>
+              <option value="typical">Typical public website</option>
+              <option value="staging">Development/staging warning example</option>
+              <option value="custom">Custom configuration</option>
+            </select>
+          </div>
+          <button class="button" type="button" data-action="apply-preset">Apply preset</button>
+        </div>
+        <p id="preset-description" class="helper">A minimal starting point that permits crawling. Review it for your crawler and platform requirements.</p>
+        <div id="preset-warning" class="warning-banner" role="alert" hidden></div>
+      </section>
+
+      <section class="panel groups-panel" aria-labelledby="groups-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Directives // Crawler groups</p><h2 id="groups-heading">Crawler groups</h2></div>
+          <span id="group-count">1 group</span>
+        </div>
+        <div id="groups" class="groups"></div>
+        <button class="button secondary add-group" type="button" data-action="add-group">+ Add crawler group</button>
+      </section>
+
+      <section class="panel globals-panel" aria-labelledby="globals-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Global // Optional directives</p><h2 id="globals-heading">Sitemaps, host, and comments</h2></div>
+          <span>Applied after groups</span>
+        </div>
+
+        <fieldset class="control-group">
+          <legend>Sitemap URLs</legend>
+          <div id="sitemaps" class="stack-list"></div>
+          <button class="button secondary small" type="button" data-action="add-sitemap">+ Add sitemap</button>
+          <small>Use an absolute HTTP or HTTPS URL, such as https://example.com/sitemap.xml.</small>
+        </fieldset>
+
+        <div class="field">
+          <label for="host">Host directive <span class="optional">Optional</span></label>
+          <input id="host" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com" aria-describedby="host-help" />
+          <small id="host-help" class="compatibility">Compatibility warning: Host is non-standard and ignored by many crawlers. Enter a hostname only—no protocol or path.</small>
+        </div>
+
+        <div class="field">
+          <label for="comments">Comments <span class="optional">Optional, one per line</span></label>
+          <textarea id="comments" rows="3" placeholder="Generated for example.com&#10;Review before deployment"></textarea>
+        </div>
+        <label class="check-row" for="preserve-comments"><input id="preserve-comments" type="checkbox" checked /> Preserve comments in generated output</label>
+      </section>
+
+      <section class="panel import-panel" aria-labelledby="import-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Import // Existing file</p><h2 id="import-heading">Validate or continue editing</h2></div>
+          <span>Plain text only</span>
+        </div>
+        <div class="field">
+          <label for="import-source">Existing robots.txt content</label>
+          <textarea id="import-source" rows="8" spellcheck="false" placeholder="User-agent: *&#10;Disallow: /private/&#10;&#10;Sitemap: https://example.com/sitemap.xml"></textarea>
+        </div>
+        <div class="action-row">
+          <button class="button secondary" type="button" data-action="import">Import and validate</button>
+          <button class="button ghost" type="button" data-action="clear-import">Clear imported text</button>
+        </div>
+        <p class="helper">Supported directives are User-agent, Allow, Disallow, Crawl-delay, Sitemap, and Host. Imported comments can be preserved at the top of the generated file.</p>
+      </section>
+
+      <section class="panel output-panel" aria-labelledby="output-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Output // Live</p><h2 id="output-heading">robots.txt preview</h2></div>
+          <span id="line-count">0 lines</span>
+        </div>
+        <div class="preview-wrap">
+          <label class="sr-only" for="output">Generated robots.txt output</label>
+          <textarea id="output" rows="18" readonly spellcheck="false" aria-describedby="validation-summary"></textarea>
+        </div>
+        <div class="action-row output-actions">
+          <button class="button" type="button" data-action="copy">Copy output</button>
+          <button class="button secondary" type="button" data-action="download">Download robots.txt</button>
+          <button class="button secondary" type="button" data-action="example">Load example</button>
+          <button class="button ghost" type="button" data-action="clear">Clear</button>
+          <button class="button ghost" type="button" data-action="reset">Reset</button>
+        </div>
+
+        <div class="validation" aria-labelledby="validation-heading">
+          <div class="validation-heading"><h3 id="validation-heading">Validation</h3><span id="validation-summary">Checking configuration…</span></div>
+          <ul id="issues" class="issue-list" aria-live="polite" aria-atomic="true"></ul>
+        </div>
+        <p id="status-message" class="status idle" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot" aria-hidden="true"></span><span>Ready to build robots.txt.</span></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="section"><div class="shell"><AdPlaceholder /></div></section>
+
+  <section class="section" aria-labelledby="guide-heading">
+    <div class="shell content-grid">
+      <article class="prose">
+        <p class="eyebrow">Guide // Publish carefully</p>
+        <h2 id="guide-heading">How robots.txt works</h2>
+        <p>A robots.txt file gives cooperating crawlers instructions for paths on one origin. Place the finished file at the root of the exact scheme and hostname it controls—for example, <code>https://example.com/robots.txt</code>.</p>
+        <h3>Rules are crawler guidance, not security</h3>
+        <p>Disallow can keep compliant crawlers from fetching a path, but it does not make that path private. URLs can still be discovered or indexed, and malicious clients can ignore the file. Protect sensitive and staging content with authentication or network restrictions.</p>
+        <h3>Groups and rule precedence</h3>
+        <p>Each crawler group starts with one or more User-agent lines followed by its Allow and Disallow rules. Matching behavior and wildcard support can differ by crawler, so treat presets and validation results as starting points rather than universal guarantees.</p>
+        <h3>Sitemaps and optional directives</h3>
+        <p>Sitemap lines use absolute URLs and apply globally. Crawl-delay and Host are included for crawlers that recognize them, but support is inconsistent. Check the documentation for the crawlers you need to manage.</p>
+        <h3>Related tools</h3>
+        <p>Inspect structured data with the <a href={withBase('tools/json-formatter/')}>JSON Formatter & Validator</a>, prepare documentation with the <a href={withBase('tools/markdown-table-generator/')}>Markdown Table Generator</a>, or browse the <a href={withBase('tools/')}>complete tools directory</a>.</p>
+        <h3>Privacy</h3>
+        <p>Generation, import parsing, validation, copying, and file creation happen in browser memory. This tool makes no network requests and does not store your rules.</p>
+      </article>
+      <aside class="guide-aside" aria-label="robots.txt quick reference">
+        <div class="quick-card">
+          <p class="eyebrow">Before publishing</p>
+          <ul>
+            <li>Confirm the intended scheme and hostname</li>
+            <li>Review every crawler group</li>
+            <li>Test important public and private paths</li>
+            <li>Use absolute Sitemap URLs</li>
+            <li>Never rely on robots.txt for access control</li>
+            <li>Save the file as <code>robots.txt</code></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    import { cleanConfig, generateRobotsTxt, parseRobotsTxt, validateRobotsConfig, type CrawlerGroup, type RobotsConfig, type RobotsRule, type ValidationIssue } from '../../../lib/robotsTxt';
+
+    type PresetKey = 'allow-all' | 'block-all' | 'private-paths' | 'typical' | 'staging' | 'custom';
+    const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
+    const group = (rules: RobotsRule[] = []): CrawlerGroup => ({ userAgents: ['*'], rules, crawlDelay: '' });
+    const presets: Record<Exclude<PresetKey, 'custom'>, RobotsConfig> = {
+      'allow-all': { groups: [group([{ type: 'allow', path: '/' }])], sitemaps: [], host: '', comments: [] },
+      'block-all': { groups: [group([{ type: 'disallow', path: '/' }])], sitemaps: [], host: '', comments: ['WARNING: This configuration asks all cooperating crawlers not to crawl this site.'] },
+      'private-paths': { groups: [group([{ type: 'allow', path: '/' }, { type: 'disallow', path: '/admin/' }, { type: 'disallow', path: '/private/' }, { type: 'disallow', path: '/tmp/' }, { type: 'disallow', path: '/search/' }])], sitemaps: [], host: '', comments: [] },
+      typical: { groups: [group([{ type: 'allow', path: '/' }, { type: 'disallow', path: '/admin/' }, { type: 'disallow', path: '/private/' }, { type: 'disallow', path: '/search/' }])], sitemaps: ['https://example.com/sitemap.xml'], host: '', comments: ['Example only — replace the domain and review every path before publishing.'] },
+      staging: { groups: [group([{ type: 'disallow', path: '/' }])], sitemaps: [], host: '', comments: ['Staging example — robots.txt is not access control. Add authentication or network restrictions.'] }
+    };
+    const descriptions: Record<PresetKey, string> = {
+      'allow-all': 'A minimal starting point that permits crawling. Review it for your crawler and platform requirements.',
+      'block-all': 'Requests that all cooperating crawlers avoid every path. This is dangerous on a public production site.',
+      'private-paths': 'Allows the site while listing common example paths to exclude. Remove paths that do not apply and add the ones that do.',
+      typical: 'An illustrative public-site setup with example exclusions and a placeholder Sitemap URL. It is not universally correct.',
+      staging: 'A cautionary example for non-production sites. Pair it with real access controls.',
+      custom: 'Build crawler groups and global directives manually. Validation checks common syntax issues, not crawler-specific policy.'
+    };
+
+    const groupsElement = document.querySelector<HTMLElement>('#groups')!;
+    const sitemapsElement = document.querySelector<HTMLElement>('#sitemaps')!;
+    const output = document.querySelector<HTMLTextAreaElement>('#output')!;
+    const preset = document.querySelector<HTMLSelectElement>('#preset')!;
+    const host = document.querySelector<HTMLInputElement>('#host')!;
+    const comments = document.querySelector<HTMLTextAreaElement>('#comments')!;
+    const preserveComments = document.querySelector<HTMLInputElement>('#preserve-comments')!;
+    const importSource = document.querySelector<HTMLTextAreaElement>('#import-source')!;
+    const status = document.querySelector<HTMLElement>('#status-message')!;
+    let config = clone(presets['allow-all']);
+    let importIssues: ValidationIssue[] = [];
+
+    function escapeHtml(value: string) {
+      return value.replace(/[&<>"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[character]!);
+    }
+
+    function setStatus(kind: 'idle' | 'valid' | 'invalid', message: string) {
+      status.className = `status ${kind}`;
+      status.querySelector('span:last-child')!.textContent = message;
+    }
+
+    function setCustom() {
+      preset.value = 'custom';
+      importIssues = [];
+      renderPresetMessage();
+    }
+
+    function renderPresetMessage() {
+      const key = preset.value as PresetKey;
+      document.querySelector<HTMLElement>('#preset-description')!.textContent = descriptions[key];
+      const warning = document.querySelector<HTMLElement>('#preset-warning')!;
+      if (key === 'block-all') {
+        warning.hidden = false;
+        warning.className = 'warning-banner danger';
+        warning.textContent = 'High-impact warning: publishing this configuration can remove the site and its pages from search results.';
+      } else if (key === 'staging') {
+        warning.hidden = false;
+        warning.className = 'warning-banner';
+        warning.textContent = 'robots.txt is not access control. Protect staging sites with authentication or network restrictions as well.';
+      } else {
+        warning.hidden = true;
+        warning.textContent = '';
+      }
+    }
+
+    function renderGroups() {
+      groupsElement.innerHTML = config.groups.map((crawlerGroup, groupIndex) => `
+        <fieldset class="crawler-group">
+          <legend><span>Group ${groupIndex + 1}</span><span class="group-token">${crawlerGroup.userAgents.map((agent) => escapeHtml(agent.trim())).filter(Boolean).join(', ') || 'User-agent required'}</span></legend>
+          <div class="group-actions">
+            <button class="button ghost small" type="button" data-action="duplicate-group" data-group="${groupIndex}">Duplicate group</button>
+            <button class="button ghost small danger-text" type="button" data-action="remove-group" data-group="${groupIndex}" ${config.groups.length === 1 ? 'disabled' : ''}>Remove group</button>
+          </div>
+          <div class="subsection">
+            <h3>User-agents</h3>
+            <div class="stack-list">
+              ${crawlerGroup.userAgents.map((agent, agentIndex) => `
+                <div class="inline-row">
+                  <label class="sr-only" for="agent-${groupIndex}-${agentIndex}">Group ${groupIndex + 1} user-agent ${agentIndex + 1}</label>
+                  <input id="agent-${groupIndex}-${agentIndex}" type="text" value="${escapeHtml(agent)}" placeholder="* or crawler token" autocomplete="off" spellcheck="false" data-field="agent" data-group="${groupIndex}" data-index="${agentIndex}" />
+                  <button class="button ghost icon-button" type="button" aria-label="Remove user-agent ${agentIndex + 1} from group ${groupIndex + 1}" data-action="remove-agent" data-group="${groupIndex}" data-index="${agentIndex}" ${crawlerGroup.userAgents.length === 1 ? 'disabled' : ''}>Remove</button>
+                </div>`).join('')}
+            </div>
+            <button class="button secondary small" type="button" data-action="add-agent" data-group="${groupIndex}">+ Add user-agent</button>
+          </div>
+          <div class="subsection">
+            <h3>Allow and Disallow path rules</h3>
+            <div class="rules-list">
+              ${crawlerGroup.rules.length ? crawlerGroup.rules.map((rule, ruleIndex) => `
+                <div class="rule-row">
+                  <label class="sr-only" for="rule-type-${groupIndex}-${ruleIndex}">Rule ${ruleIndex + 1} type</label>
+                  <select id="rule-type-${groupIndex}-${ruleIndex}" data-field="rule-type" data-group="${groupIndex}" data-index="${ruleIndex}">
+                    <option value="allow" ${rule.type === 'allow' ? 'selected' : ''}>Allow</option>
+                    <option value="disallow" ${rule.type === 'disallow' ? 'selected' : ''}>Disallow</option>
+                  </select>
+                  <label class="sr-only" for="rule-path-${groupIndex}-${ruleIndex}">Rule ${ruleIndex + 1} path</label>
+                  <input id="rule-path-${groupIndex}-${ruleIndex}" type="text" value="${escapeHtml(rule.path)}" placeholder="/path/" autocomplete="off" spellcheck="false" data-field="rule-path" data-group="${groupIndex}" data-index="${ruleIndex}" />
+                  <div class="rule-actions" aria-label="Rule ${ruleIndex + 1} actions">
+                    <button type="button" class="move-button" aria-label="Move rule ${ruleIndex + 1} up" data-action="move-rule-up" data-group="${groupIndex}" data-index="${ruleIndex}" ${ruleIndex === 0 ? 'disabled' : ''}>↑</button>
+                    <button type="button" class="move-button" aria-label="Move rule ${ruleIndex + 1} down" data-action="move-rule-down" data-group="${groupIndex}" data-index="${ruleIndex}" ${ruleIndex === crawlerGroup.rules.length - 1 ? 'disabled' : ''}>↓</button>
+                    <button type="button" class="move-button remove" aria-label="Remove rule ${ruleIndex + 1}" data-action="remove-rule" data-group="${groupIndex}" data-index="${ruleIndex}">×</button>
+                  </div>
+                </div>`).join('') : '<p class="empty-note">No path rules. This group currently has no Allow or Disallow directives.</p>'}
+            </div>
+            <button class="button secondary small" type="button" data-action="add-rule" data-group="${groupIndex}">+ Add rule</button>
+          </div>
+          <div class="field delay-field">
+            <label for="delay-${groupIndex}">Crawl-delay <span class="optional">Optional</span></label>
+            <input id="delay-${groupIndex}" type="number" min="0" step="0.1" inputmode="decimal" value="${escapeHtml(crawlerGroup.crawlDelay)}" placeholder="For example, 5" data-field="crawl-delay" data-group="${groupIndex}" />
+            <small>Not supported consistently. Confirm support for each target crawler.</small>
+          </div>
+        </fieldset>`).join('');
+      document.querySelector<HTMLElement>('#group-count')!.textContent = `${config.groups.length} ${config.groups.length === 1 ? 'group' : 'groups'}`;
+    }
+
+    function renderSitemaps() {
+      sitemapsElement.innerHTML = config.sitemaps.length ? config.sitemaps.map((sitemap, index) => `
+        <div class="inline-row">
+          <label class="sr-only" for="sitemap-${index}">Sitemap URL ${index + 1}</label>
+          <input id="sitemap-${index}" type="url" value="${escapeHtml(sitemap)}" placeholder="https://example.com/sitemap.xml" autocomplete="url" spellcheck="false" data-field="sitemap" data-index="${index}" />
+          <button class="button ghost icon-button" type="button" aria-label="Remove sitemap ${index + 1}" data-action="remove-sitemap" data-index="${index}">Remove</button>
+        </div>`).join('') : '<p class="empty-note">No Sitemap directives added.</p>';
+    }
+
+    function renderOutput() {
+      const generated = generateRobotsTxt(config, preserveComments.checked);
+      output.value = generated;
+      const lines = generated ? generated.trimEnd().split('\n').length : 0;
+      document.querySelector<HTMLElement>('#line-count')!.textContent = `${lines} ${lines === 1 ? 'line' : 'lines'}`;
+      const issues = [...importIssues, ...validateRobotsConfig(config)];
+      const uniqueIssues = issues.filter((issue, index, list) => index === list.findIndex((candidate) => candidate.severity === issue.severity && candidate.message === issue.message));
+      const errors = uniqueIssues.filter((issue) => issue.severity === 'error').length;
+      const warnings = uniqueIssues.filter((issue) => issue.severity === 'warning').length;
+      document.querySelector<HTMLElement>('#validation-summary')!.textContent = errors ? `${errors} blocking ${errors === 1 ? 'problem' : 'problems'}` : warnings ? `${warnings} ${warnings === 1 ? 'warning' : 'warnings'}, no blocking problems` : 'No blocking syntax problems';
+      document.querySelector<HTMLElement>('#issues')!.innerHTML = uniqueIssues.map((issue) => `<li class="${issue.severity}"><span>${issue.severity === 'error' ? 'Error' : issue.severity === 'warning' ? 'Warning' : 'Check'}</span>${escapeHtml(issue.message)}</li>`).join('');
+      document.querySelectorAll<HTMLButtonElement>('[data-action="copy"], [data-action="download"]').forEach((button) => { button.disabled = !generated || errors > 0; });
+    }
+
+    function renderAll() {
+      if (config.groups.length === 0) config.groups = cleanConfig().groups;
+      renderGroups();
+      renderSitemaps();
+      host.value = config.host;
+      comments.value = config.comments.join('\n');
+      renderPresetMessage();
+      renderOutput();
+    }
+
+    function updateFromField(target: HTMLInputElement | HTMLSelectElement) {
+      const field = target.dataset.field;
+      const groupIndex = Number(target.dataset.group);
+      const index = Number(target.dataset.index);
+      if (field === 'agent') config.groups[groupIndex].userAgents[index] = target.value;
+      if (field === 'rule-type') config.groups[groupIndex].rules[index].type = target.value as RobotsRule['type'];
+      if (field === 'rule-path') config.groups[groupIndex].rules[index].path = target.value;
+      if (field === 'crawl-delay') config.groups[groupIndex].crawlDelay = target.value;
+      if (field === 'sitemap') config.sitemaps[index] = target.value;
+      setCustom();
+      renderOutput();
+    }
+
+    document.addEventListener('input', (event) => {
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement) {
+        if (target.dataset.field) updateFromField(target);
+      }
+      if (target === host) { config.host = host.value; setCustom(); renderOutput(); }
+      if (target === comments) { config.comments = comments.value.split(/\r?\n/); setCustom(); renderOutput(); }
+    });
+    document.addEventListener('change', (event) => {
+      if (event.target === preserveComments) renderOutput();
+      if (event.target instanceof HTMLSelectElement && event.target.dataset.field) updateFromField(event.target);
+      if (event.target === preset) renderPresetMessage();
+    });
+
+    document.addEventListener('click', async (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-action]');
+      if (!button) return;
+      const action = button.dataset.action;
+      const groupIndex = Number(button.dataset.group);
+      const index = Number(button.dataset.index);
+      if (action === 'apply-preset') {
+        const key = preset.value as PresetKey;
+        if (key === 'custom') { config = cleanConfig(); }
+        else config = clone(presets[key]);
+        importIssues = [];
+        renderAll();
+        setStatus('valid', `${preset.options[preset.selectedIndex].text} preset applied. Review it before publishing.`);
+      } else if (action === 'add-group') {
+        config.groups.push(group()); setCustom(); renderAll();
+        document.querySelector<HTMLInputElement>(`#agent-${config.groups.length - 1}-0`)?.focus();
+        setStatus('valid', `Crawler group ${config.groups.length} added.`);
+      } else if (action === 'duplicate-group') {
+        config.groups.splice(groupIndex + 1, 0, clone(config.groups[groupIndex])); setCustom(); renderAll();
+        document.querySelector<HTMLInputElement>(`#agent-${groupIndex + 1}-0`)?.focus();
+        setStatus('valid', `Crawler group ${groupIndex + 1} duplicated.`);
+      } else if (action === 'remove-group' && config.groups.length > 1) {
+        config.groups.splice(groupIndex, 1); setCustom(); renderAll();
+        document.querySelector<HTMLInputElement>(`#agent-${Math.min(groupIndex, config.groups.length - 1)}-0`)?.focus();
+        setStatus('valid', 'Crawler group removed.');
+      } else if (action === 'add-agent') {
+        config.groups[groupIndex].userAgents.push(''); setCustom(); renderAll();
+        document.querySelector<HTMLInputElement>(`#agent-${groupIndex}-${config.groups[groupIndex].userAgents.length - 1}`)?.focus();
+      } else if (action === 'remove-agent' && config.groups[groupIndex].userAgents.length > 1) {
+        config.groups[groupIndex].userAgents.splice(index, 1); setCustom(); renderAll();
+        document.querySelector<HTMLInputElement>(`#agent-${groupIndex}-${Math.min(index, config.groups[groupIndex].userAgents.length - 1)}`)?.focus();
+      } else if (action === 'add-rule') {
+        config.groups[groupIndex].rules.push({ type: 'disallow', path: '' }); setCustom(); renderAll();
+        document.querySelector<HTMLInputElement>(`#rule-path-${groupIndex}-${config.groups[groupIndex].rules.length - 1}`)?.focus();
+      } else if (action === 'remove-rule') {
+        config.groups[groupIndex].rules.splice(index, 1); setCustom(); renderAll();
+        document.querySelector<HTMLButtonElement>(`[data-action="add-rule"][data-group="${groupIndex}"]`)?.focus();
+      } else if (action === 'move-rule-up' || action === 'move-rule-down') {
+        const destination = action === 'move-rule-up' ? index - 1 : index + 1;
+        const rules = config.groups[groupIndex].rules;
+        [rules[index], rules[destination]] = [rules[destination], rules[index]];
+        setCustom(); renderAll();
+        document.querySelector<HTMLButtonElement>(`[data-action="${action}"][data-group="${groupIndex}"][data-index="${destination}"]`)?.focus();
+        setStatus('valid', `Rule moved ${action === 'move-rule-up' ? 'up' : 'down'}.`);
+      } else if (action === 'add-sitemap') {
+        config.sitemaps.push(''); setCustom(); renderAll();
+        document.querySelector<HTMLInputElement>(`#sitemap-${config.sitemaps.length - 1}`)?.focus();
+      } else if (action === 'remove-sitemap') {
+        config.sitemaps.splice(index, 1); setCustom(); renderAll();
+        document.querySelector<HTMLButtonElement>('[data-action="add-sitemap"]')?.focus();
+      } else if (action === 'import') {
+        if (!importSource.value.trim()) { setStatus('invalid', 'Paste robots.txt content before importing.'); importSource.focus(); return; }
+        const result = parseRobotsTxt(importSource.value);
+        config = result.config; importIssues = result.issues.filter((issue) => !issue.message.startsWith('No blocking syntax'));
+        preset.value = 'custom'; renderAll();
+        const errors = result.issues.filter((issue) => issue.severity === 'error').length;
+        setStatus(errors ? 'invalid' : 'valid', errors ? `Imported with ${errors} blocking ${errors === 1 ? 'problem' : 'problems'}. Review the validation list.` : 'Existing robots.txt imported and validated.');
+      } else if (action === 'clear-import') {
+        importSource.value = ''; importIssues = []; renderOutput(); importSource.focus(); setStatus('idle', 'Imported text cleared.');
+      } else if (action === 'example') {
+        config = clone(presets.typical); preset.value = 'typical'; importIssues = []; renderAll(); setStatus('valid', 'Typical public website example loaded. Replace the domain and review every rule.');
+      } else if (action === 'clear') {
+        config = cleanConfig(); preset.value = 'custom'; importIssues = []; importSource.value = ''; preserveComments.checked = true; renderAll();
+        document.querySelector<HTMLInputElement>('#agent-0-0')?.focus(); setStatus('idle', 'Cleared to one clean crawler group.');
+      } else if (action === 'reset') {
+        config = clone(presets['allow-all']); preset.value = 'allow-all'; importIssues = []; importSource.value = ''; preserveComments.checked = true; renderAll();
+        setStatus('idle', 'Reset to the initial Allow all crawlers configuration.');
+      } else if (action === 'copy') {
+        try { await navigator.clipboard.writeText(output.value); setStatus('valid', 'robots.txt copied to the clipboard.'); }
+        catch { output.focus(); output.select(); setStatus('invalid', 'Clipboard permission was unavailable. The output is selected; press Ctrl+C or Command+C.'); }
+      } else if (action === 'download') {
+        const url = URL.createObjectURL(new Blob([output.value], { type: 'text/plain;charset=utf-8' }));
+        const link = document.createElement('a'); link.href = url; link.download = 'robots.txt'; document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+        setStatus('valid', 'robots.txt downloaded.');
+      }
+    });
+
+    renderAll();
+  </script>
+</BaseLayout>
+
+<style>
+  .tool-hero { padding: 4.5rem 0 2.4rem; }
+  .tool-hero h1 { max-width: 1050px; font-size: clamp(2.45rem, 7vw, 4.9rem); }
+  .privacy-banner { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; padding: .8rem 1rem; border: 1px solid rgb(121 242 176 / 32%); border-radius: 12px; background: rgb(121 242 176 / 7%); color: var(--muted); font-size: .9rem; }
+  .privacy-banner span, .privacy-banner strong { color: var(--mint); }
+  .workspace { display: grid; gap: 1rem; }
+  .panel { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgb(22 34 28 / 96%), rgb(12 18 15 / 96%)); box-shadow: var(--shadow); }
+  .panel-heading { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1.3rem; }
+  .panel-heading h2 { margin: 0; font-size: clamp(1.45rem, 4vw, 2rem); }
+  .panel-heading .eyebrow { margin-bottom: .4rem; }
+  .panel-heading > span { flex: 0 0 auto; color: var(--muted); font: 700 .72rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; text-transform: uppercase; }
+  .preset-row, .inline-row, .action-row { display: flex; align-items: end; gap: .7rem; }
+  .grow { flex: 1; }
+  .field { display: grid; gap: .4rem; }
+  label, legend { color: var(--text); font-weight: 750; }
+  input, select, textarea { width: 100%; min-height: 45px; padding: .68rem .75rem; border: 1px solid var(--line); border-radius: 9px; background: #0a110d; color: var(--text); font: inherit; }
+  textarea { resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; line-height: 1.55; }
+  input:hover, select:hover, textarea:hover { border-color: #476454; }
+  input:disabled, button:disabled { cursor: not-allowed; opacity: .45; }
+  small, .helper, .empty-note { margin: 0; color: var(--muted); font-size: .82rem; }
+  .helper { margin-top: .8rem; }
+  .optional { color: var(--muted); font-size: .76rem; font-weight: 500; }
+  .compatibility { color: var(--amber); }
+  .warning-banner { margin-top: 1rem; padding: .9rem 1rem; border: 1px solid rgb(255 199 106 / 50%); border-radius: 10px; background: rgb(255 199 106 / 9%); color: #ffe4b8; font-weight: 700; }
+  .warning-banner.danger { border-color: rgb(255 141 141 / 65%); background: rgb(255 141 141 / 11%); color: #ffd1d1; }
+  .groups { display: grid; gap: 1rem; }
+  .crawler-group, .control-group { min-width: 0; margin: 0 0 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: rgb(9 15 12 / 48%); }
+  .crawler-group legend { display: flex; align-items: center; gap: .7rem; max-width: calc(100% - 1rem); padding: 0 .35rem; font-size: 1.05rem; }
+  .group-token { overflow: hidden; color: var(--mint); font: 600 .75rem/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; text-overflow: ellipsis; white-space: nowrap; }
+  .group-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-bottom: .5rem; }
+  .subsection { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .subsection h3 { margin-bottom: .7rem; }
+  .stack-list, .rules-list { display: grid; gap: .55rem; margin-bottom: .7rem; }
+  .inline-row input { flex: 1; }
+  .small { min-height: 38px; padding: .45rem .7rem; font-size: .82rem; }
+  .icon-button { min-width: 84px; }
+  .danger-text { color: var(--danger) !important; }
+  .rule-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: .5rem; align-items: center; }
+  .rule-actions { display: flex; gap: .3rem; }
+  .move-button { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 1.05rem; }
+  .move-button:hover { border-color: var(--mint); color: var(--mint); }
+  .move-button.remove { color: var(--danger); }
+  .delay-field { max-width: 440px; margin-top: 1rem; }
+  .add-group { margin-top: .25rem; }
+  .check-row { display: flex; align-items: center; gap: .65rem; margin-top: 1rem; font-weight: 600; }
+  .check-row input { width: 1.15rem; min-height: auto; height: 1.15rem; accent-color: var(--mint-strong); }
+  .output-panel { border-color: rgb(121 242 176 / 42%); }
+  .preview-wrap { position: relative; }
+  #output { min-height: 370px; border-color: rgb(121 242 176 / 35%); background: #070c09; color: #dfffea; caret-color: transparent; }
+  .output-actions { flex-wrap: wrap; margin-top: .8rem; }
+  .validation { margin-top: 1.2rem; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: rgb(8 13 10 / 65%); }
+  .validation-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .validation-heading h3 { margin: 0; }
+  .validation-heading span { color: var(--muted); font-size: .82rem; }
+  .issue-list { display: grid; gap: .55rem; margin: .85rem 0 0; padding: 0; list-style: none; }
+  .issue-list li { display: grid; grid-template-columns: 68px 1fr; gap: .6rem; color: var(--muted); font-size: .88rem; }
+  .issue-list li span { color: var(--mint); font: 700 .72rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; text-transform: uppercase; }
+  .issue-list li.warning span { color: var(--amber); }
+  .issue-list li.error span { color: var(--danger); }
+  .status { display: flex; align-items: center; gap: .65rem; min-height: 28px; margin: 1rem 0 0; color: var(--muted); font-size: .88rem; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #77857d; }
+  .status.valid .status-dot { background: var(--mint); box-shadow: 0 0 12px rgb(121 242 176 / 65%); }
+  .status.invalid .status-dot { background: var(--danger); }
+  .quick-card { position: sticky; top: 92px; padding: 1.2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .quick-card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+  .prose code, .quick-card code { color: var(--mint); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  @media (min-width: 960px) {
+    .workspace { grid-template-columns: minmax(0, 1.18fr) minmax(360px, .82fr); align-items: start; }
+    .setup-panel, .groups-panel, .globals-panel { grid-column: 1; }
+    .import-panel { grid-column: 1; }
+    .output-panel { grid-column: 2; grid-row: 1 / span 4; position: sticky; top: 86px; }
+  }
+  @media (max-width: 680px) {
+    .panel-heading, .preset-row, .validation-heading { display: grid; }
+    .panel-heading > span { white-space: normal; }
+    .rule-row { grid-template-columns: 105px minmax(0, 1fr); }
+    .rule-actions { grid-column: 1 / -1; justify-content: flex-end; }
+    .inline-row { align-items: stretch; }
+    .icon-button { min-width: auto; }
+    .action-row .button, .output-actions .button { flex: 1 1 145px; }
+  }
+  @media (max-width: 430px) {
+    .crawler-group, .control-group { padding: .75rem; }
+    .inline-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .inline-row .icon-button { padding-inline: .55rem; font-size: .76rem; }
+    .group-actions { justify-content: stretch; }
+    .group-actions .button { flex: 1; }
+  }
+</style>
