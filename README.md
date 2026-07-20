@@ -2,7 +2,7 @@
 
 Myztic Tools is a production-ready static developer tools site by [myztic_dev](https://github.com/myzticdev). It provides lightweight browser-based utilities with no backend, accounts, database, or external production API.
 
-The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, a Unix Timestamp Converter, a Markdown Table Generator, a CSS Clamp Generator, a Color Converter & Contrast Checker, and a robots.txt Generator & Validator. Tool input and generated values are processed in memory with browser-native JavaScript and are never uploaded.
+The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64 Encoder & Decoder, a URL Encoder & Decoder, a secure UUID v4 Generator, a Unix Timestamp Converter, a Markdown Table Generator, a CSS Clamp Generator, a Color Converter & Contrast Checker, a robots.txt Generator & Validator, and an Open Graph & Social Card Preview. Tool input and generated values are processed in memory with browser-native JavaScript. Local preview images are never uploaded; remote image URLs are requested directly by the browser.
 
 ## Current features
 
@@ -25,6 +25,8 @@ The live utilities are a private JSON Formatter & Validator, a UTF-8 safe Base64
 - HEX, RGB, RGBA, HSL, and HSLA conversion with synchronized channels, alpha, native color input, formatting, copy actions, and HSL adjustments
 - WCAG contrast ratios, visible AA/AAA normal/large results, foreground compositing, and explicit handling for unknown translucent backgrounds
 - Dependency-free CSV/TSV import with quoted CSV handling, delimiter detection, uneven-row normalization, and explicit limits
+- Open Graph and Twitter/X metadata editing, inert pasted-HTML parsing, conventional markup generation, and five responsive approximate social-card previews
+- HTTP(S)-only remote image validation plus private local PNG, JPEG, WebP, and GIF previews using revocable browser object URLs
 - Browser-only processing with no analytics, telemetry, forms, or advertising scripts
 - Unique page metadata, canonical URLs, social cards, sitemap, robots file, manifest, and favicon
 - Accessible labels, landmarks, live status messages, visible focus, reduced-motion support, and keyboard shortcut
@@ -245,6 +247,25 @@ Manual checklist:
 5. Import comments, multiple groups, global directives, malformed lines, and unsupported directives.
 6. Toggle comment preservation, copy the output, and download `robots.txt`.
 7. Use Clear and Reset, then check keyboard controls and desktop/mobile layouts.
+
+## Open Graph & Social Card Preview
+
+The Open Graph tool is available at:
+
+`https://myzticdev.github.io/MyzticTools/tools/open-graph-preview/`
+
+Its reusable core lives in `src/lib/openGraph.ts`. It validates absolute HTTP(S) URLs, resolves Twitter/X fallbacks, safely escapes generated HTML, reports common content issues, and extracts metadata from an inert browser-parsed document. Duplicate tags use the first non-empty value in document order and remain visible in the parse report.
+
+The interface supports manual editing and pasted HTML, five explicitly approximate previews, a no-image and image-error state, remote-image privacy disclosure, and local PNG, JPEG, WebP, or GIF previews. Local files use revocable object URLs and never become generated `og:image` values. No server, proxy, scraping API, upload, CORS bypass, or persistence was added.
+
+Manual checklist:
+
+1. Edit each core, image, locale, and Twitter/X field and confirm output and previews update live.
+2. Test valid HTTP(S), relative, malformed, `javascript:`, `data:`, and `file:` image URLs.
+3. Load, replace, and remove each supported local image type; verify details, intrinsic dimensions, and preview-only guidance.
+4. Parse the example, a head fragment, a complete document, duplicate tags, `name`-based Open Graph tags, missing tags, and malformed HTML.
+5. Exercise the no-image, loading, loaded, and image-error states, plus long title and description warnings.
+6. Copy generated metadata and check keyboard focus, status announcements, assistive text, and desktop/mobile layouts.
 
 ## Add another tool
 

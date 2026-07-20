@@ -1,5 +1,25 @@
 # Development log
 
+## 2026-07-20 - Open Graph & Social Card Preview
+
+### Implementation
+
+- Added the browser-only Open Graph & Social Card Preview at `/tools/open-graph-preview/`, preserving the `/MyzticTools/` GitHub Pages base path.
+- Added reusable TypeScript logic in `src/lib/openGraph.ts` for HTTP(S)-only URL validation, effective Twitter/X fallbacks, hostname extraction, warning generation, safe HTML escaping, conventional markup generation, and deterministic metadata extraction from a browser-parsed document.
+- Added manual core, image, locale, and Twitter/X fields; inert pasted-HTML parsing; duplicate reporting; read-only generated markup; copy feedback; five responsive approximate previews; no-image, loading, and error states; and visual long-text truncation without mutating entered values.
+- Added direct-request privacy disclosure and local PNG, JPEG, WebP, and GIF previews with intrinsic metadata, preview-only guidance, and object URL revocation when replaced, removed, or the page closes.
+- Promoted `SEO_10` to Ready on the homepage and tool directory, removed its former upcoming entry, updated the live count to 10, and updated footer navigation, privacy copy, sitemap, cross-links, structured data, metadata, and README.
+- Added no server, proxy, scraping API, upload, CORS bypass, tracking, storage, or rendering-parity claim.
+
+### Tests and validation
+
+- Added focused coverage for allowed and rejected URL schemes, Twitter/X fallbacks and overrides, hostname extraction, escaped markup, optional-tag omission, image-dimension warnings, and long-text warnings.
+- Full Vitest suite with Node 24: 10 files passed, 205 tests passed.
+- Astro check: 45 files checked with 0 errors, warnings, or hints.
+- Static production build: succeeded with 16 pages, including the Open Graph & Social Card Preview route.
+- Browser verification covered inert script handling; case-insensitive and duplicate metadata parsing; URL rejection; long-content warnings; local image details, previewing, and blob-URL isolation; remote loading and error states; Ready cards; and a 390×844 layout without horizontal overflow.
+- Browser console review found no warnings or errors, and generated links and assets retained the `/MyzticTools/` base path. `git diff --check` passed.
+
 ## 2026-07-20 - robots.txt Generator & Validator
 
 ### Implementation

@@ -1,0 +1,346 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdPlaceholder from '../../../components/AdPlaceholder.astro';
+import { withBase } from '../../../lib/paths';
+
+const title = 'Open Graph & Social Card Preview — Generate social metadata';
+const description = 'Generate Open Graph and Twitter/X metadata, parse pasted HTML, and preview approximate social cards locally in your browser.';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'WebApplication',
+  name: 'Myztic Tools Open Graph & Social Card Preview', applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any web browser',
+  url: 'https://myzticdev.github.io/MyzticTools/tools/open-graph-preview/', description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'myztic_dev', url: 'https://github.com/myzticdev' }
+};
+---
+
+<BaseLayout {title} {description} path="tools/open-graph-preview/" {jsonLd}>
+  <section class="tool-hero">
+    <div class="shell">
+      <p class="eyebrow">SEO_10 // Available now</p>
+      <h1>Open Graph <span class="gradient-text">& Social Card Preview</span></h1>
+      <p class="lede">Generate social metadata, inspect pasted HTML, and explore approximate link previews without a scraping service.</p>
+    </div>
+  </section>
+
+  <section class="shell" aria-label="Open Graph metadata workspace">
+    <div class="privacy-banner"><span aria-hidden="true">●</span><strong>Editor data stays in this page.</strong> Remote images load directly from their host; local images are never uploaded.</div>
+
+    <div class="og-workspace">
+      <section class="panel editor-panel" aria-labelledby="editor-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Editor // Live metadata</p><h2 id="editor-heading">Page and Open Graph fields</h2></div><span>Manual entry</span></div>
+        <div class="field-grid two">
+          <div class="field"><label for="page-title">Page title</label><input id="page-title" data-field="title" type="text" autocomplete="off" value="Build better pages with Myztic Tools" /></div>
+          <div class="field"><label for="site-name">Site name</label><input id="site-name" data-field="siteName" type="text" autocomplete="organization" value="Myztic Tools" /></div>
+        </div>
+        <div class="field"><label for="page-description">Page description</label><textarea id="page-description" data-field="description" rows="3">Fast, private browser-based tools for developers—with no accounts or uploads.</textarea></div>
+        <div class="field"><label for="page-url">Canonical/page URL</label><input id="page-url" data-field="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" value="https://example.com/tools/open-graph/" aria-describedby="page-url-help" /><small id="page-url-help">Use an absolute HTTP or HTTPS URL.</small></div>
+        <div class="field-grid two">
+          <div class="field"><label for="content-type">Content type</label><select id="content-type" data-field="type"><option value="website">website</option><option value="article">article</option><option value="profile">profile</option><option value="custom">Custom valid value</option></select></div>
+          <div class="field" id="custom-type-wrap" hidden><label for="custom-type">Custom content type</label><input id="custom-type" type="text" autocomplete="off" spellcheck="false" placeholder="product" /></div>
+        </div>
+
+        <fieldset class="control-group">
+          <legend>Open Graph image</legend>
+          <div class="field"><label for="image-url">Image URL</label><input id="image-url" data-field="image" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com/social-card.png" aria-describedby="image-url-help remote-privacy" /><small id="image-url-help">Absolute HTTP or HTTPS URL only. Unsupported schemes are rejected.</small></div>
+          <div class="field"><label for="image-alt">Image alt text</label><input id="image-alt" data-field="imageAlt" type="text" placeholder="Describe the social image" /></div>
+          <div class="field-grid three">
+            <div class="field"><label for="image-width">Width</label><input id="image-width" data-field="imageWidth" type="number" inputmode="numeric" min="1" step="1" placeholder="1200" /></div>
+            <div class="field"><label for="image-height">Height</label><input id="image-height" data-field="imageHeight" type="number" inputmode="numeric" min="1" step="1" placeholder="630" /></div>
+            <div class="field"><label for="image-type">MIME type <span class="optional">Optional</span></label><input id="image-type" data-field="imageType" type="text" spellcheck="false" placeholder="image/png" /></div>
+          </div>
+          <p id="remote-privacy" class="notice"><strong>Remote image privacy:</strong> Loading a URL makes a direct browser request to that host and may reveal ordinary request information such as your IP address. No proxy or CORS bypass is used.</p>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>Local image preview <span class="legend-note">Preview only</span></legend>
+          <div class="local-row">
+            <div class="field grow"><label for="local-image">PNG, JPEG, WebP, or GIF</label><input id="local-image" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="local-help" /></div>
+            <button class="button ghost" type="button" data-action="remove-local" disabled>Remove local image</button>
+          </div>
+          <small id="local-help">The file stays on this device and is displayed with a temporary browser object URL.</small>
+          <div id="local-details" class="file-details" aria-live="polite" hidden></div>
+          <p class="warning-note">A local file cannot create a public <code>og:image</code> URL. Your deployed page still needs an absolute public image URL.</p>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>Locale <span class="legend-note">Optional</span></legend>
+          <div class="field-grid two">
+            <div class="field"><label for="locale">Primary locale</label><input id="locale" data-field="locale" type="text" spellcheck="false" placeholder="en_US" /></div>
+            <div class="field"><label for="alternate-locales">Alternate locales</label><input id="alternate-locales" type="text" spellcheck="false" placeholder="en_GB, fr_FR" /><small>Separate multiple values with commas.</small></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="control-group">
+          <legend>Twitter/X metadata</legend>
+          <div class="field-grid three">
+            <div class="field"><label for="twitter-card">Card type</label><select id="twitter-card" data-field="twitterCard"><option value="summary">summary</option><option value="summary_large_image" selected>summary_large_image</option></select></div>
+            <div class="field"><label for="twitter-creator">Creator handle</label><input id="twitter-creator" data-field="twitterCreator" type="text" autocomplete="off" placeholder="@creator" /></div>
+            <div class="field"><label for="twitter-site">Site handle</label><input id="twitter-site" data-field="twitterSite" type="text" autocomplete="off" placeholder="@site" /></div>
+          </div>
+          <div class="field-grid two">
+            <div class="field"><label for="twitter-title">Twitter-specific title <span class="optional">Optional</span></label><input id="twitter-title" data-field="twitterTitle" type="text" placeholder="Falls back to page title" /></div>
+            <div class="field"><label for="twitter-image">Twitter-specific image <span class="optional">Optional</span></label><input id="twitter-image" data-field="twitterImage" type="url" inputmode="url" spellcheck="false" placeholder="Falls back to Open Graph image" /></div>
+          </div>
+          <div class="field"><label for="twitter-description">Twitter-specific description <span class="optional">Optional</span></label><textarea id="twitter-description" data-field="twitterDescription" rows="2" placeholder="Falls back to page description"></textarea></div>
+          <div class="field"><label for="twitter-image-alt">Twitter-specific image alt text <span class="optional">Optional</span></label><input id="twitter-image-alt" data-field="twitterImageAlt" type="text" placeholder="Falls back to Open Graph image alt text" /></div>
+          <p class="helper">Empty Twitter/X-specific fields use the corresponding Open Graph values in the preview and generated markup.</p>
+        </fieldset>
+      </section>
+
+      <section class="panel parser-panel" aria-labelledby="parser-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Parser // Untrusted text</p><h2 id="parser-heading">Paste existing HTML</h2></div><span>DOMParser only</span></div>
+        <div class="field"><label for="html-source">HTML head or complete document</label><textarea id="html-source" rows="11" spellcheck="false" placeholder="Paste a <head> section or complete HTML document…"></textarea></div>
+        <div class="action-row"><button class="button" type="button" data-action="parse-html">Parse metadata</button><button class="button secondary" type="button" data-action="example-html">Load example HTML</button><button class="button ghost" type="button" data-action="clear-html">Clear HTML</button></div>
+        <p class="helper">Pasted HTML is parsed as an inert document. Scripts are not executed, and parsed markup is never inserted into this page.</p>
+        <div id="parse-report" class="report" aria-live="polite" hidden><h3>Parse report</h3><ul id="parse-messages"></ul><details id="duplicate-details" hidden><summary>Duplicate values</summary><ul id="duplicate-list"></ul></details></div>
+      </section>
+
+      <section class="panel preview-panel" aria-labelledby="preview-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Previews // Responsive</p><h2 id="preview-heading">How the link may appear</h2></div><span>Not pixel-identical</span></div>
+        <p class="approx-note"><strong>Every preview below is an approximation.</strong> Platform layouts, image treatment, and truncation rules can change. Use platform testing tools before publishing.</p>
+        <div id="image-state" class="image-state" role="status" aria-live="polite">No preview image is selected.</div>
+        <div class="preview-grid">
+          {[
+            ['generic', 'Generic Open Graph'], ['x', 'X/Twitter-style'], ['facebook', 'Facebook-style'],
+            ['linkedin', 'LinkedIn-style'], ['discord', 'Discord-style embed']
+          ].map(([kind, label]) => (
+            <article class:list={['social-preview', `preview-${kind}`]} data-preview={kind} aria-labelledby={`${kind}-label`}>
+              <header><strong id={`${kind}-label`}>{label}</strong><span>Approximation</span></header>
+              <div class="preview-image-wrap"><img class="preview-image" alt="" hidden /><div class="no-image">No image available</div></div>
+              <div class="preview-copy"><p class="preview-host">example.com</p><h3 class="preview-title">Preview title</h3><p class="preview-description">Preview description</p><p class="preview-site">Site name</p></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="panel output-panel" aria-labelledby="output-heading">
+        <div class="panel-heading"><div><p class="eyebrow">Output // Conventional markup</p><h2 id="output-heading">Generated metadata</h2></div><span id="output-lines">0 lines</span></div>
+        <label class="sr-only" for="metadata-output">Generated HTML metadata</label><textarea id="metadata-output" rows="22" readonly spellcheck="false"></textarea>
+        <div class="action-row"><button class="button" type="button" data-action="copy-output">Copy metadata</button><button class="button secondary" type="button" data-action="load-example">Load example</button><button class="button ghost" type="button" data-action="clear-all">Clear editor</button></div>
+        <div class="validation"><div class="validation-heading"><h3>Checks and warnings</h3><span id="warning-summary">Checking…</span></div><ul id="warnings" class="issue-list" aria-live="polite" aria-atomic="true"></ul></div>
+        <p id="status-message" class="status idle" role="status" aria-live="polite" aria-atomic="true"><span class="status-dot" aria-hidden="true"></span><span>Ready to edit metadata.</span></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="section"><div class="shell"><AdPlaceholder /></div></section>
+  <section class="section" aria-labelledby="guide-heading"><div class="shell content-grid"><article class="prose">
+    <p class="eyebrow">Guide // Share metadata</p><h2 id="guide-heading">Build a useful preview, then verify it</h2>
+    <p>Open Graph metadata gives sharing services a title, description, URL, site name, and image to consider when creating a link card. Twitter/X tags can override selected values; this tool uses Open Graph values when those overrides are blank.</p>
+    <h3>Why previews are approximate</h3><p>External services choose their own layouts, caching, truncation, image crops, and fallback behavior. These cards help catch obvious content and layout issues, but they do not promise exact rendering parity.</p>
+    <h3>Images and privacy</h3><p>Remote images are requested directly by your browser, not by Myztic Tools. Local images remain on your device and use a temporary object URL that is revoked when replaced, removed, or the page closes. A deployed social image must have an absolute public HTTP or HTTPS URL.</p>
+    <h3>Safe HTML parsing</h3><p>The parser uses <code>DOMParser</code> without rendering the pasted document. Duplicate values are reported, and the first non-empty value in document order fills the editor. Conventional <code>property</code> attributes are generated for Open Graph and <code>name</code> attributes for Twitter/X.</p>
+    <h3>Related tools</h3><p>Prepare crawler directives with the <a href={withBase('tools/robots-txt-generator/')}>robots.txt Generator & Validator</a>, encode URLs with the <a href={withBase('tools/url-encoder-decoder/')}>URL Encoder & Decoder</a>, or browse the <a href={withBase('tools/')}>complete tools directory</a>.</p>
+  </article><aside class="guide-aside" aria-label="Open Graph quick reference"><div class="quick-card"><p class="eyebrow">Quick reference</p><ul><li>Workflow: manual entry or pasted HTML</li><li>URLs: absolute HTTP(S)</li><li>Twitter/X: Open Graph fallbacks</li><li>Local files: preview only</li><li>Remote requests: direct from browser</li><li>Rendering: approximate</li></ul></div></aside></div></section>
+
+  <script>
+    import { effectiveMetadata, emptyOpenGraphMetadata, generateMetadataHtml, isHttpUrl, isValidContentType, parseMetadataDocument, validateMetadata, type OpenGraphMetadata } from '../../../lib/openGraph';
+
+    const fields = Object.fromEntries([...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('[data-field]')].map((field) => [field.dataset.field!, field])) as Record<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>;
+    const output = document.querySelector<HTMLTextAreaElement>('#metadata-output')!;
+    const status = document.querySelector<HTMLElement>('#status-message')!;
+    const localInput = document.querySelector<HTMLInputElement>('#local-image')!;
+    const removeLocal = document.querySelector<HTMLButtonElement>('[data-action="remove-local"]')!;
+    const contentType = document.querySelector<HTMLSelectElement>('#content-type')!;
+    const customType = document.querySelector<HTMLInputElement>('#custom-type')!;
+    const customTypeWrap = document.querySelector<HTMLElement>('#custom-type-wrap')!;
+    const alternateLocales = document.querySelector<HTMLInputElement>('#alternate-locales')!;
+    let localObjectUrl = '';
+
+    const example: OpenGraphMetadata = { ...emptyOpenGraphMetadata(), title: 'Build better pages with Myztic Tools', description: 'Fast, private browser-based tools for developers—with no accounts or uploads.', url: 'https://example.com/tools/open-graph/', siteName: 'Myztic Tools', type: 'website', image: 'https://example.com/social-card.png', imageAlt: 'Mint green developer tool interface on a dark background', imageWidth: '1200', imageHeight: '630', imageType: 'image/png', locale: 'en_US', alternateLocales: ['en_GB'], twitterCard: 'summary_large_image', twitterCreator: '@myzticdev', twitterSite: '@myzticdev' };
+
+    function metadataFromFields(): OpenGraphMetadata {
+      const metadata = emptyOpenGraphMetadata();
+      Object.keys(metadata).forEach((key) => {
+        if (key === 'alternateLocales') return;
+        const field = fields[key];
+        if (field) (metadata as unknown as Record<string, string>)[key] = field.value;
+      });
+      metadata.type = contentType.value === 'custom' ? customType.value.trim() : contentType.value;
+      metadata.alternateLocales = alternateLocales.value.split(',').map((value) => value.trim()).filter(Boolean);
+      return metadata;
+    }
+
+    function setStatus(kind: 'idle' | 'valid' | 'invalid', message: string) {
+      status.className = `status ${kind}`;
+      status.querySelector('span:last-child')!.textContent = message;
+    }
+
+    function setFields(metadata: Partial<OpenGraphMetadata>) {
+      Object.entries(metadata).forEach(([key, value]) => {
+        if (key === 'alternateLocales' && Array.isArray(value)) { alternateLocales.value = value.join(', '); return; }
+        if (key === 'type' && typeof value === 'string') {
+          const standard = ['website', 'article', 'profile'];
+          contentType.value = standard.includes(value) ? value : 'custom';
+          customType.value = standard.includes(value) ? '' : value;
+          customTypeWrap.hidden = contentType.value !== 'custom';
+          return;
+        }
+        const field = fields[key];
+        if (field && typeof value === 'string') field.value = value;
+      });
+      render();
+    }
+
+    function imageForPreview(metadata: OpenGraphMetadata, kind: string) {
+      if (localObjectUrl) return localObjectUrl;
+      const candidate = kind === 'x' ? (metadata.twitterImage.trim() || metadata.image.trim()) : metadata.image.trim();
+      return isHttpUrl(candidate) ? candidate : '';
+    }
+
+    function renderPreviews(metadata: OpenGraphMetadata) {
+      const effective = effectiveMetadata(metadata);
+      const previews = document.querySelectorAll<HTMLElement>('[data-preview]');
+      previews.forEach((preview) => {
+        const kind = preview.dataset.preview ?? 'generic';
+        const isTwitter = kind === 'x';
+        const title = isTwitter ? effective.effectiveTwitterTitle : metadata.title;
+        const description = isTwitter ? effective.effectiveTwitterDescription : metadata.description;
+        preview.querySelector<HTMLElement>('.preview-title')!.textContent = title || 'Untitled page';
+        preview.querySelector<HTMLElement>('.preview-description')!.textContent = description || 'No description supplied.';
+        preview.querySelector<HTMLElement>('.preview-host')!.textContent = effective.hostname || 'No valid hostname';
+        preview.querySelector<HTMLElement>('.preview-site')!.textContent = metadata.siteName || 'No site name';
+        const image = preview.querySelector<HTMLImageElement>('.preview-image')!;
+        const noImage = preview.querySelector<HTMLElement>('.no-image')!;
+        const source = imageForPreview(metadata, kind);
+        if (!source) { image.hidden = true; image.removeAttribute('src'); noImage.hidden = false; }
+        else if (image.src !== source) {
+          image.hidden = true; noImage.hidden = false; noImage.textContent = 'Loading image…';
+          image.src = source;
+          image.alt = isTwitter ? effective.effectiveTwitterImageAlt : metadata.imageAlt;
+        }
+      });
+    }
+
+    function render() {
+      const metadata = metadataFromFields();
+      const html = generateMetadataHtml(metadata);
+      output.value = html;
+      document.querySelector<HTMLElement>('#output-lines')!.textContent = `${html ? html.split('\n').length : 0} lines`;
+      renderPreviews(metadata);
+      const warnings = validateMetadata(metadata);
+      fields.url.setAttribute('aria-invalid', String(Boolean(metadata.url.trim()) && !isHttpUrl(metadata.url.trim())));
+      fields.image.setAttribute('aria-invalid', String(Boolean(metadata.image.trim()) && !isHttpUrl(metadata.image.trim())));
+      fields.twitterImage.setAttribute('aria-invalid', String(Boolean(metadata.twitterImage.trim()) && !isHttpUrl(metadata.twitterImage.trim())));
+      (contentType.value === 'custom' ? customType : contentType).setAttribute('aria-invalid', String(!isValidContentType(metadata.type)));
+      const warningList = document.querySelector<HTMLUListElement>('#warnings')!;
+      warningList.replaceChildren();
+      if (!warnings.length) {
+        const item = document.createElement('li'); item.className = 'issue-ok'; item.textContent = 'No common metadata issues found.'; warningList.append(item);
+      } else warnings.forEach((warning) => { const item = document.createElement('li'); item.textContent = warning; warningList.append(item); });
+      document.querySelector<HTMLElement>('#warning-summary')!.textContent = warnings.length ? `${warnings.length} warning${warnings.length === 1 ? '' : 's'}` : 'Looks good';
+    }
+
+    document.querySelectorAll<HTMLImageElement>('.preview-image').forEach((image) => {
+      image.addEventListener('load', () => {
+        image.hidden = false; (image.nextElementSibling as HTMLElement).hidden = true;
+        document.querySelector<HTMLElement>('#image-state')!.textContent = localObjectUrl ? 'Local image loaded for preview only.' : 'Remote image loaded directly from its host.';
+      });
+      image.addEventListener('error', () => {
+        image.hidden = true; const fallback = image.nextElementSibling as HTMLElement; fallback.hidden = false; fallback.textContent = 'Image could not be loaded';
+        document.querySelector<HTMLElement>('#image-state')!.textContent = 'Image error: the selected image could not be loaded by this browser.';
+      });
+    });
+
+    document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('[data-field], #alternate-locales, #custom-type').forEach((field) => field.addEventListener('input', render));
+    contentType.addEventListener('change', () => { customTypeWrap.hidden = contentType.value !== 'custom'; if (contentType.value === 'custom') customType.focus(); render(); });
+
+    function revokeLocalImage() {
+      if (localObjectUrl) URL.revokeObjectURL(localObjectUrl);
+      localObjectUrl = ''; localInput.value = ''; removeLocal.disabled = true;
+      const details = document.querySelector<HTMLElement>('#local-details')!; details.hidden = true; details.replaceChildren();
+    }
+
+    localInput.addEventListener('change', () => {
+      const file = localInput.files?.[0]; if (!file) return;
+      if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type)) { revokeLocalImage(); setStatus('invalid', 'Choose a PNG, JPEG, WebP, or GIF image.'); render(); return; }
+      revokeLocalImage(); localObjectUrl = URL.createObjectURL(file); removeLocal.disabled = false;
+      const probe = new Image();
+      probe.addEventListener('load', () => {
+        const details = document.querySelector<HTMLElement>('#local-details')!;
+        details.textContent = `${file.name} · ${file.type} · ${probe.naturalWidth} × ${probe.naturalHeight} · ${formatBytes(file.size)}`;
+        details.hidden = false;
+        setStatus('valid', 'Local image loaded for preview only. It was not uploaded.'); render();
+      });
+      probe.addEventListener('error', () => { revokeLocalImage(); setStatus('invalid', 'The local image could not be read.'); render(); });
+      probe.src = localObjectUrl; render();
+    });
+    removeLocal.addEventListener('click', () => { revokeLocalImage(); render(); setStatus('idle', 'Local image removed and its object URL revoked.'); });
+    window.addEventListener('pagehide', () => { if (localObjectUrl) URL.revokeObjectURL(localObjectUrl); });
+    function formatBytes(bytes: number) { if (bytes < 1024) return `${bytes} B`; if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`; return `${(bytes / 1048576).toFixed(1)} MB`; }
+
+    const htmlSource = document.querySelector<HTMLTextAreaElement>('#html-source')!;
+    document.querySelector<HTMLButtonElement>('[data-action="parse-html"]')!.addEventListener('click', () => {
+      const source = htmlSource.value.trim();
+      if (!source) { setStatus('invalid', 'Paste HTML before parsing.'); return; }
+      const parsedDocument = new DOMParser().parseFromString(source, 'text/html');
+      const result = parseMetadataDocument(parsedDocument); setFields(result.metadata);
+      const report = document.querySelector<HTMLElement>('#parse-report')!; report.hidden = false;
+      const messages = document.querySelector<HTMLUListElement>('#parse-messages')!; messages.replaceChildren();
+      const reportMessages = result.warnings.length ? result.warnings : ['Metadata parsed without structural warnings.'];
+      reportMessages.forEach((message) => { const item = document.createElement('li'); item.textContent = message; messages.append(item); });
+      const details = document.querySelector<HTMLDetailsElement>('#duplicate-details')!; details.hidden = !result.duplicates.length;
+      const duplicateList = document.querySelector<HTMLUListElement>('#duplicate-list')!; duplicateList.replaceChildren();
+      result.duplicates.forEach(({ key, values }) => { const item = document.createElement('li'); item.textContent = `${key}: ${values.length} values; using “${values[0]}”.`; duplicateList.append(item); });
+      setStatus(result.warnings.length ? 'idle' : 'valid', `Parsed metadata using the first non-empty value for each field${result.duplicates.length ? `; found ${result.duplicates.length} duplicate key${result.duplicates.length === 1 ? '' : 's'}` : ''}.`);
+    });
+
+    document.querySelector<HTMLButtonElement>('[data-action="example-html"]')!.addEventListener('click', () => {
+      htmlSource.value = `<!doctype html>\n<html><head>\n  <title>Fallback document title</title>\n  <meta name="description" content="A browser-safe parsing example.">\n  <link rel="canonical" href="https://example.com/story/">\n  <meta property="og:type" content="article">\n  <meta property="og:title" content="Example social title">\n  <meta property="og:description" content="See how pasted metadata fills the editor.">\n  <meta property="og:site_name" content="Example Journal">\n  <meta property="og:image" content="https://example.com/card.jpg">\n  <meta property="og:image:alt" content="Abstract green shapes">\n  <meta property="og:locale" content="en_US">\n  <meta property="og:locale:alternate" content="fr_FR">\n  <meta name="twitter:card" content="summary_large_image">\n  <meta name="twitter:creator" content="@example">\n</head><body><script>window.shouldNotRun = true;<\/script></body></html>`;
+      setStatus('idle', 'Example HTML loaded. Choose Parse metadata to inspect it.');
+    });
+    document.querySelector<HTMLButtonElement>('[data-action="clear-html"]')!.addEventListener('click', () => { htmlSource.value = ''; document.querySelector<HTMLElement>('#parse-report')!.hidden = true; setStatus('idle', 'Pasted HTML cleared.'); });
+    document.querySelector<HTMLButtonElement>('[data-action="load-example"]')!.addEventListener('click', () => { setFields(example); setStatus('valid', 'Example metadata loaded.'); });
+    document.querySelector<HTMLButtonElement>('[data-action="clear-all"]')!.addEventListener('click', () => { revokeLocalImage(); setFields(emptyOpenGraphMetadata()); setStatus('idle', 'Editor cleared.'); });
+    document.querySelector<HTMLButtonElement>('[data-action="copy-output"]')!.addEventListener('click', async () => {
+      if (!output.value) { setStatus('invalid', 'There is no generated metadata to copy.'); return; }
+      try { await navigator.clipboard.writeText(output.value); setStatus('valid', 'Generated metadata copied to the clipboard.'); }
+      catch { output.focus(); output.select(); setStatus('invalid', 'Clipboard permission was unavailable. The metadata is selected; press Ctrl+C or Command+C.'); }
+    });
+    render();
+  </script>
+
+  <style>
+    [hidden] { display: none !important; }
+    .privacy-banner { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; padding: .85rem 1rem; border: 1px solid rgb(121 242 176 / 34%); border-radius: 12px; background: rgb(121 242 176 / 7%); color: var(--muted); font-size: .9rem; }
+    .privacy-banner span, .privacy-banner strong { color: var(--mint); }
+    .og-workspace { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr); gap: 1rem; align-items: start; }
+    .panel { min-width: 0; padding: 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .editor-panel { grid-row: span 3; }
+    .panel-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: start; margin-bottom: 1rem; }
+    .panel-heading h2, .panel-heading p { margin: 0; } .panel-heading > span { color: var(--muted); font-size: .78rem; text-align: right; }
+    .field, .control-group { min-width: 0; } .field { display: grid; gap: .38rem; margin-bottom: .9rem; }
+    .field label, legend { color: var(--text); font-weight: 750; font-size: .9rem; }
+    input, select, textarea { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); color: var(--text); padding: .72rem .8rem; font: inherit; }
+    textarea { resize: vertical; line-height: 1.5; } input:focus, select:focus, textarea:focus { outline: 2px solid var(--mint); outline-offset: 2px; }
+    small, .helper { color: var(--muted); line-height: 1.45; } .optional, .legend-note { color: var(--muted); font-size: .78rem; font-weight: 500; }
+    .field-grid { display: grid; gap: .8rem; } .field-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .control-group { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; } .control-group legend { padding: 0 .4rem; }
+    .notice, .warning-note, .approx-note { padding: .75rem .85rem; border-radius: 9px; color: var(--muted); background: rgb(255 255 255 / 3%); line-height: 1.5; font-size: .86rem; }
+    .warning-note { border-left: 3px solid #f2c879; } .approx-note { border: 1px solid rgb(242 200 121 / 28%); }
+    .local-row, .action-row { display: flex; align-items: end; flex-wrap: wrap; gap: .7rem; } .grow { flex: 1 1 240px; } .file-details { margin: .6rem 0; padding: .65rem .75rem; border-radius: 8px; background: rgb(121 242 176 / 7%); color: var(--mint); overflow-wrap: anywhere; }
+    .button:disabled { opacity: .48; cursor: not-allowed; }
+    .parser-panel, .preview-panel, .output-panel { grid-column: 2; }
+    .report, .validation { margin-top: 1rem; padding: .9rem; border: 1px solid var(--line); border-radius: 10px; background: rgb(0 0 0 / 10%); }
+    .report h3, .validation h3 { margin: 0; font-size: 1rem; } .report ul, .issue-list { margin-bottom: 0; padding-left: 1.2rem; color: var(--muted); }
+    .preview-grid { display: grid; gap: 1rem; }
+    .social-preview { overflow: hidden; border: 1px solid #425047; border-radius: 12px; background: #f7f8f7; color: #18221d; }
+    .social-preview > header { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem .8rem; background: #17211c; color: #f2f7f4; font-size: .78rem; }
+    .social-preview > header span { color: #aebbb4; }
+    .preview-image-wrap { aspect-ratio: 1.91 / 1; display: grid; place-items: center; overflow: hidden; background: #dfe5e1; }
+    .preview-image { width: 100%; height: 100%; object-fit: cover; } .no-image { padding: 1rem; color: #627069; font-size: .85rem; }
+    .preview-copy { padding: .85rem 1rem; min-width: 0; } .preview-copy p, .preview-copy h3 { margin: 0; overflow-wrap: anywhere; }
+    .preview-host, .preview-site { color: #65736b; font-size: .76rem; } .preview-title { margin-top: .25rem !important; font-size: 1rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .preview-description { margin-top: .3rem !important; color: #455149; font-size: .86rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .preview-site { margin-top: .5rem !important; } .preview-x { border-radius: 16px; } .preview-facebook { border-radius: 5px; } .preview-linkedin .preview-description { -webkit-line-clamp: 2; }
+    .preview-discord { border: 0; border-left: 4px solid #5b6e63; border-radius: 4px; background: #2b2d31; color: #f2f3f5; } .preview-discord .preview-image-wrap { margin: .8rem; margin-bottom: 0; border-radius: 5px; } .preview-discord .preview-copy { padding-top: .65rem; } .preview-discord .preview-description, .preview-discord .preview-host, .preview-discord .preview-site { color: #b5bac1; }
+    .image-state { margin-bottom: .75rem; color: var(--muted); font-size: .82rem; }
+    #metadata-output { min-height: 24rem; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .82rem; white-space: pre; overflow: auto; }
+    .validation-heading { display: flex; justify-content: space-between; gap: 1rem; } .validation-heading span { color: var(--muted); font-size: .8rem; } .issue-ok { color: var(--mint); }
+    .status { margin: 1rem 0 0; display: flex; gap: .6rem; color: var(--muted); } .status-dot { width: .55rem; height: .55rem; margin-top: .4rem; border-radius: 50%; background: currentColor; flex: 0 0 auto; } .status.valid { color: var(--mint); } .status.invalid { color: #ffaaa2; }
+    @media (max-width: 900px) { .og-workspace { grid-template-columns: 1fr; } .editor-panel { grid-row: auto; } .parser-panel, .preview-panel, .output-panel { grid-column: 1; } }
+    @media (max-width: 620px) { .panel { padding: 1rem; } .field-grid.two, .field-grid.three { grid-template-columns: 1fr; gap: 0; } .panel-heading { display: block; } .panel-heading > span { display: block; margin-top: .35rem; text-align: left; } .action-row .button, .local-row .button { width: 100%; } .preview-copy { padding: .75rem; } }
+  </style>
+</BaseLayout>

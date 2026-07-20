@@ -2,9 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolCard from '../../components/ToolCard.astro';
 const title = 'All Developer Tools | Myztic Tools';
-const description = 'Browse private browser-based developer tools for robots.txt generation and validation, color conversion, CSS clamp values, JSON, Base64, URLs, UUIDs, timestamps, and Markdown tables.';
+const description = 'Browse browser-based developer tools for Open Graph metadata, social-card previews, robots.txt generation, colors, CSS, JSON, URLs, UUIDs, timestamps, and more.';
 const upcoming = [
-  ['Open Graph Preview', 'Preview social sharing metadata and cards.', 'SEO_10'],
   ['HTTP Status Code Lookup', 'Find the meaning and use of HTTP status codes.', 'HTTP_11']
 ];
 ---
@@ -12,7 +11,7 @@ const upcoming = [
 <BaseLayout {title} {description} path="tools/">
   <section class="page-hero">
     <div class="shell">
-      <p class="eyebrow">Tool directory // 09 live</p>
+      <p class="eyebrow">Tool directory // 10 live</p>
       <h1>Developer tools,<br /><span class="gradient-text">without the baggage.</span></h1>
       <p class="lede">Every tool is designed to do one job well and run entirely in your browser.</p>
     </div>
@@ -30,6 +29,7 @@ const upcoming = [
         <ToolCard name="CSS Clamp Generator" description="Generate responsive CSS clamp() values for fluid typography and spacing." code="CSS_07" href="tools/css-clamp-generator/" status="ready" />
         <ToolCard name="Color Converter & Contrast Checker" description="Convert HEX, RGB, and HSL colors and check accessible contrast ratios." code="CLR_08" href="tools/color-converter/" status="ready" />
         <ToolCard name="robots.txt Generator & Validator" description="Build, validate, preview, copy, and download a robots.txt file for your website." code="SEO_09" href="tools/robots-txt-generator/" status="ready" />
+        <ToolCard name="Open Graph & Social Card Preview" description="Generate Open Graph metadata and preview how links may appear when shared." code="SEO_10" href="tools/open-graph-preview/" status="ready" />
         {upcoming.map(([name, cardDescription, code]) => <ToolCard {name} description={cardDescription} {code} />)}
       </div>
     </div>
